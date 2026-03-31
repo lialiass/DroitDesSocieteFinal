@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit des Sociétés — Fiche de Révision L3 CCA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0e0c;
+    --surface: #181611;
+    --surface2: #201e19;
+    --border: #2e2b24;
+    --gold: #c8a84b;
+    --gold-light: #e8cc7a;
+    --amber: #d4783a;
+    --cream: #f0ead6;
+    --text: #ddd5be;
+    --muted: #8a8070;
+    --green: #5a8a5a;
+    --red: #8a3a3a;
+    --blue: #3a5a8a;
+    --radius: 4px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,168,75,0.08) 0%, transparent 70%);
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 12px;
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+  header h1 span { color: var(--gold); }
+  header p { color: var(--muted); font-size: 14px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,14,12,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 20px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3rem 0 1rem; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 40px; height: 40px;
+    background: var(--surface2);
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+  .section-header .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .card-title::before {
+    content: '';
+    width: 3px; height: 16px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .card p, .card li { color: var(--text); margin-bottom: 0.4rem; }
+  .card ul, .card ol { padding-left: 1.4rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ─── HIGHLIGHT BOXES ─── */
+  .box {
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid;
+    margin: 1rem 0;
+    background: var(--surface2);
+  }
+  .box.warn { border-color: var(--amber); }
+  .box.info { border-color: var(--blue); }
+  .box.good { border-color: var(--green); }
+  .box.danger { border-color: var(--red); }
+  .box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .box.warn .box-label { color: var(--amber); }
+  .box.info .box-label { color: #6a9acd; }
+  .box.good .box-label { color: #7aaa7a; }
+  .box.danger .box-label { color: #cd5a5a; }
+
+  /* ─── DEFINITION ─── */
+  .def {
+    font-style: italic;
+    color: var(--cream);
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    margin: 0.8rem 0;
+    border-radius: var(--radius);
+  }
+
+  /* ─── KEY TERM ─── */
+  .key {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ─── TABLES ─── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 500px;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  tr:nth-child(even) td { background: var(--surface); }
+  tr:nth-child(odd) td { background: var(--bg); }
+  td strong { color: var(--cream); }
+  td .yes { color: #7aaa7a; font-weight: 600; }
+  td .no { color: #cd5a5a; font-weight: 600; }
+  td .cond { color: var(--amber); font-weight: 600; }
+
+  /* ─── QCM ─── */
+  .qcm-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .qcm-q {
+    padding: 1.2rem 1.5rem;
+    font-weight: 600;
+    color: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0.8rem;
+  }
+  .qcm-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .qcm-options { padding: 1rem 1.5rem; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.4rem;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .option:hover { background: var(--surface2); }
+  .option.correct { background: rgba(90,138,90,0.15); border: 1px solid rgba(90,138,90,0.4); }
+  .option.wrong { background: rgba(138,58,58,0.15); border: 1px solid rgba(138,58,58,0.4); }
+  .option.selected:not(.correct):not(.wrong) { background: var(--surface2); }
+  .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-weight: 500;
+    border-radius: 2px;
+  }
+  .option.correct .opt-letter { background: rgba(90,138,90,0.3); border-color: #5a8a5a; color: #9acc9a; }
+  .option.wrong .opt-letter { background: rgba(138,58,58,0.3); border-color: #8a3a3a; color: #cc7a7a; }
+  .opt-text { color: var(--text); font-size: 14px; line-height: 1.4; padding-top: 3px; }
+  .qcm-reveal {
+    display: none;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface2);
+    font-size: 13.5px;
+  }
+  .qcm-reveal.show { display: block; }
+  .qcm-reveal strong { color: var(--gold); }
+  .btn-reveal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    cursor: pointer;
+    margin: 0 1.5rem 1rem;
+    transition: all 0.2s;
+  }
+  .btn-reveal:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── CHIPS ─── */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface2);
+  }
+  .chip.gold { border-color: var(--gold); color: var(--gold); }
+  .chip.red { border-color: #8a3a3a; color: #cc7a7a; }
+  .chip.green { border-color: #3a6a3a; color: #7aaa7a; }
+
+  /* ─── PIÈGE ─── */
+  .trap {
+    background: rgba(138,58,58,0.08);
+    border: 1px solid rgba(138,58,58,0.3);
+    padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0;
+    border-radius: var(--radius);
+  }
+  .trap-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #cd5a5a;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ─── GRID ─── */
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── PART DIVIDER ─── */
+  .part-divider {
+    text-align: center;
+    padding: 4rem 0 1rem;
+  }
+  .part-divider .ornament {
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 0.3em;
+    opacity: 0.4;
+    margin-bottom: 1rem;
+  }
+  .part-divider h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    font-weight: 900;
+  }
+  .part-divider p { color: var(--muted); font-size: 13px; margin-top: 0.5rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    margin-top: 4rem;
+  }
+
+  .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin: 1.5rem 0 0.8rem;
+    font-weight: 700;
+  }
+
+  p { margin-bottom: 0.6rem; }
+
+  @media (max-width: 600px) {
+    .grid2 { grid-template-columns: 1fr; }
+    header { padding: 2rem 1rem 1.5rem; }
+    .container { padding: 0 1rem; }
+    section { padding: 2rem 0 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">L3 CCA · Droit des Affaires 2025–2026</div>
+  <h1>Droit des <span>Sociétés</span><br>Fiche de Révision</h1>
+  <p>Cours structuré · Points QCM · Tableaux comparatifs · Entraînement</p>
+</header>
+
+<nav>
+  <a href="#contrat">Contrat de société</a>
+  <a href="#personnalite">Personnalité morale</a>
+  <a href="#acteurs">Dirigeants & Associés</a>
+  <a href="#resultats">Résultats</a>
+  <a href="#crises">Crises</a>
+  <a href="#evolutions">Évolutions</a>
+  <a href="#pactes">Pactes extrastatutaires</a>
+  <a href="#formes">Formes spéciales</a>
+  <a href="#tableaux">Tableaux</a>
+  <a href="#qcm">QCM</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PARTIE I — CONTRAT DE SOCIÉTÉ -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="container">
+<div class="part-divider">
+  <div class="ornament">— § —</div>
+  <h2>I — Le Contrat de Société</h2>
+  <p>Art. 1832 C. civ. · Conditions générales & spécifiques · Nullité</p>
+</div>
+
+<section id="contrat">
+<div class="section-header">
+  <div class="section-icon">📜</div>
+  <div>
+    <span class="num">CHAPITRE 1</span>
+    <h2>Le Contrat de Société</h2>
+  </div>
+</div>
+
+<div class="def">
+  <strong>Art. 1832 C. civ. :</strong> La société est instituée par deux ou plusieurs personnes qui conviennent par contrat d'affecter à une entreprise commune des biens ou leur industrie en vue de partager le bénéfice ou de profiter de l'économie qui pourra en résulter, et de contribuer aux pertes.
+</div>
+
+<h3 class="sub-title">§1 — Les conditions générales</h3>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Le Consentement</div>
+    <ul>
+      <li>Exprimé <strong>deux fois</strong> : à la signature des statuts + à l'acte d'apport</li>
+      <li>Doit être exempt de <span class="key">vice</span> (erreur, dol)</li>
+      <li>Sincérité requise → pas de <span class="key">simulation</span></li>
+      <li>La société fictive = nulle (non inexistante, arrêt Cass. com. 22 juin 1999)</li>
+    </ul>
+    <div class="chips"><span class="chip red">Piège : inexistante ≠ nulle</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">La Capacité</div>
+    <ul>
+      <li><strong>Sociétés avec qualité de commerçant</strong> (SNC) → capacité commerciale requise → mineurs non émancipés exclus</li>
+      <li><strong>Mineur émancipé</strong> : peut être commerçant si autorisation judiciaire (loi 15 juin 2010)</li>
+      <li><strong>SA, SAS, SARL</strong> → ouverts aux mineurs non émancipés si règles de représentation respectées</li>
+      <li>Personnes morales de droit privé → peuvent être associées</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">L'Objet Social & la Raison d'être</div>
+  <p><strong>Objet social</strong> = type d'activité choisi par la société dans ses statuts (≠ but, ≠ intérêt social, ≠ activité réelle).</p>
+  <ul>
+    <li>Doit <strong>exister</strong>, être <strong>licite</strong> (non contraire à l'ordre public) et être <strong>déterminé</strong></li>
+    <li>Sa disparition entraîne la dissolution (art. 1844-7, 2°)</li>
+    <li><strong>Raison d'être</strong> : facultative (loi PACTE 2019), inscrite dans les statuts, non une obligation</li>
+  </ul>
+  <div class="box info">
+    <div class="box-label">📌 Distinction clé</div>
+    L'objet social détermine si une société est civile ou commerciale <em>quand la forme ne le dicte pas</em>.
+  </div>
+</div>
+
+<h3 class="sub-title">§2 — Les conditions spécifiques</h3>
+
+<div class="card">
+  <div class="card-title">Les Apports</div>
+  <p>L'apport = contrat par lequel l'associé affecte un bien à la société en échange de titres sociaux.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Définition</th><th>Capital social ?</th><th>Particularités</th></tr></thead>
+    <tbody>
+      <tr><td><strong>En numéraire</strong></td><td>Somme d'argent</td><td class="yes">Oui</td><td>Souscription puis libération (délais variables)</td></tr>
+      <tr><td><strong>En nature</strong></td><td>Bien corporel ou incorporel</td><td class="yes">Oui</td><td>Évaluation obligatoire (commissaire aux apports en SARL/SA). Garanties vendeur (éviction, vices cachés)</td></tr>
+      <tr><td><strong>En industrie</strong></td><td>Travail, savoir-faire, crédit</td><td class="no">Non</td><td>Interdit dans les SA/SAS. Rémunéré par dividendes. Pas de parts de capital mais droits politiques</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="trap">
+    <div class="trap-label">⚠ Piège QCM</div>
+    L'apport en industrie ne compte PAS dans le capital social. Il donne quand même le droit de vote.
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Vocation aux bénéfices</div>
+    <ul>
+      <li>Doit exister pour <strong>tous</strong> les associés (pas forcément égale)</li>
+      <li>Répartition : proportionnelle aux apports <em>sauf statuts contraires</em></li>
+      <li><span class="key">Clause léonine</span> = interdite : attribuer 100% des bénéfices ou exonérer de toutes les pertes → réputée <strong>non écrite</strong></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Contribution aux pertes</div>
+    <ul>
+      <li>Proclamée à l'art. 1832 C. civ.</li>
+      <li>≠ obligation aux dettes (relevante surtout en dissolution)</li>
+      <li>En pratique : pertes portées au passif du bilan (report à nouveau négatif)</li>
+      <li>La mise en cause des associés se fait à la liquidation</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">L'Affectio Societatis</div>
+  <p>= <strong>Volonté de participer au pacte social</strong>, de collaborer ensemble au succès de l'entreprise commune.</p>
+  <ul>
+    <li>S'identifie au consentement → force obligatoire (art. 1103 C. civ.)</li>
+    <li>Invoqué en cas de <strong>société fictive</strong> (consentement de façade) ou <strong>société créée de fait</strong> (comportement révélateur)</li>
+    <li>Sa disparition peut fonder une demande de dissolution judiciaire pour mésentente</li>
+  </ul>
+</div>
+
+<h3 class="sub-title">§3 — La Nullité des sociétés</h3>
+
+<div class="card">
+  <div class="card-title">Causes de nullité (Ord. 2025-229 du 12 mars 2025 — réforme importante !)</div>
+  <div class="box warn">
+    <div class="box-label">⚠ Réforme 2025</div>
+    L'art. 1844-10 C. civ. a été modifié. La nullité de la société ne peut désormais résulter que :
+    <ul style="margin-top:0.5rem">
+      <li>De l'<strong>incapacité de TOUS les fondateurs</strong></li>
+      <li>De la violation des dispositions fixant un <strong>nombre minimal de 2 associés</strong></li>
+    </ul>
+    → Toute clause statutaire contraire à une disposition impérative non sanctionnée par la nullité est réputée <strong>non écrite</strong> (pas nulle).
+  </div>
+  <ul>
+    <li><strong>Société fictive</strong> → nulle (non inexistante)</li>
+    <li><strong>Fraude</strong> → peut conduire à nullité</li>
+    <li>Sanction de l'illicéité partielle de l'objet = partie irrégulière réputée non écrite</li>
+    <li>Illicéité totale = dissolution (art. 1844-7, 2°)</li>
+  </ul>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Action en nullité</div>
+    <ul>
+      <li>Nullité relative → seul l'intéressé peut agir</li>
+      <li>Nullité absolue → toute personne intéressée</li>
+      <li><span class="key">Prescription :</span> <strong>2 ans</strong> (avant 2025 : 3 ans) à compter du jour où la nullité est encourue</li>
+      <li>Régularisation possible → éteint l'action</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Effets de la nullité</div>
+    <ul>
+      <li>Pas de rétroactivité (exception au droit commun des nullités)</li>
+      <li>Produit les effets d'une <strong>dissolution judiciaire</strong></li>
+      <li>Les actes antérieurs ne sont pas remis en cause</li>
+      <li>Responsabilité civile des responsables : prescription 3 ans</li>
+    </ul>
+    <div class="chips"><span class="chip red">≠ Droit commun : pas de rétroactivité</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PARTIE II — PERSONNALITÉ MORALE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="personnalite">
+<div class="section-header">
+  <div class="section-icon">⚖️</div>
+  <div>
+    <span class="num">CHAPITRE 2</span>
+    <h2>La Personnalité Morale</h2>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Acquisition de la personnalité morale</div>
+  <p>La personnalité morale est acquise à l'<span class="key">immatriculation au RCS</span>. Trois étapes :</p>
+  <ol style="padding-left:1.4rem; margin-top:0.5rem;">
+    <li><strong>Pourparlers / promesse de société</strong> → avant-contrat</li>
+    <li><strong>Rédaction et signature des statuts</strong> → naissance du contrat, obligations entre associés</li>
+    <li><strong>Immatriculation au RCS</strong> → personnalité morale + "Kbis"</li>
+  </ol>
+  <div class="box info">
+    <div class="box-label">Procédure</div>
+    Dossier déposé via le <strong>guichet électronique des formalités des entreprises</strong> (INPI). Le greffier contrôle formellement puis immatricule. Publication au BODACC dans les 8 jours.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Sort des actes pendant la période de formation</div>
+  <p><strong>Principe :</strong> les engagements pris avant immatriculation pèsent sur ceux qui les ont contractés (responsabilité personnelle).</p>
+  <p><strong>Exception : la reprise</strong> → la société immatriculée peut reprendre ces actes → substitution rétroactive de partie (sans accord du cocontractant).</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Moment de l'acte</th><th>Mode de reprise</th></tr></thead>
+    <tbody>
+      <tr><td>Avant signature des statuts</td><td>Recensement dans un état annexé aux statuts → reprise automatique à la signature</td></tr>
+      <tr><td>Entre signature et immatriculation</td><td>Mandat accordé dans les statuts ou acte séparé → reprise automatique à l'immatriculation</td></tr>
+      <tr><td>Après immatriculation (quelle que soit la date)</td><td>Décision spéciale des associés, normalement à la majorité</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<h3 class="sub-title">Individualisation de la personne morale</h3>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Dénomination</div>
+    <ul>
+      <li>Choisie librement par les associés</li>
+      <li>Interdictions : plusieurs appellations, noms contraires à l'ordre public, imitation d'un concurrent</li>
+      <li>Protection par action en <strong>concurrence déloyale</strong></li>
+      <li>Doit être suivie de la mention de la <strong>forme sociale</strong></li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Siège social & Nationalité</div>
+    <ul>
+      <li>Siège = lieu du principal établissement</li>
+      <li>Discordance siège statutaire / réel → les tiers choisissent le plus favorable</li>
+      <li><strong>Nationalité</strong> : critère du <span class="key">siège social</span> (principe) ; critère du <span class="key">contrôle</span> (exception : secteurs sensibles)</li>
+      <li>Transfert à l'étranger = changement de nationalité → dissolution (sauf UE)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Qualité civile ou commerciale</div>
+  <p>Deux critères, le premier l'emportant sur le second :</p>
+  <ol style="padding-left:1.4rem; margin-top:0.4rem">
+    <li><strong>La forme</strong> (prioritaire) : SNC, SCS, SARL, SA, SCA, SAS → commerciales par la forme quel que soit l'objet</li>
+    <li><strong>L'objet</strong> : pour les sociétés civiles, GIE, sociétés en participation, sociétés créées de fait</li>
+  </ol>
+  <div class="trap">
+    <div class="trap-label">⚠ Piège</div>
+    Une société civile par la forme ne peut pas exercer une activité commerciale sans risquer une requalification.
+  </div>
+</div>
+
+<h3 class="sub-title">La dotation — Capital social</h3>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Capital social (stricto sensu)</div>
+    <ul>
+      <li>= somme des apports en numéraire + nature (≠ industrie)</li>
+      <li>Inscrit au <strong>passif</strong> du bilan (dette envers les associés exigible à la liquidation)</li>
+      <li>Capital minimum légal : <strong>37 000 €</strong> pour SA et SCA uniquement</li>
+      <li>SARL, SAS, SNC : aucun minimum (possible à 1 €)</li>
+      <li>Fonctions : financement + gage des créanciers + clé de répartition des pouvoirs</li>
+      <li>Principe d'<span class="key">intangibilité</span> : interdit de distribuer le capital sous forme de dividendes</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Capitaux propres & Comptes courants d'associés</div>
+    <p><strong>Capitaux propres</strong> = capital + réserves − pertes</p>
+    <div class="box warn">
+      <div class="box-label">Règle des demi-capitaux propres</div>
+      En SA et SARL : si capitaux propres &lt; ½ capital social → les associés doivent décider de dissoudre OU de reconstituer les capitaux propres à la clôture du 2ème exercice suivant.
+    </div>
+    <p><strong>Comptes courants d'associés</strong> = prêts des associés à la société (≠ apports). Remboursables librement. Le compte d'un dirigeant ne peut pas être <em>débiteur</em> (nullité + ABS possible).</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Responsabilité de la personne morale</div>
+  <div class="grid2">
+    <div>
+      <p><strong>Responsabilité civile</strong> → toujours admise (arrêt 1977). Action possible sans mettre en cause l'organe.</p>
+    </div>
+    <div>
+      <p><strong>Responsabilité pénale</strong> → admise depuis 1994 (art. 121-2 C. pén.). Exception : l'État et les collectivités territoriales. Condition : infraction commise par un <em>organe ou représentant</em> pour le compte de la PM. Sanctions : dissolution, amendes (quintuple), interdictions d'exercice.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PARTIE III — DIRIGEANTS & ASSOCIÉS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="acteurs">
+<div class="section-header">
+  <div class="section-icon">👤</div>
+  <div>
+    <span class="num">CHAPITRE 3</span>
+    <h2>Les Acteurs de la Société</h2>
+  </div>
+</div>
+
+<h3 class="sub-title">Section 1 — Les Dirigeants</h3>
+
+<div class="card">
+  <div class="card-title">Statut général des dirigeants</div>
+  <p>Les dirigeants sont des <span class="key">mandataires sociaux</span> à caractère institutionnel. Ils sont désignés par l'assemblée générale (sauf SA où il y a des spécificités). Le <span class="key">dirigeant de fait</span> est assimilé au dirigeant de droit pour les responsabilités.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">Pouvoirs des dirigeants</div>
+  <div class="grid2">
+    <div>
+      <p><strong>Ordre interne :</strong> tous pouvoirs pour les actes de gestion dans l'intérêt social. Obligation de loyauté.</p>
+    </div>
+    <div>
+      <p><strong>Ordre externe :</strong></p>
+      <ul>
+        <li><strong>Dépassement objet social :</strong> sociétés à risque limité (SARL, SA) → engagées quand même. Sociétés à risque illimité (SNC, SC) → non engagées.</li>
+        <li><strong>Violation clause statutaire :</strong> inopposable aux tiers (sans exiger bonne foi)</li>
+        <li><strong>Violation intérêt social :</strong> ne constitue pas en elle-même une cause de nullité (Cass. com. 2015) SAUF détournement de pouvoir avec tiers complice (art. 1157 C. civ.)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Responsabilité civile des dirigeants</div>
+
+  <p><strong>Envers la société et les associés</strong> : faute (violation loi/statuts/faute de gestion) + préjudice + lien causal.</p>
+  <ul>
+    <li><span class="key">Action ut universi</span> = intentée par les représentants sociaux (normal)</li>
+    <li><span class="key">Action ut singuli</span> = intentée par un/des associé(s) au nom de la société → subsidiaire, conservatoire</li>
+    <li><strong>Prescription</strong> : SA, SAS, SCA, SARL → <strong>3 ans</strong> à compter du fait dommageable. Autres : 5 ans.</li>
+  </ul>
+
+  <p style="margin-top:0.8rem"><strong>Envers les tiers</strong> : exige une <span class="key">faute détachable des fonctions</span> qui soit :</p>
+  <ol style="padding-left:1.4rem">
+    <li>Intentionnelle</li>
+    <li>D'une gravité particulière</li>
+    <li>Incompatible avec l'exercice normal des fonctions</li>
+  </ol>
+  <div class="trap"><div class="trap-label">⚠ Piège</div>Envers les tiers, la simple faute de gestion ne suffit pas. Il faut une faute détachable = intentionnelle + grave + incompatible.</div>
+</div>
+
+<div class="card">
+  <div class="card-title">Révocation des dirigeants</div>
+  <p><strong>Principe :</strong> parallélisme des formes. Révocable pour <span class="key">juste motif</span>.</p>
+  <div class="box warn">
+    <div class="box-label">Exception importante — Révocation ad nutum</div>
+    <ul>
+      <li>Président du CA de SA moniste → révocable <strong>ad nutum</strong> (sans motif)</li>
+      <li>Administrateurs de SA → révocables ad nutum</li>
+      <li>Membres du conseil de surveillance → ad nutum</li>
+      <li>Le DG : ad nutum SAUF s'il n'assume pas les fonctions de Président</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Sort des dirigeants en procédure collective</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Procédure</th><th>Sort du dirigeant</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sauvegarde</strong></td><td>Non dessaisi, continue à gérer. L'administrateur surveille ou assiste.</td></tr>
+      <tr><td><strong>Redressement judiciaire</strong></td><td>L'administrateur assiste, co-gère ou gère seul selon mission définie par le tribunal. Cession des parts des dirigeants bloquée.</td></tr>
+      <tr><td><strong>Liquidation judiciaire</strong></td><td>Dessaisissement de plein droit. Le liquidateur exerce les droits.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:0.8rem"><strong>Sanctions civiles :</strong> responsabilité pour insuffisance d'actif (liquidation judiciaire uniquement, faute de gestion + lien causal, prescription 3 ans). <strong>Sanctions pénales :</strong> banqueroute (5 ans + 75 000 €). <strong>Sanctions professionnelles :</strong> faillite personnelle, interdiction de diriger (max. 15 ans).</p>
+</div>
+
+<h3 class="sub-title">Section 2 — Les Associés</h3>
+
+<div class="card">
+  <div class="card-title">Droits sociaux démembrés (usufruit / nue-propriété)</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Question</th><th>Droit civil (supplétif)</th><th>Droit commercial (sociétés par actions, supplétif)</th></tr></thead>
+    <tbody>
+      <tr><td>Qualité d'associé</td><td>Nu-propriétaire</td><td>Nu-propriétaire</td></tr>
+      <tr><td>Droit de vote général</td><td>Nu-propriétaire (sauf décisions sur bénéfices → usufruitier)</td><td>Usufruitier en AGO ; Nu-propriétaire en AGE</td></tr>
+      <tr><td>Droit aux dividendes (bénéfice de l'exercice)</td><td>Usufruitier (fruit)</td><td>Usufruitier</td></tr>
+      <tr><td>Dividendes sur réserves</td><td>Nu-propriétaire (produit)</td><td>Nu-propriétaire en principe</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Attributs politiques</div>
+    <ul>
+      <li>Droit de vote : proportionnel aux parts (vote par titre dans les sociétés à risque limité) ou par tête (sociétés à risque illimité)</li>
+      <li>Droit d'information sur les comptes</li>
+      <li>Ces droits ne peuvent pas être supprimés par les statuts (sauf loi)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Attributs financiers & patrimoniaux</div>
+    <ul>
+      <li>Vocation aux dividendes (bénéfices ou réserves)</li>
+      <li>Droit de céder les titres (+ value potentielle)</li>
+      <li>Possibilité de nantir les titres ou de les mettre en fiducie</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Pérennité de la qualité d'associé</div>
+  <div class="grid2">
+    <div>
+      <p><strong>Exclusion :</strong> pas de principe légal général. La jurisprudence a posé l'interdiction d'exclure par décision de justice (1996). Exceptions : causes légales (retrait obligatoire en sociétés cotées si &lt; 10%), sociétés à capital variable, clauses statutaires d'exclusion. L'associé visé vote sur sa propre exclusion.</p>
+    </div>
+    <div>
+      <p><strong>Retrait :</strong> prévu par la loi dans les sociétés civiles, SCP, GIE. Admis par la jurisprudence en SARL et SNC. Le retrayant garde sa qualité jusqu'au remboursement.</p>
+      <p style="margin-top:0.6rem"><strong>Intangibilité des engagements :</strong> art. 1836 C. civ. → l'AG ne peut pas augmenter les engagements d'un associé sans son consentement.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- RÉSULTATS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="resultats">
+<div class="section-header">
+  <div class="section-icon">📊</div>
+  <div>
+    <span class="num">CHAPITRE 4</span>
+    <h2>Les Résultats</h2>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-title">Détermination du résultat</div>
+    <ul>
+      <li>Comptes annuels : <strong>bilan + compte de résultat + annexe</strong></li>
+      <li>Doivent donner une <span class="key">image fidèle</span></li>
+      <li>Approuvés par les associés + rapport de gestion</li>
+      <li>Dépôt obligatoire au greffe (sauf micro-entreprises et petites entreprises → confidentialité possible)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Affectation du résultat</div>
+    <p>Décision de l'assemblée générale :</p>
+    <ul>
+      <li><strong>Mise en réserve</strong> : obligatoire pour la réserve légale (SA, SARL), facultative sinon</li>
+      <li><strong>Distribution</strong> : uniquement le <span class="key">bénéfice distribuable</span> = bénéfice de l'exercice − pertes antérieures − réserves légales/statutaires + report bénéficiaire</li>
+      <li>Acomptes sur dividendes possibles</li>
+      <li>Paiement du dividende en actions possible si les statuts le prévoient</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CRISES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="crises">
+<div class="section-header">
+  <div class="section-icon">⚡</div>
+  <div>
+    <span class="num">CHAPITRE 5</span>
+    <h2>Les Crises</h2>
+  </div>
+</div>
+
+<h3 class="sub-title">Crises politiques</h3>
+
+<div class="card">
+  <div class="card-title">L'Intérêt social</div>
+  <p>Standard non défini par la loi. Trois conceptions :</p>
+  <ul>
+    <li>Contractuelle : = intérêt des associés</li>
+    <li>Institutionnelle : = intérêt propre de la personne morale</li>
+    <li>Contemporaine (loi PACTE) : = intérêt de l'entreprise (réalité économique, humaine, financière)</li>
+  </ul>
+  <p>Violations possibles → nullité, révocation, administrateur judiciaire, responsabilité.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">L'Abus du droit de vote</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Conditions (3 cumulatives)</th><th>Sanction</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Abus de majorité</strong></td>
+        <td>1. Résolution contraire à l'intérêt social<br>2. Dans l'unique dessein de favoriser la majorité<br>3. Au détriment de la minorité</td>
+        <td>Dommages-intérêts ou nullité de la décision</td>
+      </tr>
+      <tr>
+        <td><strong>Abus de minorité</strong></td>
+        <td>1. Contraire à l'intérêt général de la société (opération essentielle bloquée)<br>2. Unique dessein de favoriser ses propres intérêts<br>3. Au détriment de l'ensemble des associés</td>
+        <td>Dommages-intérêts OU mandataire ad hoc (mais le juge ne peut pas fixer le sens du vote)</td>
+      </tr>
+      <tr>
+        <td><strong>Abus d'égalité</strong></td>
+        <td>Même régime que l'abus de minorité</td>
+        <td>Même régime que l'abus de minorité</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Intervention du juge — Mesures</div>
+  <ul>
+    <li><span class="key">Administrateur provisoire</span> : mesure grave, non prévue par la loi, uniquement si paralysie des organes + péril imminent</li>
+    <li><span class="key">Expert de gestion</span> (SARL et SA) : si présomption d'irrégularité dans la gestion</li>
+    <li><span class="key">Expertise in futurum</span> (art. 145 CPC) : pour conserver des preuves, ouvert à tous</li>
+    <li><span class="key">Mandataire ad hoc</span> (art. 872 CPC) : mesures sans contestation sérieuse</li>
+  </ul>
+</div>
+
+<h3 class="sub-title">Crises juridiques — Nullité des décisions sociales</h3>
+
+<div class="card">
+  <div class="card-title">Causes de nullité des décisions (Ord. 2025)</div>
+  <p>Art. 1844-10 al. 3 C. civ. : la nullité ne peut résulter que :</p>
+  <ul>
+    <li>De la <strong>violation d'une disposition impérative</strong> du droit des sociétés (ex. : droit de tout associé de participer aux décisions, art. 1844)</li>
+    <li>D'une des <strong>causes de nullité des contrats en général</strong></li>
+  </ul>
+  <div class="box danger">
+    <div class="box-label">Pas de nullité pour</div>
+    <ul>
+      <li>Violation des statuts → faute, pas nullité (sauf exception statutaire en SAS)</li>
+      <li>Contrariété à l'intérêt social seule → pas de nullité (sauf fraude ou abus de droit)</li>
+    </ul>
+  </div>
+  <p style="margin-top:0.8rem"><strong>Conditions supplémentaires</strong> (Ord. 2025) pour que la nullité soit prononcée :</p>
+  <ol style="padding-left:1.4rem">
+    <li>Grief résultant d'une atteinte à l'intérêt protégé</li>
+    <li>L'irrégularité a influencé le sens de la décision</li>
+    <li>Les conséquences de la nullité ne sont pas excessives pour l'intérêt social</li>
+  </ol>
+  <p style="margin-top:0.6rem"><strong>Prescription</strong> : <strong>2 ans</strong> (sauf fusions, scissions, modifications du capital). La rétroactivité peut être différée si elle produit des effets excessifs.</p>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- ÉVOLUTIONS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="evolutions">
+<div class="section-header">
+  <div class="section-icon">🔄</div>
+  <div>
+    <span class="num">CHAPITRE 6</span>
+    <h2>Les Évolutions de la Société</h2>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Transformation</div>
+  <p>= abandon d'une forme sociale pour une autre. Décision en AGE à la majorité qualifiée.</p>
+  <div class="box good">
+    <div class="box-label">Règle fondamentale — Art. 1844-3 C. civ.</div>
+    La transformation <strong>n'entraîne pas la création d'une personne morale nouvelle</strong>. Conséquences :
+    <ul style="margin-top:0.4rem">
+      <li>Engagements antérieurs maintenus</li>
+      <li>Capacité d'ester en justice conservée</li>
+      <li>Qualité d'associé conservée</li>
+      <li>Contrats de travail maintenus (art. L. 1224-1 CT)</li>
+      <li>Droits des créanciers préservés</li>
+      <li><strong>MAIS</strong> les dirigeants ne sont pas maintenus (nouveaux dirigeants désignés)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Dissolution — Causes (Art. 1844-7 C. civ.)</div>
+  <ul>
+    <li>Arrivée du <strong>terme</strong> (durée max. 99 ans) sauf prorogation</li>
+    <li>Réalisation ou extinction de l'<strong>objet social</strong></li>
+    <li>Annulation du contrat de société</li>
+    <li>Dissolution <strong>anticipée décidée par les associés</strong></li>
+    <li>Dissolution judiciaire pour <strong>justes motifs</strong> (mésentente paralysante, inexécution d'obligations)</li>
+    <li>Réunion de toutes les parts en <strong>une seule main</strong> (demande d'un tiers + délai de 6 mois pour régulariser)</li>
+    <li>Clôture de la liquidation judiciaire pour insuffisance d'actif</li>
+  </ul>
+  <div class="trap">
+    <div class="trap-label">⚠ Piège</div>
+    La réunion des parts en une seule main n'entraîne PAS automatiquement la dissolution. Il faut une demande d'un tiers intéressé. L'associé unique dispose de 6 mois pour régulariser.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Effets de la dissolution → Liquidation</div>
+  <ul>
+    <li>La personnalité morale <strong>subsiste</strong> après dissolution pour les besoins de la liquidation</li>
+    <li>Liquidation doit être clôturée dans un délai de <strong>3 ans</strong> (sinon le procureur ou tout intéressé peut saisir le tribunal)</li>
+    <li>Rôle du liquidateur : inventaire → réalisation de l'actif → désintéressement des créanciers → compte final → partage du boni</li>
+    <li>La société perd la personnalité morale à la <strong>clôture de la liquidation</strong></li>
+    <li>Radiation du RCS dans le mois suivant la clôture (sinon radiation d'office après 3 ans)</li>
+    <li>Si associé unique = PM → transmission universelle de patrimoine, <strong>sans liquidation</strong></li>
+  </ul>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PACTES EXTRASTATUTAIRES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="pactes">
+<div class="section-header">
+  <div class="section-icon">🤝</div>
+  <div>
+    <span class="num">CHAPITRE 7</span>
+    <h2>Les Pactes Extrastatutaires</h2>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Définition et régime</div>
+  <p>Conventions extérieures aux statuts, régissant les rapports entre associés, dirigeants et/ou tiers. Elles <strong>ne font l'objet d'aucune publicité</strong> (sauf sociétés cotées : clauses portant sur ≥ 0,5% du capital transmises à l'AMF).</p>
+  <div class="box info">
+    <div class="box-label">Validité</div>
+    Valables si : (1) non contraires à une règle d'ordre public, (2) non contraires à une stipulation impérative des statuts, (3) non contraires à l'intérêt social.
+  </div>
+  <div class="box warn">
+    <div class="box-label">Hiérarchie des normes</div>
+    <strong>Statuts &gt; Pactes extrastatutaires</strong>. La Cour de cassation (2022) a affirmé que les actes extrastatutaires peuvent <em>compléter</em> les statuts mais <em>ne peuvent y déroger</em>.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Opposabilité et sanction</div>
+  <ul>
+    <li><strong>Effet relatif</strong> → lie uniquement les signataires. Inopposable aux non-signataires, nouveaux associés, société, administration fiscale.</li>
+    <li>Exception : jurisprudence a parfois admis l'opposabilité si la convention est le <em>complément nécessaire et indissociable</em> des statuts</li>
+    <li><strong>Sanction</strong> : dommages-intérêts ou exécution forcée. Pour les obligations de ne pas faire : annulation possible si tiers de mauvaise foi</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">Principales clauses — Portant sur la gestion</div>
+  <div class="grid2">
+    <div>
+      <p><strong>Statut des dirigeants :</strong></p>
+      <ul>
+        <li>Clauses de désignation : valables si respectent l'intérêt social et ne suppriment pas la révocabilité</li>
+        <li>Clauses de révocation : difficiles à concilier avec la révocabilité ad nutum. Valables si consenties par un tiers sans pouvoir sur la décision de révocation</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Conventions de vote :</strong></p>
+      <ul>
+        <li>Anciennement nulles, aujourd'hui admises si elles ne privent pas l'associé de toute liberté et respectent l'intérêt social</li>
+        <li>L'associé reste libre jusqu'au dernier moment (peut changer d'avis au risque de sa responsabilité)</li>
+        <li>Sociétés de portefeuille : valables si les minoritaires continuent de participer</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Principales clauses — Portant sur les associés</div>
+  <div class="grid2">
+    <div>
+      <p><strong>Clauses financières :</strong></p>
+      <ul>
+        <li>Anti-dilution : droit de priorité pour les augmentations de capital</li>
+        <li>Clauses de rémunération (premier dividende)</li>
+      </ul>
+      <p style="margin-top:0.6rem"><strong>Clauses de cession :</strong></p>
+      <ul>
+        <li>Agrément (sociétés non cotées)</li>
+        <li>Inaliénabilité : valide si intérêt sérieux + limitée dans le temps</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Clauses de sortie :</strong></p>
+      <ul>
+        <li><em>Sortie conjointe</em> : le cédant majoritaire entraîne les minoritaires</li>
+        <li><em>Sortie proportionnelle</em> : sur une fraction des titres seulement</li>
+        <li><em>Sortie prioritaire</em> : un associé cède en priorité</li>
+        <li><em>Offre alternative</em> : proposer de vendre OU d'acheter au même prix</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- FORMES SPÉCIALES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="formes">
+<div class="section-header">
+  <div class="section-icon">🏛️</div>
+  <div>
+    <span class="num">CHAPITRES 8–9</span>
+    <h2>Les Formes Spéciales de Sociétés</h2>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Société en Nom Collectif (SNC)</div>
+  <ul>
+    <li>Commerciale par la forme. Associés = <strong>commerçants</strong> (interdit aux mineurs non émancipés)</li>
+    <li>Responsabilité : indéfinie + solidaire + subsidiaire (mise en demeure préalable de la société par acte extrajudiciaire)</li>
+    <li>Capital minimum : aucun</li>
+    <li>Cession des parts : <strong>unanimité des associés</strong> obligatoire (tout clause contraire = non écrite)</li>
+    <li>Gérance : tous associés sauf désignation statutaire. Révocation compliquée selon que gérant est désigné par statuts ou non</li>
+    <li>Dissolution par décès d'un associé (sauf clause contraire)</li>
+    <li>Vote par tête (1 associé = 1 voix)</li>
+    <li>Fiscalité : transparence fiscale → déficits remontent à la société mère (avantage pour les groupes)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">Société en Commandite Simple (SCS)</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Commandités</th><th>Commanditaires</th></tr></thead>
+    <tbody>
+      <tr><td>Qualité</td><td class="yes">Commerçant</td><td class="no">Non commerçant</td></tr>
+      <tr><td>Responsabilité</td><td class="yes">Indéfinie + solidaire</td><td class="no">Limitée aux apports</td></tr>
+      <tr><td>Apport en industrie</td><td class="yes">Possible</td><td class="no">Interdit</td></tr>
+      <tr><td>Actes de gestion externe</td><td class="yes">Possible (gérants)</td><td class="no">Interdit (sinon solidarité)</td></tr>
+      <tr><td>Modification des statuts</td><td colspan="2" style="text-align:center"><strong>Unanimité des commandités + majorité des commanditaires</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Décès d'un commanditaire → sans influence sur la continuité de la société.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">Société Civile</div>
+  <ul>
+    <li>Catégorie résiduelle (ni commerciale par forme, ni commerciale par objet)</li>
+    <li>Responsabilité des associés : indéfinie + conjointe + subsidiaire (procédure lourde : mise en demeure → titre exécutoire → saisie infructueuse → poursuite divisée prorata)</li>
+    <li>Gérant révocable pour juste motif (majorité des associés) ou pour cause légitime (juge)</li>
+    <li>Cession de parts : agrément unanime (sauf descendants/ascendants) → statuts peuvent assouplir</li>
+    <li>Vote : par tête par défaut (= égalité)</li>
+    <li>Unanimité pour les décisions excédant les pouvoirs du gérant (sauf statuts contraires)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">Société en Participation (SEP)</div>
+  <ul>
+    <li><strong>Pas de personnalité morale</strong> → transparente vis-à-vis des tiers</li>
+    <li>Pas de RCS, pas de publicité légale, pas de siège opposable, ne peut pas être mise en procédure collective</li>
+    <li>Entre associés : réalité juridique</li>
+    <li>Chaque associé contracte en son propre nom avec les tiers</li>
+    <li>Solidarité envers les tiers si objet commercial + agissements en qualité d'associé + immixtion</li>
+    <li>Preuve de l'existence : par tous moyens</li>
+    <li>Très utilisée en construction (BTP), co-production, pools financiers</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">Société Créée de Fait</div>
+  <p>= partenariat non intentionnel entre personnes se comportant comme associés.</p>
+  <div class="grid2">
+    <div>
+      <p><strong>≠ Société de fait</strong> = société annulée après immatriculation</p>
+      <p><strong>Preuve par un associé :</strong> apports + participation aux bénéfices/pertes + affectio societatis</p>
+    </div>
+    <div>
+      <p><strong>Preuve par un tiers :</strong> apparence de société suffit (appréciée globalement)</p>
+      <p><strong>Régime :</strong> même que la SEP (engagement des associés envers tiers)</p>
+    </div>
+  </div>
+  <p style="margin-top:0.6rem">Typologies : concubins, époux séparés de biens.</p>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- TABLEAUX COMPARATIFS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="tableaux">
+<div class="section-header">
+  <div class="section-icon">📋</div>
+  <div>
+    <span class="num">RÉCAP</span>
+    <h2>Tableaux Comparatifs</h2>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Tableau comparatif des principales formes sociales</div>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Critère</th>
+        <th>SNC</th>
+        <th>SCS</th>
+        <th>SARL</th>
+        <th>SA</th>
+        <th>SAS</th>
+        <th>SC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Commerciale par forme ?</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="no">Non</td>
+      </tr>
+      <tr>
+        <td>Personalité morale</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+      </tr>
+      <tr>
+        <td>Capital minimum</td>
+        <td class="no">Aucun</td>
+        <td class="no">Aucun</td>
+        <td class="no">Aucun</td>
+        <td class="yes">37 000 €</td>
+        <td class="no">Aucun</td>
+        <td class="no">Aucun</td>
+      </tr>
+      <tr>
+        <td>Responsabilité associés</td>
+        <td>Indéfinie + solidaire</td>
+        <td>Commandités : indéfinie. Commanditaires : limitée</td>
+        <td>Limitée aux apports</td>
+        <td>Limitée aux apports</td>
+        <td>Limitée aux apports</td>
+        <td>Indéfinie + conjointe</td>
+      </tr>
+      <tr>
+        <td>Associés commerçants</td>
+        <td class="yes">Oui (tous)</td>
+        <td class="cond">Commandités seulement</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+      </tr>
+      <tr>
+        <td>Cession de parts</td>
+        <td>Unanimité requise</td>
+        <td>Unanimité (assouplissements possibles)</td>
+        <td>Libre entre associés / agrément pour tiers (statuts)</td>
+        <td>Principe de libre négociabilité (agrément possible si non cotée)</td>
+        <td>Libre (statuts)</td>
+        <td>Agrément unanime (sauf exceptions statutaires)</td>
+      </tr>
+      <tr>
+        <td>Apport en industrie</td>
+        <td class="yes">Oui</td>
+        <td class="cond">Commandités seulement</td>
+        <td class="yes">Oui</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="yes">Oui</td>
+      </tr>
+      <tr>
+        <td>Commissaire aux comptes</td>
+        <td class="cond">Si seuils dépassés</td>
+        <td class="cond">Si seuils dépassés</td>
+        <td class="cond">Si seuils dépassés</td>
+        <td class="yes">Obligatoire</td>
+        <td class="cond">Si seuils dépassés</td>
+        <td class="cond">Si demande associés</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Les délais de prescription à retenir</div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Action</th><th>Délai</th><th>Point de départ</th></tr></thead>
+    <tbody>
+      <tr><td>Nullité de la société</td><td><strong>2 ans</strong></td><td>Jour où la nullité est encourue</td></tr>
+      <tr><td>Nullité des décisions sociales</td><td><strong>2 ans</strong></td><td>Jour où la nullité est encourue</td></tr>
+      <tr><td>Responsabilité civile des dirigeants (SA, SAS, SCA, SARL)</td><td><strong>3 ans</strong></td><td>Fait dommageable ou sa révélation si dissimulé</td></tr>
+      <tr><td>Responsabilité civile des dirigeants (autres sociétés)</td><td><strong>5 ans</strong></td><td>Connaissance ou possible connaissance des faits</td></tr>
+      <tr><td>Action en responsabilité pour insuffisance d'actif</td><td><strong>3 ans</strong></td><td>Ouverture de la procédure collective</td></tr>
+      <tr><td>Action en responsabilité fondée sur nullité d'une décision sociale</td><td><strong>3 ans</strong></td><td>Décision d'annulation passée en force de chose jugée</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- QCM -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="qcm">
+<div class="section-header">
+  <div class="section-icon">🎯</div>
+  <div>
+    <span class="num">ENTRAÎNEMENT</span>
+    <h2>QCM d'Entraînement</h2>
+  </div>
+</div>
+
+<!-- Q1 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.01</span>La société fictive (société de façade) est :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q1')"><span class="opt-letter">A</span><span class="opt-text">Inexistante</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q1')"><span class="opt-letter">B</span><span class="opt-text">Nulle</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q1')"><span class="opt-letter">C</span><span class="opt-text">Valable mais inopposable aux tiers</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q1')"><span class="opt-letter">D</span><span class="opt-text">Transformée d'office en société en participation</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q1', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q1">
+    <strong>Réponse : B — Nulle.</strong> La Cour de cassation (com. 16 juin 1992) a fermement écarté la notion d'inexistence au profit de la nullité. La société fictive est nulle, pas inexistante. Piège classique de QCM.
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.02</span>L'apport en industrie compte-t-il dans le calcul du capital social ?</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q2')"><span class="opt-letter">A</span><span class="opt-text">Oui, intégralement</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q2')"><span class="opt-letter">B</span><span class="opt-text">Oui, mais à concurrence de la valeur estimée par les associés</span></div>
+    <div class="option" onclick="selectOpt(this,'C',true,'q2')"><span class="opt-letter">C</span><span class="opt-text">Non</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q2')"><span class="opt-letter">D</span><span class="opt-text">Seulement dans les SARL</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q2', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q2">
+    <strong>Réponse : C — Non.</strong> Art. 1843-2 al. 2 C. civ. L'apport en industrie ne compte pas dans le capital social. Cela n'empêche pas l'apporteur en industrie d'être un associé à part entière avec droit de vote et vocation aux bénéfices.
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.03</span>Une clause léonine est :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q3')"><span class="opt-letter">A</span><span class="opt-text">Nulle et entraîne la nullité de la société</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q3')"><span class="opt-letter">B</span><span class="opt-text">Réputée non écrite</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q3')"><span class="opt-letter">C</span><span class="opt-text">Valable si tous les associés y consentent</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q3')"><span class="opt-letter">D</span><span class="opt-text">Seulement interdite dans les SA</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q3', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q3">
+    <strong>Réponse : B — Réputée non écrite.</strong> Art. 1844-1 al. 2 C. civ. La clause léonine n'entraîne pas la nullité de la société, elle est seulement réputée non écrite. Attention : "nulle" ≠ "réputée non écrite". Elle est interdite dans toutes les sociétés, même avec consentement unanime.
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.04</span>Quand une société anonyme est-elle engagée par un acte de son dirigeant dépassant l'objet social ?</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q4')"><span class="opt-letter">A</span><span class="opt-text">Jamais : l'objet social délimite strictement les pouvoirs du dirigeant</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q4')"><span class="opt-letter">B</span><span class="opt-text">Toujours : la SA est engagée même si l'acte dépasse l'objet social</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q4')"><span class="opt-letter">C</span><span class="opt-text">Seulement si le tiers était de bonne foi</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q4')"><span class="opt-letter">D</span><span class="opt-text">Seulement si l'assemblée générale ratifie l'acte</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q4', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q4">
+    <strong>Réponse : B — Toujours.</strong> Dans les sociétés à risque limité (SA, SARL, SAS...), la société est engagée même si l'acte ne relève pas de l'objet social. C'est l'opposé pour les sociétés à risque illimité (SNC, SC) où l'objet social limite les pouvoirs du dirigeant vis-à-vis des tiers.
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.05</span>La transformation d'une société :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q5')"><span class="opt-letter">A</span><span class="opt-text">Crée une nouvelle personne morale</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q5')"><span class="opt-letter">B</span><span class="opt-text">Entraîne le maintien des dirigeants en place</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q5')"><span class="opt-letter">C</span><span class="opt-text">Libère les associés de leurs engagements antérieurs</span></div>
+    <div class="option" onclick="selectOpt(this,'D',true,'q5')"><span class="opt-letter">D</span><span class="opt-text">N'entraîne pas la création d'une personne morale nouvelle</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q5', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q5">
+    <strong>Réponse : D.</strong> Art. 1844-3 C. civ. La transformation ne crée pas une nouvelle PM. Les engagements, qualité d'associé et contrats de travail sont maintenus. En revanche, les dirigeants ne sont PAS maintenus — c'est le piège de B.
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.06</span>L'action ut singuli permet à un associé de :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q6')"><span class="opt-letter">A</span><span class="opt-text">Réclamer des dommages-intérêts à titre personnel au dirigeant fautif</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q6')"><span class="opt-letter">B</span><span class="opt-text">Agir en justice au nom de la société pour obtenir une allocation de dommages-intérêts au profit de la société</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q6')"><span class="opt-letter">C</span><span class="opt-text">Révoquer un dirigeant sans passer par l'assemblée générale</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q6')"><span class="opt-letter">D</span><span class="opt-text">Demander la dissolution de la société</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q6', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q6">
+    <strong>Réponse : B.</strong> L'action ut singuli (art. 1843-5 C. civ.) est intentée par un associé mais AU NOM de la société. Les dommages-intérêts vont à la société, pas à l'associé. Elle est subsidiaire (carence des représentants légaux) et conservatoire. L'action individuelle (A) est distincte et exige un préjudice personnel.
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.07</span>Dans une société en nom collectif, la cession de parts sociales :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q7')"><span class="opt-letter">A</span><span class="opt-text">Est libre entre associés</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q7')"><span class="opt-letter">B</span><span class="opt-text">Requiert l'accord des deux tiers des associés</span></div>
+    <div class="option" onclick="selectOpt(this,'C',true,'q7')"><span class="opt-letter">C</span><span class="opt-text">Requiert le consentement unanime de tous les associés, y compris entre associés</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q7')"><span class="opt-letter">D</span><span class="opt-text">Est interdite pendant les 5 premières années</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q7', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q7">
+    <strong>Réponse : C.</strong> Art. L. 221-13 al. 2 C. com. L'unanimité est requise même entre associés, même au profit du conjoint. Toute clause contraire est réputée non écrite. C'est la marque de l'intuitu personae très fort de la SNC.
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.08</span>La réunion de toutes les parts sociales en une seule main entraîne-t-elle automatiquement la dissolution de la société ?</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q8')"><span class="opt-letter">A</span><span class="opt-text">Oui, immédiatement et de plein droit</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q8')"><span class="opt-letter">B</span><span class="opt-text">Oui, mais uniquement si l'associé unique le demande dans les 6 mois</span></div>
+    <div class="option" onclick="selectOpt(this,'C',true,'q8')"><span class="opt-letter">C</span><span class="opt-text">Non : il faut une demande d'un tiers intéressé ; l'associé unique dispose de 6 mois pour régulariser</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q8')"><span class="opt-letter">D</span><span class="opt-text">Non, la société devient de plein droit une EURL</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q8', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q8">
+    <strong>Réponse : C.</strong> Art. 1844-5 C. civ. La dissolution n'est pas automatique. Elle requiert une demande d'un tiers. L'associé unique a 6 mois pour régulariser. Si l'associé unique est une PM, il y a transmission universelle du patrimoine sans liquidation.
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.09</span>Un administrateur de SA est révocable :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q9')"><span class="opt-letter">A</span><span class="opt-text">Uniquement pour juste motif</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q9')"><span class="opt-letter">B</span><span class="opt-text">Ad nutum (sans motif)</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q9')"><span class="opt-letter">C</span><span class="opt-text">Uniquement à l'initiative du Président du CA</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q9')"><span class="opt-letter">D</span><span class="opt-text">Uniquement à la fin de son mandat</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q9', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q9">
+    <strong>Réponse : B — Ad nutum.</strong> Art. L. 225-18 al. 2 C. com. Les administrateurs de SA sont révocables ad nutum, c'est-à-dire à tout moment et sans avoir à justifier d'un motif. C'est un principe d'ordre public selon la jurisprudence. Même le Président du CA est révocable ad nutum (mais pas le DG qui n'assume pas les fonctions de Président).
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.10</span>Quel est le délai de prescription de l'action en nullité d'une décision sociale depuis l'ordonnance de mars 2025 ?</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q10')"><span class="opt-letter">A</span><span class="opt-text">5 ans</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q10')"><span class="opt-letter">B</span><span class="opt-text">3 ans</span></div>
+    <div class="option" onclick="selectOpt(this,'C',true,'q10')"><span class="opt-letter">C</span><span class="opt-text">2 ans</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q10')"><span class="opt-letter">D</span><span class="opt-text">1 an</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q10', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q10">
+    <strong>Réponse : C — 2 ans.</strong> Art. 1844-14 C. civ., modifié par l'Ord. 2025-229 du 12 mars 2025. Avant cette réforme, le délai était de 3 ans. Ce changement récent est un point très susceptible de tomber en QCM. Exception : fusions, scissions et modifications du capital (délai différent).
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.11</span>La violation d'une clause statutaire par un dirigeant entraîne :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q11')"><span class="opt-letter">A</span><span class="opt-text">La nullité de l'acte accompli</span></div>
+    <div class="option" onclick="selectOpt(this,'B',false,'q11')"><span class="opt-letter">B</span><span class="opt-text">La nullité de la décision et l'inopposabilité aux tiers</span></div>
+    <div class="option" onclick="selectOpt(this,'C',true,'q11')"><span class="opt-letter">C</span><span class="opt-text">Une faute pouvant engager la responsabilité du dirigeant, mais pas la nullité de la décision</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q11')"><span class="opt-letter">D</span><span class="opt-text">La dissolution judiciaire de la société</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q11', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q11">
+    <strong>Réponse : C.</strong> La violation des statuts constitue une faute, pas une cause de nullité (sauf exception statutaire dans les SAS). C'est un des grands principes issus de la jurisprudence, confirmé par l'art. 1844-10 al. 4 C. civ. tel que modifié en 2025.
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="qcm-block">
+  <div class="qcm-q"><span class="qcm-num">Q.12</span>Dans une société en participation, un associé qui contracte avec un tiers engage :</div>
+  <div class="qcm-options">
+    <div class="option" onclick="selectOpt(this,'A',false,'q12')"><span class="opt-letter">A</span><span class="opt-text">La société en participation</span></div>
+    <div class="option" onclick="selectOpt(this,'B',true,'q12')"><span class="opt-letter">B</span><span class="opt-text">Uniquement lui-même en son nom personnel</span></div>
+    <div class="option" onclick="selectOpt(this,'C',false,'q12')"><span class="opt-letter">C</span><span class="opt-text">Tous les associés solidairement</span></div>
+    <div class="option" onclick="selectOpt(this,'D',false,'q12')"><span class="opt-letter">D</span><span class="opt-text">Le gérant désigné exclusivement</span></div>
+  </div>
+  <button class="btn-reveal" onclick="toggleReveal('rev-q12', this)">Voir l'explication</button>
+  <div class="qcm-reveal" id="rev-q12">
+    <strong>Réponse : B.</strong> Art. 1872-1 C. civ. Principe : chaque associé contracte en son nom personnel. La SEP n'a pas de personnalité morale, elle n'est pas opposable aux tiers. Exception : solidarité si objet commercial + agissement en qualité d'associé au vu et au su des tiers ou immixtion.
+  </div>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Droit des Affaires 2025–2026 · L3 CCA · Basé sur le cours du professeur<br>
+  Ordonnance n° 2025-229 du 12 mars 2025 intégrée · Loi PACTE 2019 intégrée
+</footer>
+</div>
+
+<script>
+function selectOpt(el, letter, isCorrect, qid) {
+  const block = el.closest('.qcm-block');
+  const opts = block.querySelectorAll('.option');
+  opts.forEach(o => {
+    o.classList.remove('selected','correct','wrong');
+    o.onclick = null;
+  });
+  if (isCorrect) {
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    // find the correct one
+    opts.forEach(o => {
+      const fn = o.getAttribute('onclick');
+      if (!fn && o !== el) {
+        // need to find correct by data - skip for now
+      }
+    });
+  }
+  // reveal auto
+  const rev = block.querySelector('.qcm-reveal');
+  const btn = block.querySelector('.btn-reveal');
+  if (rev) {
+    rev.classList.add('show');
+    if (btn) btn.textContent = 'Masquer';
+  }
+}
+
+function toggleReveal(id, btn) {
+  const el = document.getElementById(id);
+  if (el.classList.contains('show')) {
+    el.classList.remove('show');
+    btn.textContent = 'Voir l\'explication';
+  } else {
+    el.classList.add('show');
+    btn.textContent = 'Masquer';
+  }
+}
+
+// Smooth scroll for nav
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

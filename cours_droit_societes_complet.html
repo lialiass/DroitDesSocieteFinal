@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit des Sociétés — Cours Complet L3 CCA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:       #faf8f4;
+  --paper:    #ffffff;
+  --ink:      #1a1814;
+  --ink2:     #3d3a34;
+  --ink3:     #6b6760;
+  --rule:     #e8e4dc;
+  --accent:   #2c5282;
+  --accent2:  #744210;
+  --gold:     #b7791f;
+  --green:    #276749;
+  --red:      #9b2c2c;
+  --blue-bg:  #ebf4ff;
+  --amber-bg: #fffbeb;
+  --green-bg: #f0fff4;
+  --red-bg:   #fff5f5;
+  --shadow:   0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ── LAYOUT ── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+aside {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #c8c4bc;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3d3a34 transparent;
+}
+aside::-webkit-scrollbar { width: 4px; }
+aside::-webkit-scrollbar-thumb { background: #3d3a34; }
+
+.sidebar-header {
+  padding: 2rem 1.5rem 1rem;
+  border-bottom: 1px solid #2d2b27;
+}
+.sidebar-header .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b6760;
+  margin-bottom: 0.5rem;
+}
+.sidebar-header h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f0ead8;
+  line-height: 1.3;
+}
+
+.toc { padding: 1rem 0 2rem; }
+.toc-part {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #b7791f;
+  padding: 1rem 1.5rem 0.3rem;
+}
+.toc a {
+  display: block;
+  padding: 0.45rem 1.5rem 0.45rem 2rem;
+  font-size: 13px;
+  color: #a09a90;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.toc a:hover, .toc a.active {
+  color: #f0ead8;
+  border-left-color: #b7791f;
+  background: rgba(255,255,255,0.03);
+}
+
+/* ── MAIN ── */
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 840px;
+  padding: 0 3rem 6rem;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.page-header {
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 3rem;
+}
+.page-header .kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.page-header h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.page-header .subtitle {
+  color: var(--ink3);
+  font-size: 15px;
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+/* ── CHAPTER HEADERS ── */
+.chapter {
+  padding-top: 4rem;
+  margin-bottom: 2.5rem;
+}
+.chapter-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.chapter h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+/* ── SECTIONS ── */
+.section { margin-top: 2.5rem; }
+.section h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--gold);
+}
+
+/* ── SUBSECTIONS ── */
+h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink2);
+  margin: 1.5rem 0 0.6rem;
+  text-transform: none;
+}
+
+/* ── PROSE ── */
+p { margin-bottom: 1rem; color: var(--ink2); }
+p:last-child { margin-bottom: 0; }
+
+strong { color: var(--ink); font-weight: 600; }
+em { font-style: italic; }
+
+/* ── CALL-OUT BOXES ── */
+.box {
+  border-radius: 2px;
+  padding: 1.1rem 1.4rem;
+  margin: 1.4rem 0;
+  border: 1px solid;
+  font-size: 15px;
+}
+.box .box-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.box.def    { background: var(--blue-bg);  border-color: #bee3f8; }
+.box.def .box-title  { color: #2b6cb0; }
+.box.warn   { background: var(--amber-bg); border-color: #fbd38d; }
+.box.warn .box-title { color: #c05621; }
+.box.good   { background: var(--green-bg); border-color: #9ae6b4; }
+.box.good .box-title { color: #276749; }
+.box.danger { background: var(--red-bg);   border-color: #fed7d7; }
+.box.danger .box-title { color: #9b2c2c; }
+.box.law    { background: #f7faff; border-color: #c3dafe; border-left: 3px solid #4c6ef5; }
+.box.law .box-title { color: #4c6ef5; }
+
+/* ── LISTS ── */
+ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+li { margin-bottom: 0.35rem; color: var(--ink2); }
+li::marker { color: var(--gold); }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 420px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+thead tr { background: var(--ink); }
+th {
+  padding: 10px 14px;
+  text-align: left;
+  color: #e8e4d8;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: none;
+}
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink2);
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #faf8f4; }
+.yes { color: #276749; font-weight: 600; }
+.no  { color: #9b2c2c; font-weight: 600; }
+.cond { color: #744210; font-weight: 600; }
+
+/* ── KEY POINTS SUMMARY ── */
+.key-points {
+  background: var(--ink);
+  color: #c8c4bc;
+  padding: 1.5rem 1.8rem;
+  margin: 2.5rem 0;
+  border-radius: 2px;
+}
+.key-points .kp-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b7791f;
+  margin-bottom: 0.8rem;
+}
+.key-points ul { margin-bottom: 0; }
+.key-points li { color: #c8c4bc; margin-bottom: 0.5rem; font-size: 14.5px; }
+.key-points li::marker { color: #b7791f; }
+.key-points strong { color: #f0ead8; }
+
+/* ── INLINE CODE ── */
+code {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  background: #edf2f7;
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--accent);
+}
+
+/* ── DIVIDER ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+/* ── QUOTE / ARTICLE ── */
+blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 0.5rem 1.2rem;
+  margin: 1.2rem 0;
+  background: var(--amber-bg);
+  font-style: italic;
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  aside { display: none; }
+  main { padding: 0 1.2rem 4rem; }
+}
+@media (max-width: 600px) {
+  main { padding: 0 1rem 3rem; }
+  .chapter h2 { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ══ SIDEBAR ══ -->
+<aside>
+  <div class="sidebar-header">
+    <div class="label">L3 CCA · 2025–2026</div>
+    <h2>Droit des Sociétés — Cours Complet</h2>
+  </div>
+  <nav class="toc">
+    <div class="toc-part">Introduction</div>
+    <a href="#intro">Qu'est-ce qu'une société ?</a>
+
+    <div class="toc-part">Partie I — Le contrat</div>
+    <a href="#ch1">Ch. 1 — Le contrat de société</a>
+    <a href="#consentement">Le consentement</a>
+    <a href="#capacite">La capacité</a>
+    <a href="#objet">L'objet social</a>
+    <a href="#apports">Les apports</a>
+    <a href="#benefices">Bénéfices & pertes</a>
+    <a href="#affectio">L'affectio societatis</a>
+    <a href="#nullite">La nullité</a>
+
+    <div class="toc-part">Partie II — La PM</div>
+    <a href="#ch2">Ch. 2 — La personnalité morale</a>
+    <a href="#acquisition">Acquisition de la PM</a>
+    <a href="#actes-formation">Les actes pendant la formation</a>
+    <a href="#individualisation">Individualisation</a>
+    <a href="#capital">Le capital social</a>
+    <a href="#responsabilite-pm">Responsabilité de la PM</a>
+
+    <div class="toc-part">Partie III — Les acteurs</div>
+    <a href="#ch3">Ch. 3 — Dirigeants & associés</a>
+    <a href="#pouvoirs">Pouvoirs des dirigeants</a>
+    <a href="#resp-dirig">Responsabilité des dirigeants</a>
+    <a href="#revocation">Révocation</a>
+    <a href="#proc-coll">Procédure collective</a>
+    <a href="#associes">Les associés</a>
+
+    <div class="toc-part">Partie IV — Vie sociale</div>
+    <a href="#ch4">Ch. 4 — Les résultats</a>
+    <a href="#ch5">Ch. 5 — Les crises</a>
+    <a href="#ch6">Ch. 6 — Les évolutions</a>
+    <a href="#ch7">Ch. 7 — Pactes extrastatutaires</a>
+
+    <div class="toc-part">Partie V — Formes spéciales</div>
+    <a href="#snc">La SNC</a>
+    <a href="#scs">La SCS</a>
+    <a href="#sc">La société civile</a>
+    <a href="#sep">La société en participation</a>
+    <a href="#sdf">La société créée de fait</a>
+  </nav>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main>
+
+<header class="page-header">
+  <div class="kicker">Cours complet · L3 CCA · Droit des affaires 2025–2026</div>
+  <h1>Droit des Sociétés</h1>
+  <p class="subtitle">Un cours rédigé, pédagogique et progressif, pour comprendre le fond des notions avant de les réviser.</p>
+</header>
+
+<!-- ══════════════════════════════════════ -->
+<!-- INTRODUCTION -->
+<!-- ══════════════════════════════════════ -->
+<section id="intro" class="chapter">
+  <div class="chapter-kicker">Introduction générale</div>
+  <h2>Qu'est-ce qu'une société, et pourquoi existe-t-elle ?</h2>
+
+  <p>Avant d'entrer dans les mécanismes techniques, il faut comprendre pourquoi le droit a inventé la société. L'idée de base est simple : certains projets économiques sont trop grands, trop risqués ou trop complexes pour qu'une seule personne les porte seule. En s'associant, plusieurs personnes mettent en commun leurs ressources — argent, biens, compétences — pour atteindre un objectif qu'elles n'auraient pas pu réaliser individuellement.</p>
+
+  <p>Mais ce regroupement de personnes et de biens pose immédiatement une question juridique fondamentale : <strong>à qui appartiennent les biens mis en commun ? Qui est responsable des dettes ? Qui peut prendre des décisions ?</strong> C'est pour répondre à ces questions que le droit a créé un outil remarquable : la <strong>personnalité morale</strong>. En attribuant une personnalité juridique à ce groupement, le droit fait comme si la société était elle-même une personne, distincte de ceux qui la composent. Elle peut alors posséder des biens, contracter, agir en justice, être responsable.</p>
+
+  <p>Le droit des sociétés est donc la branche du droit qui organise la création de ces groupements, leur fonctionnement au quotidien, et leur disparition. Pour un étudiant en CCA, maîtriser cette matière est indispensable : vous serez amenés, dans votre vie professionnelle, à traiter les comptes de sociétés, à conseiller sur leur structure, à comprendre les implications juridiques des décisions financières.</p>
+
+  <div class="box warn">
+    <div class="box-title">⚠ Réforme 2025 à connaître absolument</div>
+    L'<strong>Ordonnance n° 2025-229 du 12 mars 2025</strong> a profondément réformé les régimes de nullité en droit des sociétés (nullité de la société, nullité des décisions sociales, nullité des apports). Cette ordonnance est très récente et ses dispositions sont intégrées tout au long de ce cours. Soyez vigilants sur les changements par rapport aux anciennes règles.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 1 — CONTRAT DE SOCIÉTÉ -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch1" class="chapter">
+  <div class="chapter-kicker">Chapitre 1 · Troisième partie</div>
+  <h2>Le Contrat de Société</h2>
+
+  <p>L'article 1832 du Code civil pose la pierre angulaire : <em>« La société est instituée par deux ou plusieurs personnes qui conviennent par contrat d'affecter à une entreprise commune des biens ou leur industrie en vue de partager le bénéfice ou de profiter de l'économie qui pourra en résulter, et de contribuer aux pertes. »</em></p>
+
+  <p>Cette définition révèle trois éléments constitutifs indispensables : des <strong>apports</strong>, une <strong>vocation aux bénéfices</strong> (ou aux économies), et une <strong>contribution aux pertes</strong>. Ajoutons un quatrième élément implicite mais crucial : l'<strong>affectio societatis</strong>, c'est-à-dire la volonté de s'associer.</p>
+
+  <p>La loi est claire : la société nait d'un contrat. Mais attention — un contrat très particulier, car une fois formé, il crée une entité qui dépasse les parties. C'est pourquoi certains auteurs parlent plutôt d'<em>institution</em>. Ce débat théorique (contrat ou institution ?) n'est pas clairement tranché, mais il explique pourquoi le droit des sociétés est parfois plus restrictif que le droit commun des contrats.</p>
+
+  <div class="section" id="consentement">
+    <h3>§1 — Le consentement</h3>
+
+    <p>Comme tout contrat, la société exige un consentement valable de chaque associé. Ce consentement est d'ailleurs donné à deux reprises : d'abord lors de la <strong>signature des statuts</strong>, puis lors de l'<strong>acte d'apport</strong> (quand l'associé transfère effectivement son bien ou son argent à la société). Cette double manifestation n'est pas un hasard — elle reflète l'importance de l'engagement de chaque associé.</p>
+
+    <p>Pour être valable, le consentement doit être exempt de vice. Un associé qui a signé sous l'empire d'une erreur ou d'un dol (tromperie) peut en principe demander la nullité. En pratique, ce type de contentieux est rare et difficile à prouver, car il faut démontrer que le vice a été déterminant de la signature.</p>
+
+    <h4>La société fictive — un consentement de façade</h4>
+
+    <p>Un cas particulier mérite attention : la <strong>société fictive</strong>, aussi appelée société de façade. Il s'agit d'une société dont la création n'est qu'apparente — les associés font semblant de s'associer pour dissimuler une autre réalité (par exemple, pour organiser leur insolvabilité ou échapper à des créanciers). Le consentement existe en apparence, mais il n'est pas sincère.</p>
+
+    <p>La question qui s'est longtemps posée était : une telle société est-elle <em>nulle</em> ou <em>inexistante</em> ? La distinction n'est pas que théorique : une société inexistante n'aurait jamais eu aucune existence juridique, alors qu'une société nulle a existé jusqu'au prononcé de la nullité. La Cour de cassation, dans un arrêt de principe du <strong>22 juin 1999</strong>, a tranché : la société fictive est <strong>nulle</strong>, et non inexistante.</p>
+
+    <div class="box warn">
+      <div class="box-title">⚠ Piège classique de QCM</div>
+      La société fictive est <strong>nulle</strong>, pas inexistante. C'est un piège très fréquent. La conséquence pratique est importante : la nullité produit des effets (notamment, elle entraîne une liquidation), alors que l'inexistence n'en aurait produit aucun.
+    </div>
+  </div>
+
+  <div class="section" id="capacite">
+    <h3>§2 — La capacité</h3>
+
+    <p>La capacité exigée pour participer à une société dépend du type de société en cause, et c'est là une particularité importante du droit des sociétés par rapport au droit commun des contrats.</p>
+
+    <p>Dans les <strong>sociétés qui confèrent la qualité de commerçant</strong> — notamment la société en nom collectif (SNC) — les associés deviennent commerçants du fait de leur participation. Or, pour être commerçant, il faut avoir la <strong>capacité commerciale</strong>. Cela exclut les mineurs non émancipés. Depuis la loi du 15 juin 2010, les mineurs émancipés peuvent devenir commerçants, mais uniquement s'ils ont été judiciairement autorisés à le faire (par le juge des tutelles au moment de l'émancipation, ou par le président du tribunal judiciaire après).</p>
+
+    <p>En revanche, dans les <strong>sociétés à risque limité</strong> (SA, SAS, SARL), les associés n'acquièrent pas la qualité de commerçant. Ces sociétés sont donc accessibles aux mineurs non émancipés et aux majeurs protégés, à condition que les règles de représentation soient respectées (représentation par le tuteur ou le curateur, selon le cas).</p>
+
+    <p>S'agissant des étrangers, leur capacité à s'associer dépend de leur loi nationale. Si la société confère la qualité de commerçant, l'étranger doit remplir les conditions pour exercer le commerce en France. Exception importante : les ressortissants de l'Union européenne ne sont soumis à aucune restriction dans ce domaine.</p>
+
+    <p>Enfin, les <strong>personnes morales</strong> (une société, une association, etc.) peuvent parfaitement être associées d'une autre société. Pour les personnes morales de droit public, les règles sont plus complexes : les collectivités publiques peuvent créer des sociétés d'économie mixte locales, mais ne peuvent prendre des participations dans des sociétés privées que dans des cas précis (services publics locaux, activités d'intérêt général, énergies renouvelables).</p>
+  </div>
+
+  <div class="section" id="objet">
+    <h3>§3 — L'objet social et la raison d'être</h3>
+
+    <h4>L'objet social</h4>
+
+    <p>L'objet social, c'est le <strong>type d'activité choisi par la société dans ses statuts</strong>. C'est, en quelque sorte, la raison pour laquelle la société a été créée. Il ne faut pas le confondre avec plusieurs notions voisines :</p>
+    <ul>
+      <li>Le <strong>but</strong> : pourquoi la société a-t-elle été créée ? (ex. : faire du profit, rendre service)</li>
+      <li>L'<strong>intérêt social</strong> : l'impératif de comportement qui s'impose aux associés et dirigeants</li>
+      <li>L'<strong>activité sociale</strong> : l'activité réellement exercée, qui peut être plus étroite que l'objet statutaire</li>
+    </ul>
+
+    <p>L'objet social doit remplir trois conditions. Il doit d'abord <strong>exister</strong> — sa disparition (que l'objet soit réalisé ou éteint) entraîne la dissolution de la société. Il doit ensuite être <strong>licite</strong>, c'est-à-dire ne pas être contraire à l'ordre public et aux bonnes mœurs. Enfin, il doit être <strong>déterminé</strong> — délimiter clairement la sphère d'activité de la société.</p>
+
+    <p>L'objet social a aussi une importance pratique dans la vie des affaires : dans certaines sociétés, les actes qui dépassent l'objet social ne lient pas la société vis-à-vis des tiers (sociétés à risque illimité). Il permet également de déterminer si une société est civile ou commerciale, lorsque la forme sociale ne l'impose pas.</p>
+
+    <h4>La raison d'être</h4>
+
+    <p>Introduite par la <strong>loi PACTE du 22 mai 2019</strong>, la raison d'être est une nouveauté optionnelle : les associés peuvent choisir d'inscrire dans les statuts les <em>principes dont la société se dote et pour le respect desquels elle entend affecter des moyens dans la réalisation de son activité</em>. Ce n'est en aucun cas une obligation.</p>
+
+    <p>Concrètement, cela permet à une entreprise d'afficher un projet collectif qui donne du sens à son activité. Exemples : la SNCF a inscrit « apporter à chacun la liberté de se déplacer facilement en préservant la planète » ; Carrefour évoque « la transition alimentaire pour tous ». Ces formulations sont inspirantes mais non contraignantes en termes juridiques stricts — elles orientent les décisions sans créer d'obligations juridiques précises.</p>
+  </div>
+
+  <div class="section" id="apports">
+    <h3>§1 (conditions spécifiques) — La mise en commun des apports</h3>
+
+    <h4>Pourquoi les apports sont-ils indispensables ?</h4>
+
+    <p>L'apport est le geste fondateur par lequel chaque associé marque son engagement dans la société. Juridiquement, <strong>l'apport est le contrat par lequel l'associé affecte un bien ou un droit à la société en contrepartie de la remise de titres sociaux</strong> (parts sociales ou actions). Sans apport, pas de société : c'est ce qui distingue l'associé du simple ami ou partenaire. L'apport manifeste l'affectio societatis et constitue la contrepartie des droits sociaux.</p>
+
+    <p>La somme des apports en numéraire et en nature donne la mesure du <strong>capital social</strong>. Retenez ce point : l'apport en industrie, bien qu'il s'agisse d'un vrai apport, n'entre pas dans le calcul du capital.</p>
+
+    <h4>Les trois types d'apports</h4>
+
+    <p><strong>L'apport en numéraire</strong> est le plus simple : l'associé verse une somme d'argent. Il faut ici distinguer deux étapes importantes :</p>
+    <ul>
+      <li>La <strong>souscription</strong> : l'associé s'engage à verser une somme. La société n'est constituée que lorsque la totalité du capital a été souscrite. C'est à partir de ce moment que l'associé acquiert la qualité d'associé — et non pas à la libération.</li>
+      <li>La <strong>libération</strong> : l'associé verse effectivement la somme promise. Le délai de libération varie selon le type de société (aucun délai légal dans les sociétés à risque illimité).</li>
+    </ul>
+
+    <p>Un associé qui n'a pas encore libéré la totalité de son apport bénéficie quand même de l'intégralité de ses droits d'associé (droit de vote, droit aux bénéfices, droit de céder ses titres). Il n'est pas libéré de cette obligation par une cession éventuelle de ses titres — c'est une obligation personnelle.</p>
+
+    <p><strong>L'apport en nature</strong> consiste à apporter un bien autre que de l'argent : un immeuble, un fonds de commerce, des créances, un brevet, du matériel, etc. Quand la société reçoit ce bien en pleine propriété, elle en devient propriétaire et supporte les risques. L'apporteur reçoit des titres sociaux à hauteur de la valeur du bien apporté.</p>
+
+    <p>La difficulté de l'apport en nature, c'est son <strong>évaluation</strong>. Pour éviter les surévaluations (qui gonfleraient artificiellement le capital), la loi impose dans les SA et les SARL la désignation d'un <em>commissaire aux apports</em>, un professionnel indépendant chargé d'évaluer la valeur réelle du bien. Par ailleurs, l'apporteur en nature est tenu des mêmes garanties qu'un vendeur : garantie d'éviction et garantie des vices cachés.</p>
+
+    <p>L'apport en nature peut aussi prendre la forme d'un apport en <em>jouissance</em> (la société n'a que le droit d'utiliser le bien, sans en être propriétaire — comme un bail) ou d'un apport en <em>usufruit</em> ou en <em>nue-propriété</em>. Ces montages sont souvent utilisés pour des raisons de transmission patrimoniale ou fiscale.</p>
+
+    <p><strong>L'apport en industrie</strong> est le plus original : l'associé n'apporte pas d'argent ni de bien, mais son <em>travail, ses compétences, son savoir-faire ou son crédit</em>. C'est un apport de services en quelque sorte. Il est relativement rare en pratique et est même interdit dans les sociétés par actions (SA, SAS, SCA), qui exigent des apports mesurables.</p>
+
+    <p>Son régime est particulier sur plusieurs points. L'apporteur en industrie ne reçoit pas de <em>parts de capital</em> — son apport ne compte pas dans le capital social, car il est successif (les services sont rendus au fur et à mesure) et ne peut pas être saisi par des créanciers. Pourtant, il est un véritable associé : il dispose du droit de vote (attribut politique) et a vocation aux dividendes, aux réserves et au boni de liquidation (attributs financiers). Il est seulement privé des attributs patrimoniaux.</p>
+
+    <div class="box def">
+      <div class="box-title">📌 Récapitulatif des apports</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Dans le capital ?</th><th>Autorisé en SA/SAS ?</th><th>Titres de capital ?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Numéraire</strong></td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+            <tr><td><strong>Nature</strong></td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td></tr>
+            <tr><td><strong>Industrie</strong></td><td class="no">Non</td><td class="no">Non</td><td class="no">Non (parts d'industrie)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="benefices">
+    <h3>§2 — La vocation aux bénéfices et la contribution aux pertes</h3>
+
+    <h4>Pourquoi tout le monde doit avoir vocation aux bénéfices</h4>
+
+    <p>La vocation aux bénéfices est un élément constitutif de la société : tout associé doit avoir la possibilité de recevoir une part des bénéfices. Mais <em>avoir vocation</em> ne veut pas dire <em>recevoir la même part</em>. En réalité, la loi permet des inégalités de traitement, par exemple pour récompenser les associés qui jouent un rôle plus important dans la société. Ce qui est interdit, en revanche, c'est d'exclure complètement un associé des bénéfices — ou de lui en attribuer la totalité.</p>
+
+    <p>Cette règle trouve sa limite dans la <strong>prohibition des clauses léonines</strong>, ainsi nommées en référence à la fable de La Fontaine où le lion s'attribue toutes les parts. L'article 1844-1 du Code civil dispose qu'est réputée <em>non écrite</em> toute clause qui attribue à un associé la totalité du profit ou l'exonère de la totalité des pertes. De même, il est interdit d'exclure complètement un associé du profit.</p>
+
+    <div class="box warn">
+      <div class="box-title">⚠ Nuance importante : nulle ≠ non écrite</div>
+      La clause léonine n'est pas <em>nulle</em> — elle est <em>réputée non écrite</em>. La différence est subtile mais importante : une clause nulle entacherait potentiellement le contrat entier, alors qu'une clause réputée non écrite est simplement ignorée. La société reste valable, la clause est simplement écartée.
+    </div>
+
+    <h4>La contribution aux pertes — une notion souvent mal comprise</h4>
+
+    <p>La contribution aux pertes est également un élément constitutif de la société. Mais attention à ne pas la confondre avec <strong>l'obligation aux dettes</strong>, qui est une notion différente et propre aux sociétés à risque illimité.</p>
+
+    <p>La <em>contribution aux pertes</em> concerne les rapports entre associés : en cas de perte, chaque associé doit contribuer à hauteur de sa participation. Mais en pratique, cette contribution ne se matérialise pas immédiatement : les pertes sont d'abord portées au passif du bilan (en « report à nouveau négatif »), ce qui réduit les capitaux propres mais ne vide pas le portefeuille des associés.</p>
+
+    <p>C'est seulement à la <strong>dissolution de la société</strong> que les associés sont vraiment mis à contribution : si, après liquidation, les actifs ne suffisent pas à rembourser les apports, les associés ne récupèrent pas leur mise initiale. Ils ont donc « contribué aux pertes » au sens réel du terme.</p>
+  </div>
+
+  <div class="section" id="affectio">
+    <h3>§3 — L'affectio societatis</h3>
+
+    <p>L'affectio societatis est sans doute la notion la plus difficile à saisir du droit des sociétés, car elle est à la fois évidente et insaisissable. On peut la définir comme la <strong>volonté de participer activement à la vie de la société, sur un pied d'égalité avec les autres associés, en vue du succès de l'entreprise commune</strong>.</p>
+
+    <p>Ce n'est pas simplement le consentement à signer le contrat — c'est quelque chose de plus : une disposition d'esprit, une adhésion sincère au projet collectif. L'étendue de cette volonté de collaboration varie cependant considérablement d'une société à l'autre. Dans une SNC familiale, on attend des associés une implication très forte ; dans une grande SA cotée, un actionnaire minoritaire qui a simplement acheté des actions en Bourse n'a qu'un affectio societatis minimal.</p>
+
+    <h4>À quoi sert cette notion ?</h4>
+
+    <p>L'affectio societatis est surtout invoqué dans deux types de situations :</p>
+    <p>D'abord, pour détecter une <strong>société fictive</strong> : si le consentement exprimé ne correspond pas à une véritable adhésion aux éléments du contrat de société, si l'un des associés n'a aucune intention réelle de collaborer, l'affectio societatis fait défaut et la société peut être annulée.</p>
+    <p>Ensuite, pour identifier une <strong>société créée de fait</strong> : quand des personnes n'ont pas formellement créé de société mais se comportent comme des associés (elles mettent des biens en commun, partagent les bénéfices et les pertes), le juge peut reconnaître l'existence d'une société en se fondant notamment sur la preuve de l'affectio societatis.</p>
+    <p>Enfin, en cas de <strong>mésentente grave</strong> entre associés, la disparition de l'affectio societatis peut justifier la dissolution judiciaire de la société.</p>
+  </div>
+
+  <div class="section" id="nullite">
+    <h3>§3 — La nullité des sociétés</h3>
+
+    <h4>Pourquoi le législateur limite les cas de nullité</h4>
+
+    <p>Le droit commun des contrats sanctionne normalement les vices de formation par la nullité. Mais en droit des sociétés, le législateur a progressivement réduit les hypothèses de nullité, et pour une bonne raison : annuler une société, c'est souvent interrompre une activité économique, licencier des salariés, léser des créanciers. Les conséquences sociales et économiques sont potentiellement désastreuses.</p>
+
+    <p>La grande réforme en la matière est l'<strong>Ordonnance n° 2025-229 du 12 mars 2025</strong>, qui a réduit encore davantage les causes de nullité.</p>
+
+    <h4>Les causes de nullité après la réforme 2025</h4>
+
+    <p>Selon le nouvel article 1844-10 alinéa 1er du Code civil, la nullité de la société ne peut désormais résulter que de deux causes :</p>
+    <ol>
+      <li>L'<strong>incapacité de tous les fondateurs</strong> (et non plus d'un seul, contrairement au droit commun des contrats)</li>
+      <li>La violation des dispositions fixant un <strong>nombre minimal de deux associés</strong></li>
+    </ol>
+
+    <p>La réforme de 2025 est remarquable par ce qu'elle ne dit pas : elle est silencieuse sur les <em>vices du consentement</em>. Cela laisse penser qu'il faudrait revenir au droit commun des contrats pour ces hypothèses. Quant à l'<em>illicéité de l'objet social</em>, la logique est la suivante : si l'objet est partiellement illicite, seule la partie illicite est réputée non écrite, la société subsiste ; si l'objet est entièrement illicite ou n'existe pas, la société est dissoute (art. 1844-7, 2°).</p>
+
+    <p>Les clauses statutaires contraires à une disposition impérative du droit des sociétés, lorsque cette disposition ne prévoit pas la nullité comme sanction, sont désormais simplement <strong>réputées non écrites</strong> — pas nulles, ce qui évite de contaminer l'ensemble du contrat.</p>
+
+    <h4>L'action en nullité et ses effets</h4>
+
+    <p>L'action en nullité est encadrée de manière à décourager son exercice abusif. Elle se prescrit par <strong>2 ans</strong> à compter du jour où la nullité est encourue (délai réduit par la réforme 2025, qui était auparavant de 3 ans). Par ailleurs, si la cause de nullité disparaît avant que le juge statue, l'action est éteinte — c'est la <em>régularisation</em>.</p>
+
+    <p>Si la nullité est quand même prononcée, elle produit un effet original : <strong>pas de rétroactivité</strong>. Contrairement à la nullité de droit commun, qui anéantit le contrat rétroactivement, la nullité d'une société ne remet pas en cause les actes accomplis avant son prononcé. Elle produit les effets d'une dissolution judiciaire et entraîne la liquidation de la société pour l'avenir. Les tiers qui avaient traité avec la société en croyant à sa régularité peuvent exiger l'exécution des engagements pris.</p>
+
+    <div class="key-points">
+      <div class="kp-title">🎯 Points clés — Chapitre 1</div>
+      <ul>
+        <li><strong>Société fictive = nulle</strong>, jamais inexistante (Cass. com. 1999)</li>
+        <li>Le consentement est donné <strong>deux fois</strong> : signature des statuts + acte d'apport</li>
+        <li>L'apport en industrie est <strong>hors capital social</strong>, mais donne droit de vote</li>
+        <li>L'apport en industrie est <strong>interdit dans les SA, SAS, SCA</strong></li>
+        <li>La clause léonine est réputée <strong>non écrite</strong> (pas nulle → société subsiste)</li>
+        <li>Nullité de la société : <strong>2 causes seulement</strong> depuis l'Ord. 2025 (incapacité de TOUS les fondateurs, ou violation du minimum de 2 associés)</li>
+        <li>Nullité de la société : <strong>prescription 2 ans</strong> (réforme 2025), <strong>pas de rétroactivité</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 2 — PERSONNALITÉ MORALE -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch2" class="chapter">
+  <div class="chapter-kicker">Chapitre 2</div>
+  <h2>La Personnalité Morale</h2>
+
+  <p>La personnalité morale est une <strong>fiction juridique</strong> — mais une fiction extrêmement puissante. Elle consiste à traiter un groupement comme s'il était une personne à part entière, capable d'avoir des droits et des obligations. Grâce à la personnalité morale, la société peut posséder des biens en son nom propre, conclure des contrats, embaucher du personnel, ester en justice, et même commettre des infractions pénales.</p>
+
+  <p>Deux théories s'affrontent sur la nature de la personnalité morale. La <em>théorie de la fiction</em> soutient que seul l'État peut accorder cette personnalité. La <em>théorie de la réalité technique</em> affirme qu'un groupement acquiert la personnalité morale dès lors qu'il remplit certaines conditions objectives (intérêt distinct, organisation capable de dégager une volonté collective). En pratique, c'est la deuxième théorie qui guide la jurisprudence, mais l'État conserve un rôle de contrôle via les formalités d'immatriculation.</p>
+
+  <div class="section" id="acquisition">
+    <h3>§1 — L'acquisition de la personnalité morale</h3>
+
+    <h4>La naissance en trois étapes</h4>
+
+    <p>La création d'une société est un processus progressif qui suit généralement trois étapes :</p>
+
+    <p><strong>1. Les pourparlers et la promesse de société.</strong> Avant même de rédiger les statuts, les futurs associés discutent, négocient, s'accordent sur les grandes lignes du projet. Ces pourparlers sont libres — leur rupture est en principe sans conséquences, sous réserve de bonne foi. Parfois, les parties concluent une <em>promesse de société</em> (avant-contrat). Si cette promesse est suffisamment précise, elle vaut contrat de société définitivement formé entre les parties.</p>
+
+    <p><strong>2. La rédaction et la signature des statuts.</strong> Les statuts sont l'acte constitutif de la société. Ils doivent être établis par écrit (acte sous seing privé ou acte notarié si un bien soumis à publicité foncière est apporté). La signature des statuts marque la naissance du contrat de société et des obligations des associés. À partir de ce moment, et jusqu'à l'immatriculation, les rapports entre associés sont déjà régis par les statuts — mais la société n'a pas encore de personnalité morale vis-à-vis des tiers.</p>
+
+    <p><strong>3. L'immatriculation au RCS.</strong> Le dossier est déposé par voie électronique via le <em>guichet électronique des formalités des entreprises</em> (géré par l'INPI). Après contrôle formel du dossier, le greffier procède à l'immatriculation et attribue un numéro d'identification. C'est à cet instant précis que la société acquiert la personnalité morale. Dans les huit jours, le greffier publie un avis au BODACC. La société reçoit son <em>Kbis</em>, sa véritable carte d'identité.</p>
+  </div>
+
+  <div class="section" id="actes-formation">
+    <h3>§2 — Le sort des actes passés pendant la période de formation</h3>
+
+    <p>Il peut s'écouler plusieurs semaines — parfois plus — entre la signature des statuts et l'immatriculation. Or, pendant cette période, il est souvent nécessaire d'agir : signer un bail pour les locaux, commander du matériel, ouvrir un compte bancaire, recruter. Mais puisque la société n'a pas encore de personnalité morale, elle ne peut pas s'engager contractuellement. Qui est responsable des actes accomplis en son nom ?</p>
+
+    <p><strong>Le principe</strong> est simple : les engagements pris au nom de la société en formation pèsent personnellement sur ceux qui les ont contractés. Si vous signez un bail « au nom de la société en cours de constitution », c'est vous qui êtes personnellement engagé.</p>
+
+    <p>Mais ce principe connaît une exception remarquable : la <strong>reprise des actes</strong>. Une fois immatriculée, la société peut reprendre à son compte les engagements souscrits pendant la période de formation. Cette reprise produit une <em>substitution rétroactive</em> : c'est comme si la société avait elle-même signé le contrat dès l'origine. Et l'associé qui avait agi est rétroactivement déchargé de toute obligation personnelle — sans même que le cocontractant ait son mot à dire.</p>
+
+    <p>La reprise obéit à des modalités strictes selon le moment où les actes ont été accomplis :</p>
+    <ul>
+      <li>Actes passés <strong>avant la signature des statuts</strong> : reprise automatique si ces actes sont recensés dans un état annexé aux statuts. La signature vaut ratification.</li>
+      <li>Actes passés <strong>entre la signature et l'immatriculation</strong> : reprise automatique si un mandat a été accordé dans les statuts ou dans un acte séparé. Ce mandat ne peut pas être général — il doit viser des actes déterminés.</li>
+      <li>Actes de <strong>n'importe quelle date</strong> : reprise possible après l'immatriculation par décision spéciale des associés (normalement à la majorité).</li>
+    </ul>
+  </div>
+
+  <div class="section" id="individualisation">
+    <h3>§3 — L'individualisation de la personne morale</h3>
+
+    <p>Comme une personne physique, la société se caractérise par des attributs d'identité.</p>
+
+    <p><strong>La dénomination sociale</strong> est le nom de la société, choisi librement. Elle ne peut pas être identique ou trop proche de celle d'un concurrent (risque d'action en concurrence déloyale). Elle doit être suivie de la mention de la forme sociale (« SARL », « SA »...) pour informer les tiers sur le type de société.</p>
+
+    <p><strong>Le siège social</strong> est le lieu du principal établissement. Il figure dans les statuts et a de multiples fonctions : il détermine où la société reçoit ses assignations en justice, où s'accomplissent les formalités de publicité, et surtout il détermine la nationalité de la société. Si le siège statutaire et le siège réel ne coïncident pas, les tiers peuvent choisir le plus favorable à leurs intérêts.</p>
+
+    <p>Sur la <strong>nationalité</strong> : en France, le critère principal est celui du siège social. Toute société dont le siège est en France a la nationalité française. Par exception, dans les secteurs sensibles (banque, presse, concession de service public), on prend aussi en compte la nationalité des personnes qui contrôlent la société — c'est le <em>critère du contrôle</em>.</p>
+
+    <p>La <strong>qualité civile ou commerciale</strong> d'une société est déterminée par deux critères, le premier primant sur le second : la <em>forme</em> puis l'<em>objet</em>. Certaines sociétés sont commerciales par leur forme quelle que soit leur activité : la SNC, la SCS, la SARL, la SA, la SCA et la SAS. Pour les autres (société civile, société en participation...), c'est l'objet de l'activité qui détermine leur nature. Cette distinction a des conséquences importantes : les sociétés commerciales relèvent des tribunaux de commerce.</p>
+  </div>
+
+  <div class="section" id="capital">
+    <h3>§4 — La dotation de la personne morale : le capital social</h3>
+
+    <h4>Le capital, bien plus qu'un chiffre</h4>
+
+    <p>Le capital social est égal, au jour de la constitution, à la somme des apports en numéraire et en nature (hors apports en industrie). Mais c'est bien plus qu'un simple chiffre dans les statuts. Il remplit plusieurs fonctions fondamentales :</p>
+
+    <ul>
+      <li><strong>Financement :</strong> c'est la dotation initiale qui permet à la société de démarrer et de financer ses investissements.</li>
+      <li><strong>Gage des créanciers :</strong> le capital représente la garantie théorique que la société ne distribuera pas tout aux associés sans désintéresser les créanciers. C'est le principe d'<em>intangibilité du capital</em> : les associés ne peuvent pas demander le remboursement de leurs apports tant que la société n'est pas dissoute, et le capital ne peut pas être distribué sous forme de dividendes.</li>
+      <li><strong>Clé de répartition du pouvoir :</strong> le nombre de voix de chaque associé est généralement proportionnel au capital détenu.</li>
+    </ul>
+
+    <p>Concernant le capital minimum, la loi impose <strong>37 000 € pour les SA et les SCA uniquement</strong>. Pour toutes les autres formes (SARL, SAS, SNC, sociétés civiles), aucun minimum n'est exigé. Une société peut donc être créée avec un capital d'un euro, voire zéro si tous les associés n'apportent que de l'industrie. Cette liberté peut sembler avantageuse mais elle a ses dangers : la sous-capitalisation est un problème chronique des sociétés françaises, qui les expose à des difficultés financières rapides.</p>
+
+    <h4>Les capitaux propres — ce que vaut vraiment la société</h4>
+
+    <p>Il ne faut pas confondre capital social et capitaux propres. Les <strong>capitaux propres</strong> représentent la valeur nette réelle de la société à un instant donné : ils comprennent le capital social, les réserves constituées au fil du temps, et le résultat de l'exercice — ou, en négatif, les pertes non apurées.</p>
+
+    <p>Une règle importante concerne les SA et les SARL : si les capitaux propres tombent en dessous de <strong>la moitié du capital social</strong>, les associés doivent réagir dans un délai précis (avant la clôture du deuxième exercice suivant). Ils peuvent soit dissoudre la société, soit reconstituer les capitaux propres (augmentation de capital, réduction des pertes), soit réduire le capital social pour l'aligner sur la réalité.</p>
+
+    <h4>Les comptes courants d'associés</h4>
+
+    <p>Les associés peuvent également financer leur société en lui <strong>prêtant de l'argent</strong> — ce sont les fameuses « avances en compte courant ». Ce mécanisme est très souple : pas d'intervention des organes collectifs ni du commissaire aux comptes (sauf si le prêt est rémunéré). Les associés peuvent demander à tout moment le remboursement de ces avances, ce qui peut fragiliser la trésorerie de la société.</p>
+
+    <p>Une règle fondamentale : le compte d'un dirigeant social ne peut jamais être <strong>débiteur</strong> dans une SARL ou dans une société par actions. Autrement dit, la société ne peut pas prêter d'argent à son dirigeant. Cette interdiction est sanctionnée par la nullité de l'opération, et peut même constituer un abus de biens sociaux.</p>
+
+    <div class="key-points">
+      <div class="kp-title">🎯 Points clés — Chapitre 2</div>
+      <ul>
+        <li>La personnalité morale est acquise à l'<strong>immatriculation au RCS</strong> (pas à la signature des statuts)</li>
+        <li>La reprise des actes produit une <strong>substitution rétroactive</strong> sans accord du cocontractant</li>
+        <li>Capital minimum légal : <strong>37 000 € uniquement pour les SA et SCA</strong></li>
+        <li>Capitaux propres &lt; ½ capital social → obligation d'agir en SA et SARL (reconstituer ou dissoudre)</li>
+        <li>Compte courant d'associé ≠ apport. Le compte d'un dirigeant ne peut pas être <strong>débiteur</strong></li>
+        <li>Nationalité d'une société : critère du <strong>siège social</strong> (principe) ou du <strong>contrôle</strong> (secteurs sensibles)</li>
+        <li>Responsabilité pénale des PM : depuis 1994, toutes les PM sauf l'État et les collectivités territoriales</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 3 — ACTEURS -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch3" class="chapter">
+  <div class="chapter-kicker">Chapitre 3</div>
+  <h2>Les Acteurs de la Société</h2>
+
+  <p>Une société est animée par deux types d'acteurs aux rôles bien distincts : les <strong>dirigeants</strong>, qui gèrent et représentent la société, et les <strong>associés</strong>, qui en sont les propriétaires et exercent un contrôle collectif. Ces deux catégories ne sont pas étanches — un associé peut être dirigeant — mais leurs statuts juridiques sont fondamentalement différents.</p>
+
+  <div class="section">
+    <h3>Section 1 — Les dirigeants sociaux</h3>
+
+    <p>Les dirigeants sont les <strong>mandataires sociaux</strong> de la société. Ils agissent en son nom et pour son compte, à la manière d'un mandataire au sens de l'article 1984 du Code civil. Mais leur mandat est particulier : il est davantage <em>institutionnel</em> que contractuel. Cela signifie que leurs pouvoirs sont largement définis par la loi, et non seulement par le contrat qui les lie à la société.</p>
+
+    <p>Une règle importante en matière de responsabilité : le droit français assimile le <strong>dirigeant de fait</strong> au dirigeant de droit. Si une personne s'immisce dans la direction effective de la société — en exerçant un contrôle réel et continu sur la gestion — elle peut être tenue des mêmes responsabilités qu'un dirigeant officiel, même sans titre.</p>
+
+    <div class="section" id="pouvoirs">
+      <h3>§2 — Les pouvoirs des dirigeants</h3>
+
+      <h4>Dans l'ordre interne</h4>
+      <p>Dans leurs rapports avec les autres organes (associés, conseil d'administration, conseil de surveillance), les dirigeants ont tous pouvoirs pour accomplir les actes de gestion dans l'intérêt de la société. Ils ont une <strong>obligation de loyauté</strong> qui leur interdit d'agir dans leur intérêt personnel au détriment de la société. La loi leur impose de respecter les prérogatives des associés pour les décisions excédant la gestion ordinaire (augmentation de capital, modification des statuts, etc.).</p>
+
+      <h4>Dans l'ordre externe</h4>
+      <p>Les pouvoirs des dirigeants vis-à-vis des tiers soulèvent trois hypothèses importantes, selon lesquelles les solutions varient :</p>
+
+      <p><strong>1re hypothèse : l'acte dépasse l'objet social.</strong> La solution dépend du type de société. Dans les <em>sociétés à risque limité</em> (SARL, SA, SAS), la société est engagée même si l'acte ne relève pas de l'objet social. Le dirigeant a tout pouvoir vis-à-vis des tiers, quelle que soit l'activité. Dans les <em>sociétés à risque illimité</em> (SNC, société civile), la société n'est engagée que par les actes qui entrent dans l'objet social. Cette différence de traitement s'explique par le fait que dans les sociétés à risque illimité, les associés sont personnellement responsables des dettes — il est donc normal de les protéger davantage.</p>
+
+      <p><strong>2e hypothèse : une clause des statuts limite les pouvoirs du dirigeant.</strong> Ces clauses limitatives sont inopposables aux tiers — qu'ils soient de bonne ou de mauvaise foi. Si le dirigeant a violé une telle clause, la société reste engagée vis-à-vis du tiers. La société peut ensuite se retourner contre le dirigeant fautif, mais elle ne peut pas invoquer la clause pour refuser d'exécuter le contrat.</p>
+
+      <p><strong>3e hypothèse : le dirigeant a agi contre l'intérêt social.</strong> La jurisprudence a évolué sur ce point. Initialement, les actes contraires à l'intérêt social pouvaient être annulés. Puis, dans un arrêt de 2015, la Cour de cassation a décidé que la contrariété à l'intérêt social ne constitue pas, en elle-même, une cause de nullité des engagements pris au nom de la société. Cependant, depuis la réforme du droit des obligations de 2016, l'article 1157 du Code civil prévoit que si le représentant détourne ses pouvoirs, le représenté peut demander la nullité si le tiers avait connaissance du détournement ou ne pouvait l'ignorer.</p>
+    </div>
+
+    <div class="section" id="resp-dirig">
+      <h3>§3 — La responsabilité civile des dirigeants</h3>
+
+      <h4>Envers la société et les associés</h4>
+      <p>Un dirigeant qui commet une faute — manquement à la loi, violation des statuts, faute de gestion — peut voir sa responsabilité civile engagée. Mais par qui ?</p>
+
+      <p>Normalement, c'est la société elle-même qui doit agir, par l'intermédiaire de ses représentants légaux. C'est l'<strong>action ut universi</strong>. Mais si le dirigeant fautif est toujours en place, cette action ne sera probablement jamais intentée — car c'est lui qui décide d'agir au nom de la société. Le droit a donc prévu un mécanisme subsidiaire : l'<strong>action ut singuli</strong> (art. 1843-5 C. civ.), par laquelle un ou plusieurs associés agissent en justice <em>au nom de la société</em>. Les dommages et intérêts obtenus vont à la société, pas aux associés qui ont agi.</p>
+
+      <p>Cette action est subsidiaire (elle suppose une carence des représentants légaux) et conservatoire (elle protège le patrimoine de la société). La loi la protège : toute clause statutaire qui subordonnerait cette action à une autorisation de l'assemblée générale est réputée non écrite.</p>
+
+      <p>Les délais de prescription varient : <strong>3 ans</strong> à compter du fait dommageable pour les SA, SAS, SCA et SARL ; <strong>5 ans</strong> pour les autres sociétés.</p>
+
+      <h4>Envers les tiers</h4>
+      <p>La responsabilité du dirigeant envers les tiers est beaucoup plus encadrée. La jurisprudence exige une <strong>faute détachable de ses fonctions</strong>, c'est-à-dire une faute qui ne soit pas simplement une mauvaise gestion ou une erreur d'appréciation, mais une faute :</p>
+      <ol>
+        <li><strong>Intentionnelle</strong></li>
+        <li>D'une <strong>gravité particulière</strong></li>
+        <li><strong>Incompatible avec l'exercice normal des fonctions</strong></li>
+      </ol>
+      <p>Cette exigence est protectrice des dirigeants : un simple concurrent lésé par une mauvaise décision commerciale ne pourra pas engager la responsabilité personnelle du dirigeant. Mais un tiers victime d'une escroquerie délibérément orchestrée par le dirigeant le pourra.</p>
+    </div>
+
+    <div class="section" id="revocation">
+      <h3>§4 — La révocation des dirigeants</h3>
+
+      <p>Le principe est celui du <strong>parallélisme des formes</strong> : celui qui a nommé le dirigeant est compétent pour le révoquer. En règle générale, la révocation doit être justifiée par un <em>juste motif</em> ou une <em>cause légitime</em> pour protéger le dirigeant contre une révocation arbitraire.</p>
+
+      <p>Mais il existe une exception importante dans les sociétés anonymes : certains dirigeants sont révocables <strong>ad nutum</strong>, c'est-à-dire sans qu'il soit nécessaire de faire valoir un motif précis, à tout moment. Sont révocables ad nutum :</p>
+      <ul>
+        <li>Le <strong>président du conseil d'administration</strong> (SA moniste)</li>
+        <li>Les <strong>administrateurs</strong> de SA</li>
+        <li>Les membres du <strong>conseil de surveillance</strong> (SA dualiste)</li>
+      </ul>
+      <p>En revanche, le directeur général d'une SA (qui n'est pas aussi président) est révocable seulement pour juste motif. Et dans toutes les autres sociétés (SARL, SNC, société civile...), la révocation exige un juste motif.</p>
+    </div>
+
+    <div class="section" id="proc-coll">
+      <h3>§5 — Les dirigeants face à la procédure collective</h3>
+      <p>Quand une société est en difficulté, l'ouverture d'une procédure collective affecte considérablement les pouvoirs des dirigeants :</p>
+      <ul>
+        <li><strong>Sauvegarde :</strong> le dirigeant reste en place et continue à gérer. L'administrateur judiciaire surveille ou assiste.</li>
+        <li><strong>Redressement judiciaire :</strong> le dirigeant est assisté ou co-géré avec l'administrateur, voire dessaisi en cas de mission complète confiée à l'administrateur.</li>
+        <li><strong>Liquidation judiciaire :</strong> dessaisissement total du débiteur. Le liquidateur exerce tous les droits.</li>
+      </ul>
+
+      <p>Les sanctions possibles pour les dirigeants fautifs sont lourdes. Sur le plan civil : la <em>responsabilité pour insuffisance d'actif</em> (uniquement en liquidation judiciaire), si une faute de gestion a contribué à l'insuffisance d'actif — prescription 3 ans. Sur le plan pénal : le <em>délit de banqueroute</em> (5 ans d'emprisonnement et 75 000 € d'amende). Sur le plan professionnel : la <em>faillite personnelle</em> et l'<em>interdiction de diriger</em>, dont la durée ne peut excéder 15 ans.</p>
+    </div>
+  </div>
+
+  <div class="section" id="associes">
+    <h3>Section 2 — Les associés</h3>
+
+    <h4>Droits sociaux démembrés — la cohabitation de l'usufruitier et du nu-propriétaire</h4>
+
+    <p>La question du démembrement des titres sociaux (usufruit / nue-propriété) est fréquente dans les transmissions patrimoniales. Comprendre qui vote et qui reçoit les dividendes est essentiel.</p>
+
+    <p>En droit civil (supplétif pour la plupart des sociétés), le principe est le suivant : le <strong>nu-propriétaire</strong> est l'associé. L'usufruitier a cependant le droit de participer aux décisions collectives (sans être formellement associé) et dispose du droit de vote sur les décisions concernant l'<em>affectation des bénéfices</em> (car il a droit aux dividendes). Sur toutes les autres décisions, le droit de vote appartient au nu-propriétaire. Les statuts peuvent cependant organiser une répartition différente.</p>
+
+    <p>En droit commercial (pour les sociétés par actions, hors SAS), la règle est différente et plus simple : l'<strong>usufruitier vote en AGO</strong>, le <strong>nu-propriétaire vote en AGE</strong>.</p>
+
+    <p>Sur le plan financier, la distinction est importante : les dividendes prélevés sur le <em>bénéfice de l'exercice</em> ont la nature d'un fruit → ils reviennent à l'usufruitier. Les dividendes prélevés sur des <em>réserves</em> ont la nature d'un produit → ils appartiennent au nu-propriétaire (en pratique, la société verse souvent tout à l'usufruitier, et il se crée alors un quasi-usufruit).</p>
+
+    <h4>Les droits fondamentaux de l'associé</h4>
+
+    <p>Tout associé bénéficie de droits <em>politiques</em> (droit de vote, droit d'information, droit de participer aux assemblées) et de droits <em>financiers et patrimoniaux</em> (vocation aux dividendes, droit de céder ses titres, possibilité de les nantir).</p>
+
+    <p>Ces droits politiques sont des prérogatives extrapécuniaires qui ne peuvent pas être retirées par les statuts, sauf dans les cas prévus par la loi. En pratique, la forme de vote est variable : vote par tête dans les sociétés à risque illimité (chaque associé = une voix, quelle que soit sa participation) ; vote par titre dans les sociétés à risque limité (proportionnel au capital, parfois avec des droits de vote double).</p>
+
+    <h4>L'exclusion et le retrait de l'associé</h4>
+
+    <p>La <strong>Cour de cassation</strong> a posé en 1996 un principe : l'exclusion d'un associé par décision de justice est un droit fondamental qui ne peut être prononcée arbitrairement. Cependant, ce principe admet des exceptions : causes légales d'exclusion (retrait obligatoire dans les sociétés cotées si un actionnaire détient plus de 90 %) et clauses statutaires d'exclusion (expressément prévues par la loi dans les SAS, et admises par la jurisprudence dans les autres formes).</p>
+
+    <p>Quant au <strong>retrait</strong>, l'associé peut quitter la société en cédant ses titres à un remplaçant ou en demandant le rachat de ses droits. Ce droit de retrait est prévu légalement dans les sociétés civiles et quelques autres structures, et admis jurisprudentiellement dans les SARL et SNC.</p>
+
+    <p>Enfin, il existe un <strong>principe d'intangibilité des engagements</strong> : nul ne peut être contraint d'augmenter ses engagements sans son consentement. L'assemblée générale ne peut donc pas forcer un associé à souscrire une augmentation de capital contre son gré.</p>
+
+    <div class="key-points">
+      <div class="kp-title">🎯 Points clés — Chapitre 3</div>
+      <ul>
+        <li>Dirigeant de fait = assimilé au dirigeant de droit pour les responsabilités</li>
+        <li>En SA, SARL, SAS → société engagée même si l'acte <strong>dépasse l'objet social</strong></li>
+        <li>En SNC, SC → société engagée <strong>seulement dans l'objet social</strong></li>
+        <li>Clauses limitatives de pouvoirs → <strong>inopposables aux tiers</strong> (même de mauvaise foi)</li>
+        <li>Faute détachable des fonctions = intentionnelle + grave + incompatible (condition pour engager la responsabilité envers les tiers)</li>
+        <li>Administrateurs de SA → révocables <strong>ad nutum</strong> (ordre public)</li>
+        <li>Prescription responsabilité civile des dirigeants : <strong>3 ans</strong> (SA, SAS, SCA, SARL) ou 5 ans (autres)</li>
+        <li>Action ut singuli : agit au nom de la société, dommages-intérêts vont à la société</li>
+        <li>Démembrement civil : nu-propriétaire = associé, usufruitier vote sur <strong>l'affectation des bénéfices</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 4 — RÉSULTATS -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch4" class="chapter">
+  <div class="chapter-kicker">Chapitre 4</div>
+  <h2>Les Résultats</h2>
+
+  <p>La vie économique d'une société se mesure par ses résultats. Chaque exercice, la société doit établir ses comptes, les faire approuver et décider de l'utilisation des bénéfices (ou de la gestion des pertes). Pour un étudiant en CCA, ce chapitre est directement lié à votre futur métier de comptable ou d'auditeur.</p>
+
+  <h4>Les documents de synthèse</h4>
+
+  <p>Les comptes annuels comprennent trois documents indissociables : le <strong>bilan</strong> (photographie du patrimoine), le <strong>compte de résultat</strong> (synthèse des produits et charges), et l'<strong>annexe</strong> (informations complémentaires pour éclairer les deux premiers). Ces documents doivent donner une <strong>image fidèle</strong> du résultat, du patrimoine et de la situation financière. Cette exigence d'image fidèle est un principe fondamental du droit comptable.</p>
+
+  <p>Les comptes sont approuvés par les associés en assemblée générale, en même temps que le rapport de gestion préparé par les dirigeants. Ils doivent être communiqués aux associés au moins 15 jours avant l'assemblée. Après approbation, ils sont déposés au greffe du tribunal de commerce. Des aménagements existent pour les petites structures : les micro-entreprises peuvent demander la confidentialité totale de leurs comptes, les petites entreprises peuvent demander la non-divulgation du compte de résultat.</p>
+
+  <h4>L'affectation du résultat</h4>
+
+  <p>Si la société réalise des bénéfices, les associés doivent décider en assemblée de leur destination. Deux options principales :</p>
+
+  <p><strong>La mise en réserve</strong> : les bénéfices sont conservés dans la société pour financer ses investissements futurs ou faire face à des risques. Certaines réserves sont obligatoires — la <em>réserve légale</em> dans les SA et SARL — d'autres sont statutaires ou facultatives. Les réserves constituent les capitaux propres de la société et sont indisponibles.</p>
+
+  <p><strong>La distribution de dividendes</strong> : les bénéfices sont versés aux associés proportionnellement à leurs droits. Attention — on ne peut distribuer que le <em>bénéfice distribuable</em>, qui est calculé ainsi :</p>
+
+  <blockquote>Bénéfice distribuable = bénéfice de l'exercice − pertes antérieures − réserves obligatoires (loi + statuts) + report bénéficiaire</blockquote>
+
+  <p>Distribuer plus que ce montant constituerait une distribution de <em>dividendes fictifs</em>, infraction pénale sérieuse. Des acomptes sur dividendes sont possibles en cours d'exercice.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 Points clés — Chapitre 4</div>
+    <ul>
+      <li>Comptes annuels = <strong>bilan + compte de résultat + annexe</strong></li>
+      <li>Principe d'<strong>image fidèle</strong> : obligation fondamentale</li>
+      <li>Bénéfice distribuable ≠ bénéfice de l'exercice (il faut déduire pertes antérieures et réserves obligatoires)</li>
+      <li>Micro-entreprises → confidentialité totale possible ; petites entreprises → confidentialité du compte de résultat possible</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 5 — CRISES -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch5" class="chapter">
+  <div class="chapter-kicker">Chapitre 5</div>
+  <h2>Les Crises</h2>
+
+  <p>Toute communauté humaine peut traverser des crises, et la société n'y fait pas exception. Le droit des sociétés distingue les <em>crises politiques</em> (conflits sur l'exercice du pouvoir entre associés ou dirigeants) et les <em>crises juridiques</em> (décisions irrégulières).</p>
+
+  <div class="section">
+    <h3>Section 1 — Les crises politiques</h3>
+
+    <h4>L'intérêt social, boussole des décisions</h4>
+
+    <p>L'<strong>intérêt social</strong> est un concept fondamental mais insaisissable. Il n'est pas défini par la loi — c'est un standard, une notion flexible que les juges apprécient au cas par cas. Schématiquement, trois conceptions coexistent : l'intérêt social se confond avec celui des associés (approche contractuelle) ; il correspond à l'intérêt propre de la personne morale, distinct de celui de ses membres (approche institutionnelle) ; ou, selon une approche plus récente promue par la loi PACTE, il englobe l'intérêt de l'entreprise dans sa globalité — humaine, économique, sociale.</p>
+
+    <p>Quand l'intérêt social est violé, le juge peut intervenir de plusieurs façons : nullité des actes irréguliers, révocation du dirigeant, désignation d'un administrateur judiciaire, ou condamnation à des dommages et intérêts. Dans les cas les plus graves, un dirigeant qui fait passer son intérêt personnel avant celui de la société peut être poursuivi pour <em>abus de biens sociaux</em>.</p>
+
+    <h4>L'abus du droit de vote</h4>
+
+    <p>En société, les décisions se prennent à la majorité. Mais la majorité n'est pas omnipotente. Le droit des sociétés a développé, à partir de la théorie civiliste de l'abus de droit, des mécanismes pour protéger les minoritaires contre les décisions abusives de la majorité — et réciproquement.</p>
+
+    <p>L'<strong>abus de majorité</strong> est caractérisé lorsque trois conditions sont réunies cumulativement : la décision est contraire à l'intérêt social, elle est prise dans l'unique dessein de favoriser les membres de la majorité, et elle est prise au détriment des minoritaires. Si ces conditions sont réunies, le juge peut annuler la décision ou condamner la majorité à des dommages et intérêts.</p>
+
+    <p>L'<strong>abus de minorité</strong> est symétrique : les minoritaires bloquent abusivement une décision essentielle pour la société. Les trois conditions sont analogues. La sanction est plus limitée : le juge peut condamner les minoritaires à des dommages et intérêts ou désigner un mandataire ad hoc pour voter à leur place — mais il ne peut pas lui imposer le sens du vote. L'<strong>abus d'égalité</strong>, entre deux associés à 50/50, suit le même régime.</p>
+
+    <h4>L'intervention du juge — mesures conservatoires</h4>
+
+    <p>Lorsque le conflit paralyse la société, le juge peut nommer divers intervenants. La mesure la plus forte est l'<strong>administrateur provisoire</strong>, qui se substitue aux organes légaux. Elle est réservée aux situations de paralysie totale avec péril imminent — et elle n'est ni prévue ni organisée par la loi, ce qui explique que la jurisprudence l'encadre strictement. L'<strong>expert de gestion</strong>, prévu légalement dans les SARL et SA, peut être désigné sur présomption d'irrégularités dans la gestion.</p>
+  </div>
+
+  <div class="section">
+    <h3>Section 2 — Les crises juridiques</h3>
+
+    <h4>La nullité des décisions sociales</h4>
+
+    <p>Une décision sociale irrégulière peut-elle être annulée ? La réponse, depuis la réforme de 2025, est : <em>oui, mais difficilement</em>. La nullité n'est prononcée que dans des cas bien précis, et sous des conditions cumulatives qui constituent des obstacles réels.</p>
+
+    <p>Selon l'article 1844-10 alinéa 3 du Code civil (tel que modifié en 2025), la nullité ne peut résulter que de deux sources : la <strong>violation d'une disposition impérative</strong> du droit des sociétés (par exemple, le droit de tout associé de participer aux délibérations est impératif — sa violation est sanctionnée par la nullité) ; ou l'une des <strong>causes de nullité des contrats en général</strong>.</p>
+
+    <p>Un point essentiel : la <strong>violation des statuts</strong> n'est pas une cause de nullité. C'est une faute qui engage la responsabilité de son auteur, mais elle ne peut pas être invoquée pour annuler la décision. De même, la simple <strong>contrariété à l'intérêt social</strong> ne suffit pas à justifier une nullité, sauf fraude ou abus de droit.</p>
+
+    <p>La réforme 2025 ajoute des conditions supplémentaires : pour obtenir la nullité, le demandeur doit démontrer un <em>grief</em> (une atteinte réelle à ses intérêts), que l'irrégularité a <em>influencé le sens de la décision</em>, et que les conséquences de la nullité ne seraient pas <em>excessives</em> pour l'intérêt social. Ces conditions cumulatives rendent la nullité difficile à obtenir.</p>
+
+    <p>La prescription est de <strong>2 ans</strong> depuis la réforme 2025 (auparavant 3 ans), sauf pour les fusions, scissions et modifications du capital.</p>
+
+    <div class="key-points">
+      <div class="kp-title">🎯 Points clés — Chapitre 5</div>
+      <ul>
+        <li>Abus de majorité (3 conditions) → dommages-intérêts ou nullité</li>
+        <li>Abus de minorité → dommages-intérêts ou mandataire ad hoc (<strong>le juge ne peut pas fixer le sens du vote</strong>)</li>
+        <li>Violation des statuts → <strong>faute, pas nullité</strong> (sauf SAS si statuts le prévoient)</li>
+        <li>Contrariété à l'intérêt social seule → <strong>pas de nullité</strong> (sauf fraude ou abus de droit)</li>
+        <li>Prescription nullité des décisions sociales : <strong>2 ans</strong> (réforme 2025)</li>
+        <li>Administrateur provisoire : mesure exceptionnelle, réservée à la paralysie + péril imminent</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 6 — ÉVOLUTIONS -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch6" class="chapter">
+  <div class="chapter-kicker">Chapitre 6</div>
+  <h2>Les Évolutions de la Société</h2>
+
+  <div class="section">
+    <h3>Section 1 — La transformation</h3>
+
+    <p>Une société peut, au fil de sa vie, changer de forme sociale : passer d'une SARL à une SA, d'une SNC à une SARL, etc. C'est ce qu'on appelle la <strong>transformation</strong>. Cette décision répond souvent à des besoins pratiques : une société qui grandit et souhaite ouvrir son capital à de nouveaux investisseurs aura intérêt à se transformer en SA ou en SAS.</p>
+
+    <p>La décision de transformation est prise en assemblée générale extraordinaire, à la majorité qualifiée qui varie selon la forme de départ et la forme d'arrivée. Les tiers sont informés via des formalités de publicité comparables à celles de l'immatriculation initiale.</p>
+
+    <p>La règle la plus importante en matière de transformation est posée par l'article 1844-3 du Code civil : <strong>la transformation n'entraîne pas la création d'une personne morale nouvelle</strong>. Concrètement, cela signifie que la société transformée reste la même entité juridique. Les engagements antérieurs sont maintenus, les contrats de travail continuent (art. L. 1224-1 du Code du travail), la qualité d'associé est conservée, les droits des créanciers sont préservés.</p>
+
+    <div class="box warn">
+      <div class="box-title">⚠ Exception importante</div>
+      Si la transformation ne crée pas de nouvelle PM, les <strong>dirigeants ne sont pas automatiquement maintenus</strong> dans leurs fonctions. De nouveaux dirigeants doivent être désignés selon les règles de la nouvelle forme sociale. C'est une distinction importante à retenir pour le QCM.
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Section 2 — La dissolution et la liquidation</h3>
+
+    <h4>Les causes de dissolution</h4>
+
+    <p>L'article 1844-7 du Code civil énumère les causes communes à toutes les sociétés. Passons-les en revue en comprenant leur logique.</p>
+
+    <p>L'<strong>arrivée du terme</strong> : toute société est créée pour une durée déterminée qui ne peut excéder 99 ans. À l'approche du terme, les associés doivent être consultés pour décider d'une prorogation. Depuis la loi de 2019, si cette consultation n'a pas eu lieu, le président du tribunal peut autoriser une régularisation — c'est un assouplissement bienvenu.</p>
+
+    <p>La <strong>réalisation ou l'extinction de l'objet social</strong> : si l'objet pour lequel la société a été créée est atteint (rare en pratique car l'objet est généralement défini largement) ou s'il devient impossible, la dissolution s'impose. Il ne faut pas confondre avec la <em>cessation d'activité</em>, qui n'entraîne pas automatiquement la dissolution — la société peut simplement être mise en sommeil.</p>
+
+    <p>La <strong>dissolution anticipée par les associés</strong> : comme ils ont librement créé la société, les associés peuvent librement décider d'y mettre fin, dans les conditions prévues pour la modification des statuts.</p>
+
+    <p>La <strong>dissolution judiciaire pour justes motifs</strong> : sur demande d'un associé. Deux exemples classiques : l'inexécution de ses obligations par un associé, et la mésentente entre associés paralysant le fonctionnement de la société. Cette dernière cause est fréquemment invoquée, mais exige que la mésentente soit grave, qu'elle reflète la disparition de l'affectio societatis <em>et</em> qu'elle paralyse effectivement le fonctionnement de la société. Il est d'ailleurs difficile pour l'associé qui est à l'origine du conflit d'obtenir la dissolution — les juges apprécient sa part de responsabilité.</p>
+
+    <p>La <strong>réunion de toutes les parts en une seule main</strong> : ce cas mérite attention car il est souvent mal compris. Quand un associé rachète toutes les parts, la dissolution n'est <em>pas automatique</em>. Elle ne survient que si un tiers intéressé (un créancier, par exemple) la demande. L'associé unique dispose de <strong>6 mois</strong> pour régulariser la situation (en trouver un autre associé, notamment). Si l'associé unique est une personne morale, la dissolution entraîne la transmission universelle du patrimoine à cet associé unique — sans liquidation, ce qui est une grande différence.</p>
+
+    <h4>La liquidation</h4>
+
+    <p>La dissolution ne fait pas disparaître immédiatement la société. Sa personnalité morale subsiste pour les besoins de la liquidation — le temps de régler toutes les affaires en cours. La liquidation comprend : l'inventaire de l'actif et du passif, la réalisation des actifs (vente des biens), le désintéressement des créanciers, et enfin la distribution du boni de liquidation aux associés.</p>
+
+    <p>Un délai maximum de <strong>3 ans</strong> est prévu pour clôturer la liquidation (sinon, le procureur ou tout intéressé peut saisir le tribunal). La société perd définitivement la personnalité morale à la clôture de la liquidation. Le liquidateur doit ensuite procéder à la radiation du RCS dans le mois suivant.</p>
+
+    <div class="key-points">
+      <div class="kp-title">🎯 Points clés — Chapitre 6</div>
+      <ul>
+        <li>Transformation → <strong>pas de nouvelle PM</strong> ; engagements et contrats de travail maintenus ; mais <strong>dirigeants non maintenus</strong></li>
+        <li>Réunion des parts en une seule main → <strong>pas de dissolution automatique</strong> ; délai de 6 mois pour régulariser</li>
+        <li>Si associé unique est une PM → transmission universelle du patrimoine <strong>sans liquidation</strong></li>
+        <li>Dissolution ≠ disparition immédiate : la PM survit <strong>pour les besoins de la liquidation</strong></li>
+        <li>Durée max de liquidation : <strong>3 ans</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CHAPITRE 7 — PACTES EXTRASTATUTAIRES -->
+<!-- ══════════════════════════════════════ -->
+<section id="ch7" class="chapter">
+  <div class="chapter-kicker">Chapitre 7</div>
+  <h2>Les Conventions Extrastatutaires</h2>
+
+  <p>À côté des statuts — acte constitutif officiel, publié et opposable à tous — les associés concluent souvent des conventions privées, non publiées, qui organisent leur relation de façon plus souple et plus confidentielle. Ce sont les <strong>conventions extrastatutaires</strong>, souvent appelées « pactes d'associés » ou « pactes d'actionnaires ».</p>
+
+  <p>Leur utilité est réelle : les statuts sont rigides (leur modification exige une AGE), publics (tout le monde peut les consulter) et soumis à la majorité. Les pactes, eux, sont privés, confidentiels, et ne lient que leurs signataires. Ils permettent d'organiser des mécanismes de gouvernance fine (qui désigne les dirigeants, comment se règle un désaccord) et des clauses financières (conditions de sortie, droits de préemption, etc.).</p>
+
+  <h4>Les conditions de validité</h4>
+
+  <p>Ces conventions sont soumises au droit commun des contrats et sont valables si elles ne sont pas contraires à une règle d'ordre public, à une stipulation impérative des statuts, ou à l'intérêt social. Un point important : <strong>les statuts sont hiérarchiquement supérieurs aux pactes extrastatutaires</strong>. Un pacte peut compléter les statuts, mais il ne peut pas y déroger — la Cour de cassation l'a réaffirmé en 2022.</p>
+
+  <h4>L'opposabilité et la sanction</h4>
+
+  <p>L'effet relatif des contrats s'applique pleinement ici : les pactes ne lient que leurs signataires. Ils ne sont pas opposables aux associés non-signataires, aux nouveaux associés, à la société elle-même ni à l'administration fiscale.</p>
+
+  <p>En cas de violation, la sanction est en principe l'octroi de dommages et intérêts, ou l'exécution forcée si possible. Si un associé a violé une obligation de ne pas faire (ex. : une clause d'inaliénabilité), l'annulation de l'acte contraire peut être demandée, à condition de prouver la mauvaise foi du tiers contractant.</p>
+
+  <h4>Les principales clauses</h4>
+
+  <p>Les <strong>conventions de vote</strong> ont longtemps été annulées par les tribunaux, qui y voyaient une atteinte à la liberté de vote. Aujourd'hui, elles sont admises dès lors qu'elles ne suppriment pas totalement la liberté de l'associé et respectent l'intérêt social. L'associé reste libre de changer d'avis jusqu'au dernier moment — il peut voter différemment de ce qu'il avait promis, mais il s'exposera alors à une action en responsabilité contractuelle.</p>
+
+  <p>Les <strong>clauses de sortie</strong> sont particulièrement importantes dans les start-ups et les sociétés à actionnariat complexe :</p>
+  <ul>
+    <li><em>Clause de sortie conjointe (tag along)</em> : un minoritaire peut exiger d'être inclus dans une cession opérée par le majoritaire, aux mêmes conditions.</li>
+    <li><em>Clause de cession forcée (drag along)</em> : le majoritaire peut forcer les minoritaires à céder leurs titres en même temps que lui, lors d'une vente à un acquéreur.</li>
+    <li><em>Clause d'inaliénabilité</em> : un associé s'engage à ne pas céder ses titres pendant une période déterminée. Valable si justifiée par un intérêt sérieux et limitée dans le temps.</li>
+    <li><em>Clause d'anti-dilution</em> : un minoritaire se voit garantir le droit de souscrire en priorité lors d'augmentations de capital pour maintenir son pourcentage de participation.</li>
+  </ul>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 Points clés — Chapitre 7</div>
+    <ul>
+      <li>Pactes : <strong>confidentiels</strong> (pas de publicité, sauf sociétés cotées au-delà de 0,5 % du capital)</li>
+      <li>Statuts &gt; Pactes : un pacte peut compléter les statuts, <strong>jamais y déroger</strong></li>
+      <li>Conventions de vote : <strong>valables</strong> si elles ne suppriment pas toute liberté et respectent l'intérêt social. L'associé reste libre jusqu'au dernier moment.</li>
+      <li>Opposabilité : pactes lient <strong>seulement les signataires</strong> (pas les tiers ni les nouveaux associés)</li>
+      <li>Violation = responsabilité contractuelle (dommages-intérêts ou exécution forcée)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FORMES SPÉCIALES -->
+<!-- ══════════════════════════════════════ -->
+<section id="snc" class="chapter">
+  <div class="chapter-kicker">Formes spéciales · Sociétés à risque illimité</div>
+  <h2>La Société en Nom Collectif (SNC)</h2>
+
+  <p>La SNC est sans doute la plus ancienne forme de société et aussi la plus exigeante pour ses membres. Elle est qualifiée de « la plus commerciale des sociétés » car tous ses associés ont la qualité de commerçant, et « la plus dangereuse » car ils sont responsables indéfiniment et solidairement des dettes sociales.</p>
+
+  <p>Concrètement, cela signifie qu'un créancier impayé par la société peut se retourner contre n'importe quel associé et lui réclamer la totalité de la dette — quitte à ce que cet associé se retourne ensuite contre les autres. Cette responsabilité est cependant <em>subsidiaire</em> : le créancier doit d'abord mettre la société en demeure par acte extrajudiciaire (intervention d'un commissaire de justice), et seulement si la mise en demeure reste sans effet peut-il poursuivre les associés.</p>
+
+  <p>En raison de cette responsabilité lourde, la <strong>cession des parts sociales est très encadrée</strong> : elle exige l'unanimité de tous les associés, y compris entre associés et au profit du conjoint. Toute clause contraire est réputée non écrite. Cette rigidité explique que la SNC est peu utilisée par des personnes physiques — qui lui préfèrent la SARL ou la SAS — mais reste populaire dans les groupes de sociétés pour sa <em>transparence fiscale</em> (les déficits peuvent être remontés à la société mère).</p>
+
+  <p>La SNC prend fin au décès d'un associé, sauf clause contraire des statuts. C'est la marque d'un affectio societatis très fort : la société repose sur des personnes et non sur des capitaux.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 SNC — Points essentiels</div>
+    <ul>
+      <li>Tous les associés = commerçants → mineurs non émancipés exclus</li>
+      <li>Responsabilité : indéfinie + solidaire + <strong>subsidiaire</strong></li>
+      <li>Cession des parts : <strong>unanimité obligatoire</strong> (toute clause contraire = non écrite)</li>
+      <li>Décès d'un associé → dissolution (sauf clause contraire)</li>
+      <li>Capital minimum : aucun. Vote par tête (1 associé = 1 voix)</li>
+      <li>Avantage fiscal : transparence fiscale (déficits remontés à la société mère)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="scs" class="chapter">
+  <div class="chapter-kicker">Formes spéciales</div>
+  <h2>La Société en Commandite Simple (SCS)</h2>
+
+  <p>La commandite simple est une forme originale qui réconcilie deux types d'acteurs dans une même société : ceux qui veulent s'impliquer dans la gestion et acceptent les risques, et ceux qui veulent investir sans se salir les mains.</p>
+
+  <p>Les <strong>commandités</strong> ont exactement le même statut que les associés d'une SNC : ils sont commerçants, responsables indéfiniment et solidairement, et assurent la gérance. Ils ont une sorte de « droit de veto » sur les modifications statutaires (leur unanimité est requise).</p>
+
+  <p>Les <strong>commanditaires</strong> sont dans une situation bien plus confortable : ils ne sont pas commerçants, leur responsabilité est limitée au montant de leurs apports, et ils ne peuvent pas faire d'acte de gestion externe. Cette dernière interdiction est fondamentale : si un commanditaire s'immisce dans la gestion vis-à-vis des tiers, il perd sa protection et devient solidairement responsable des dettes nées de ces actes.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 SCS — Points essentiels</div>
+    <ul>
+      <li>Deux catégories d'associés : <strong>commandités</strong> (statut SNC) et <strong>commanditaires</strong> (responsabilité limitée)</li>
+      <li>Commanditaires : <strong>interdiction d'actes de gestion externe</strong> → sinon solidarité</li>
+      <li>Apport en industrie : interdit pour les commanditaires</li>
+      <li>Décès d'un commanditaire → sans effet sur la société</li>
+      <li>Modification des statuts : unanimité des commandités requise</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sc" class="chapter">
+  <div class="chapter-kicker">Formes spéciales</div>
+  <h2>La Société Civile</h2>
+
+  <p>La société civile est une catégorie résiduelle : est civile toute société qui n'est commerciale ni par sa forme, ni par son objet. Elle est particulièrement utilisée pour gérer un patrimoine immobilier (la fameuse SCI — société civile immobilière), pour exercer collectivement une profession libérale (SCP), ou pour porter des participations dans une structure familiale de holding.</p>
+
+  <p>La responsabilité des associés est indéfinie, mais <strong>conjointe et non solidaire</strong> (contrairement à la SNC où elle est solidaire). Conjointe signifie que chaque associé répond à proportion de sa participation dans le capital — le créancier doit diviser ses recours entre les associés au prorata. Et subsidiaire : la procédure est encore plus compliquée que dans la SNC. Le créancier doit avoir vainement mis la société en demeure, obtenu un titre exécutoire contre elle, puis engagé une procédure de saisie infructueuse, avant de pouvoir poursuivre les associés.</p>
+
+  <p>La cession de parts exige normalement l'agrément unanime de tous les associés, avec l'exception des cessions aux ascendants ou descendants. Les statuts peuvent cependant assouplir cette règle (agrément à la majorité, agrément par le gérant, dispense d'agrément entre associés ou avec le conjoint).</p>
+
+  <p>Le vote se fait par tête, l'unanimité est requise pour les décisions dépassant les pouvoirs du gérant, sauf dispositions statutaires contraires.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 Société civile — Points essentiels</div>
+    <ul>
+      <li>Catégorie résiduelle (ni commerciale par forme, ni par objet)</li>
+      <li>Responsabilité : indéfinie + <strong>conjointe</strong> (≠ solidaire comme SNC) + subsidiaire (procédure très longue)</li>
+      <li>Cession : agrément unanime par défaut (sauf statuts contraires)</li>
+      <li>Vote par tête ; unanimité pour les décisions excédant les pouvoirs du gérant</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sep" class="chapter">
+  <div class="chapter-kicker">Formes spéciales · Sans personnalité morale</div>
+  <h2>La Société en Participation (SEP)</h2>
+
+  <p>La société en participation est une forme atypique et fascinante : c'est une société sans personnalité morale, transparente vis-à-vis des tiers. Elle n'est pas immatriculée au RCS, ne publie aucune annonce légale, n'a pas de siège opposable, ne peut pas agir en justice en son nom propre. Pour les tiers, elle n'existe pas.</p>
+
+  <p>Et pourtant, entre les associés, elle a une réalité juridique complète. Ils se partagent les bénéfices, contribuent aux pertes, ont des droits de vote et d'information. Les statuts (ou leur absence) organisent leurs relations.</p>
+
+  <p>Dans l'ordre externe, <strong>chaque associé contracte en son nom personnel</strong>. Si vous êtes associé dans une SEP et que vous signez un contrat avec un fournisseur, c'est vous personnellement qui êtes engagé — pas la société, qui n'existe pas pour ce fournisseur. Les autres associés ne sont pas engagés, sauf s'ils ont agi eux-mêmes en qualité d'associé au vu et au su des tiers, ou s'ils se sont immiscés dans l'opération. Dans ce cas, et si l'objet est commercial, ils sont tenus solidairement.</p>
+
+  <p>La SEP est très utilisée en pratique pour la coopération entre entreprises : construction de grands ouvrages (BTP), co-production cinématographique, co-édition, pools bancaires. Son principal avantage est sa souplesse : pas de formalisme contraignant, pas de publicité, grande liberté statutaire.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 SEP — Points essentiels</div>
+    <ul>
+      <li><strong>Pas de personnalité morale</strong> → transparente pour les tiers</li>
+      <li>Chaque associé contracte <strong>en son nom personnel</strong></li>
+      <li>Solidarité possible si objet commercial + agissement en qualité d'associé connu des tiers + immixtion</li>
+      <li>Preuve de l'existence : <strong>par tous moyens</strong></li>
+      <li>Très utilisée en BTP, co-production, pools financiers</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sdf" class="chapter">
+  <div class="chapter-kicker">Formes spéciales</div>
+  <h2>La Société Créée de Fait</h2>
+
+  <p>La société créée de fait est encore plus originale que la SEP : c'est une société qui n'a jamais été voulue ni formellement constituée, mais dont les juges constatent l'existence en raison du comportement des parties. Des personnes ont, sans le réaliser ou sans l'avoir formalisé, agi comme des associés — elles méritent donc d'être traitées comme tels.</p>
+
+  <p>Il ne faut pas la confondre avec la <em>société de fait</em> (terme parfois utilisé dans un autre sens) qui désigne une société immatriculée mais annulée.</p>
+
+  <h4>Comment la prouver ?</h4>
+
+  <p>La preuve de l'existence d'une société créée de fait peut se faire par tous moyens. Pour un associé qui veut faire reconnaître la société, il doit démontrer les trois éléments constitutifs : des apports (souvent des apports en industrie), une participation aux bénéfices et aux pertes, et un affectio societatis. Pour un tiers créancier, la jurisprudence est plus souple : il suffit de démontrer une apparence de société, appréciée globalement.</p>
+
+  <h4>Les cas typiques</h4>
+
+  <p>Les cas les plus fréquents sont les <em>sociétés entre concubins</em> (deux personnes non mariées exploitent ensemble un fonds de commerce ou achètent un immeuble — au moment de la séparation, l'un veut récupérer sa mise) et les <em>sociétés entre époux</em> séparés de biens (l'un est le propriétaire légal de l'activité, mais l'autre a contribué à son développement pendant des années). La qualification de société créée de fait permet de rééquilibrer la situation en donnant droit au « second » au partage du boni de liquidation.</p>
+
+  <div class="key-points">
+    <div class="kp-title">🎯 Société créée de fait — Points essentiels</div>
+    <ul>
+      <li>≠ société de fait (qui est une société immatriculée puis annulée)</li>
+      <li>Preuve par tous moyens. Preuve par un tiers : <strong>apparence globale suffit</strong></li>
+      <li>Régime applicable : même que la SEP</li>
+      <li>Cas typiques : concubins, époux séparés de biens</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- TABLEAU FINAL DE SYNTHÈSE -->
+<!-- ══════════════════════════════════════ -->
+<section class="chapter" style="padding-top:3rem">
+  <div class="chapter-kicker">Récapitulatif final</div>
+  <h2>Tableau de synthèse comparatif</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Critère</th>
+        <th>SNC</th>
+        <th>SCS (cmd.)</th>
+        <th>SARL</th>
+        <th>SA</th>
+        <th>SAS</th>
+        <th>SC</th>
+        <th>SEP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Commerciale par forme</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="no">Non</td>
+        <td class="cond">Selon objet</td>
+      </tr>
+      <tr>
+        <td>Personnalité morale</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+        <td class="no">Non</td>
+      </tr>
+      <tr>
+        <td>Capital minimum légal</td>
+        <td>Aucun</td>
+        <td>Aucun</td>
+        <td>Aucun</td>
+        <td><strong>37 000 €</strong></td>
+        <td>Aucun</td>
+        <td>Aucun</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>Responsabilité associés</td>
+        <td>Indéfinie + solidaire</td>
+        <td>Commandités : indéfinie. Cmd. : limitée</td>
+        <td>Limitée aux apports</td>
+        <td>Limitée aux apports</td>
+        <td>Limitée aux apports</td>
+        <td>Indéfinie + conjointe</td>
+        <td>Personnelle (ordre externe)</td>
+      </tr>
+      <tr>
+        <td>Qualité commerçant</td>
+        <td class="yes">Tous les associés</td>
+        <td class="cond">Commandités seulement</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="cond">Selon objet</td>
+      </tr>
+      <tr>
+        <td>Cession de parts</td>
+        <td>Unanimité obligatoire</td>
+        <td>Unanimité (assouplissable)</td>
+        <td>Libre entre associés / agrément tiers</td>
+        <td>Libre (agrément possible si non cotée)</td>
+        <td>Selon statuts</td>
+        <td>Agrément unanime par défaut</td>
+        <td>Unanimité par défaut</td>
+      </tr>
+      <tr>
+        <td>Apport en industrie</td>
+        <td class="yes">Oui</td>
+        <td class="cond">Commandités</td>
+        <td class="yes">Oui</td>
+        <td class="no">Non</td>
+        <td class="no">Non</td>
+        <td class="yes">Oui</td>
+        <td class="yes">Oui</td>
+      </tr>
+      <tr>
+        <td>Décès d'un associé</td>
+        <td>Dissolution (sauf statuts)</td>
+        <td>Commandités : dissolution. Cmd. : sans effet</td>
+        <td>Pas de dissolution</td>
+        <td>Pas de dissolution</td>
+        <td>Selon statuts</td>
+        <td>Pas de dissolution par défaut</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Active TOC link on scroll
+const sections = document.querySelectorAll('[id]');
+const tocLinks = document.querySelectorAll('.toc a');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

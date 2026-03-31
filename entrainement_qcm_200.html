@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM Intensif — Droit des Sociétés</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0d0d0f;
+  --surface: #131316;
+  --card: #17171b;
+  --border: #252529;
+  --border2: #2e2e35;
+  --text: #e2e0d8;
+  --muted: #7a7870;
+  --dim: #4a4845;
+  --accent: #e8c547;
+  --accent2: #f0a030;
+  --green: #3ecf6e;
+  --red: #f03e3e;
+  --green-bg: rgba(62,207,110,0.08);
+  --red-bg: rgba(240,62,62,0.08);
+  --green-border: rgba(62,207,110,0.25);
+  --red-border: rgba(240,62,62,0.25);
+  --blue: #5a9cf5;
+  --blue-bg: rgba(90,156,245,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header-left h1 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.header-left p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+.score-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+.score-pill.correct { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+.score-pill.wrong   { background: var(--red-bg);   border: 1px solid var(--red-border);   color: var(--red); }
+.score-pill.total   { background: rgba(232,197,71,0.08); border: 1px solid rgba(232,197,71,0.2); color: var(--accent); }
+
+.progress-bar-wrap { width: 100%; height: 3px; background: var(--border); }
+.progress-bar { height: 3px; background: var(--accent); transition: width 0.4s ease; }
+
+/* ── FILTERS ── */
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  align-items: center;
+}
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 0.3rem;
+}
+.filter-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.06em;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); color: #0d0d0f; border-color: var(--accent); font-weight: 600; }
+
+.reset-btn {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 14px;
+  background: transparent;
+  border: 1px solid var(--dim);
+  color: var(--dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── LAYOUT ── */
+.main { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+
+/* ── CHAPTER HEADING ── */
+.chapter-block {
+  margin-bottom: 0.5rem;
+  margin-top: 2.5rem;
+}
+.chapter-block:first-of-type { margin-top: 0; }
+.chapter-title {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  padding: 0.8rem 0 0.4rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.chapter-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+  transition: border-color 0.2s;
+  overflow: hidden;
+}
+.q-card.answered-correct { border-color: var(--green-border); }
+.q-card.answered-wrong   { border-color: var(--red-border); }
+.q-card.hidden { display: none; }
+
+.q-top {
+  padding: 1.1rem 1.3rem 0.9rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  flex-shrink: 0;
+  padding-top: 3px;
+  min-width: 36px;
+}
+.q-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  flex: 1;
+}
+.q-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 2px 8px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── BUTTONS ── */
+.q-actions {
+  padding: 0 1.3rem 1rem 3.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.btn-tf {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 20px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.06em;
+}
+.btn-vrai { color: var(--green); }
+.btn-vrai:hover { background: var(--green-bg); border-color: var(--green); }
+.btn-faux { color: var(--red); }
+.btn-faux:hover { background: var(--red-bg); border-color: var(--red); }
+
+.btn-tf.selected-correct {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green);
+}
+.btn-tf.selected-wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn-tf:disabled { cursor: default; opacity: 0.6; }
+
+/* ── EXPLANATION ── */
+.q-explanation {
+  display: none;
+  padding: 1rem 1.3rem 1.1rem 3.5rem;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.q-explanation.show { display: block; }
+.expl-verdict {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.expl-verdict.v { color: var(--green); }
+.expl-verdict.f { color: var(--red); }
+.expl-text {
+  font-size: 13.5px;
+  color: #c0bdb5;
+  line-height: 1.65;
+  font-family: 'Instrument Serif', serif;
+}
+.expl-text strong { color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px; }
+.expl-text em { color: var(--accent); font-style: italic; }
+
+/* ── RESULTS PANEL ── */
+.results-panel {
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  padding: 1.2rem 1.5rem;
+  z-index: 200;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  min-width: 220px;
+}
+.results-panel.show { display: block; }
+.rp-title { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+.rp-score { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.rp-detail { font-size: 12px; color: var(--muted); margin-top: 0.3rem; font-family: 'JetBrains Mono', monospace; }
+
+@media (max-width: 600px) {
+  .app-header { padding: 1rem; }
+  .filters { padding: 0.8rem 1rem; }
+  .main { padding: 1.2rem 0.8rem 5rem; }
+  .q-actions { padding-left: 1rem; }
+  .q-explanation { padding-left: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-left">
+    <h1>Entraînement QCM Intensif</h1>
+    <p>Droit des Sociétés · L3 CCA · 200 questions Vrai / Faux</p>
+  </div>
+  <div class="scoreboard">
+    <div class="score-pill correct">✓ <span id="sc">0</span></div>
+    <div class="score-pill wrong">✗ <span id="sw">0</span></div>
+    <div class="score-pill total"><span id="sa">0</span>/200</div>
+  </div>
+</div>
+<div class="progress-bar-wrap"><div class="progress-bar" id="pbar" style="width:0%"></div></div>
+
+<div class="filters">
+  <span class="filter-label">Thème :</span>
+  <button class="filter-btn active" onclick="filterTheme('all', this)">Tout</button>
+  <button class="filter-btn" onclick="filterTheme('contrat', this)">Contrat</button>
+  <button class="filter-btn" onclick="filterTheme('pm', this)">Personnalité morale</button>
+  <button class="filter-btn" onclick="filterTheme('acteurs', this)">Acteurs</button>
+  <button class="filter-btn" onclick="filterTheme('crises', this)">Crises</button>
+  <button class="filter-btn" onclick="filterTheme('evolutions', this)">Évolutions</button>
+  <button class="filter-btn" onclick="filterTheme('pactes', this)">Pactes</button>
+  <button class="filter-btn" onclick="filterTheme('formes', this)">Formes spéciales</button>
+  <span class="filter-label" style="margin-left:0.5rem">Résultat :</span>
+  <button class="filter-btn" onclick="filterResult('wrong', this)">Erreurs seulement</button>
+  <button class="reset-btn" onclick="resetAll()">↺ Réinitialiser</button>
+</div>
+
+<div class="main" id="app"></div>
+
+<div class="results-panel" id="results-panel">
+  <div class="rp-title">Score final</div>
+  <div class="rp-score"><span id="final-score">0</span>%</div>
+  <div class="rp-detail"><span id="final-detail"></span></div>
+</div>
+
+<script>
+const questions = [
+// ── CONTRAT DE SOCIÉTÉ ──────────────────────────────────────
+{id:1, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"La société trouve obligatoirement sa source dans un contrat, même lorsqu'elle est unipersonnelle.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Quand la société est unipersonnelle (EURL, SASU), il n'y a qu'une seule personne : il n'y a pas de contrat entre plusieurs parties. Il s'agit alors d'un acte unilatéral de volonté, et non d'un contrat. L'article 1832 du Code civil vise les sociétés pluripersonnelles."},
+
+{id:2, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"Le consentement de l'associé au contrat de société est exprimé une seule fois, lors de la signature des statuts.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le consentement est donné <strong>deux fois</strong> : d'abord lors de la signature des statuts, puis lors de l'acte d'apport. Cette double manifestation reflète l'importance de l'engagement de chaque associé."},
+
+{id:3, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"Une société fictive est considérée par la jurisprudence comme inexistante.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est le piège classique. Dans un arrêt de principe du 22 juin 1999, la chambre commerciale de la Cour de cassation a <strong>écarté fermement la notion d'inexistance</strong> au profit de la nullité. La société fictive est donc nulle, non inexistante. La distinction est importante car la nullité produit des effets (liquidation), contrairement à l'inexistance."},
+
+{id:4, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"La simulation peut porter sur l'existence même du contrat de société, sur sa nature, ou sur la personne de l'associé.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Le cours distingue trois formes de simulation : simulation portant sur l'existence même du contrat (société fictive), sur la nature du contrat (ex. : dissimuler une donation sous forme de société), ou sur la personne d'un associé (prête-nom). Dans chacun de ces cas, les tiers peuvent choisir entre l'acte ostensible et l'acte secret."},
+
+{id:5, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"Un mineur non émancipé peut être associé dans une société anonyme (SA).",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Dans les sociétés qui ne confèrent pas la qualité de commerçant à leurs membres (SA, SAS, SARL), les mineurs non émancipés peuvent être associés, à condition que les règles de représentation soient respectées (tuteur ou représentant légal). C'est différent des SNC où la qualité de commerçant est exigée."},
+
+{id:6, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"Un mineur émancipé peut acquérir la qualité de commerçant et donc participer à une SNC, sans aucune condition.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Depuis la loi du 15 juin 2010, un mineur émancipé peut acquérir la qualité de commerçant, mais uniquement s'il a été <strong>judiciairement autorisé</strong> à le faire — par le juge des tutelles au moment de l'émancipation, ou par le président du tribunal judiciaire si la demande est postérieure. La simple émancipation ne suffit pas."},
+
+{id:7, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"Les personnes morales de droit privé peuvent avoir la qualité d'associé dans une société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Une société, une association ou toute autre personne morale de droit privé peut parfaitement être associée. C'est la base du droit des groupes de sociétés. Les sociétés holdings sont précisément construites sur ce principe."},
+
+{id:8, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"L'objet social et l'activité sociale sont deux notions identiques.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'<strong>objet social</strong> est le type d'activité défini dans les statuts (ce que la société est autorisée à faire). L'<strong>activité sociale</strong> est ce que la société fait réellement. L'activité réelle est souvent plus étroite que l'objet social, délibérément défini large pour laisser de la marge de manœuvre."},
+
+{id:9, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"La disparition de l'objet social entraîne la dissolution de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844-7, 2° du Code civil. La réalisation ou l'extinction de l'objet social est une cause légale de dissolution, car l'objet est au cœur du contrat de société. Sans objet, la société n'a plus de raison d'être."},
+
+{id:10, theme:'contrat', chapter:'Chapitre 1 — Le contrat de société (conditions générales)',
+ text:"La raison d'être de la société doit obligatoirement être inscrite dans les statuts depuis la loi PACTE de 2019.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La raison d'être est <strong>facultative</strong>. La loi PACTE du 22 mai 2019 a modifié l'article 1835 du Code civil pour permettre aux sociétés de se doter d'une raison d'être, mais il s'agit d'une possibilité, non d'une obligation."},
+
+// apports
+{id:11, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"L'apport en industrie entre dans le calcul du capital social.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article 1843-2 alinéa 2 du Code civil est formel : l'apport en industrie <strong>ne compte pas</strong> dans le capital social. En effet, il est successif (les services sont rendus progressivement), et il ne peut être ni évalué précisément ni saisi par les créanciers."},
+
+{id:12, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"L'apporteur en industrie est un véritable associé disposant du droit de vote.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Même si l'apporteur en industrie ne reçoit pas de parts de capital, il est un véritable associé avec tous les attributs politiques (droit de vote) et financiers (droit aux bénéfices, aux réserves, au boni de liquidation). Il est seulement privé des attributs patrimoniaux."},
+
+{id:13, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"L'apport en industrie est interdit dans les sociétés par actions (SA, SAS, SCA).",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 225-3 al. 4 du Code de commerce l'interdit dans les SA. Cette règle est étendue aux SCA et SAS. La raison est que ces sociétés reposent sur des apports mesurables et évaluables, qui constituent le gage des créanciers."},
+
+{id:14, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"La souscription d'un apport en numéraire confère immédiatement la qualité d'associé, même avant la libération.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La qualité d'associé est acquise dès la <strong>souscription</strong> (l'engagement de verser), et non à la libération (le versement effectif). L'associé qui n'a pas encore versé son apport dispose donc déjà du droit de vote et du droit aux bénéfices."},
+
+{id:15, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"Si un associé cède ses titres avant d'avoir libéré son apport en numéraire, il est libéré de son obligation de libération.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'obligation de libérer l'apport est une <strong>obligation personnelle</strong> de l'associé qui s'est engagé. La cession des titres ne le libère pas. Le cessionnaire acquiert les titres mais pas l'obligation de libérer l'apport du cédant."},
+
+{id:16, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"L'apporteur en nature est tenu envers la société des mêmes garanties qu'un vendeur : garantie d'éviction et garantie des vices cachés.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1843-3 alinéa 3 du Code civil. Lorsqu'un bien est apporté en pleine propriété, l'apporteur est tenu des mêmes obligations qu'un vendeur. Si un tiers revendique le bien après l'apport, ou si le bien est atteint d'un vice caché, la société peut se retourner contre l'apporteur."},
+
+{id:17, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"Dans les SARL et les SA, la désignation d'un commissaire aux apports est obligatoire pour les apports en nature.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Pour éviter les surévaluations qui gonfleraient artificiellement le capital (au détriment des créanciers), la loi impose la désignation d'un commissaire aux apports dans les SARL (art. L. 223-9) et dans les SA (art. L. 225-8). Ce professionnel indépendant évalue la valeur réelle des biens apportés."},
+
+{id:18, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"Un apport en jouissance confère à la société la propriété du bien apporté.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'apport en jouissance confère à la société seulement le <strong>droit d'utiliser le bien</strong>, pas la propriété. L'apporteur reste propriétaire. Cela présente un avantage important : le bien n'entre pas dans la procédure collective de la société si elle fait faillite, les créanciers sociaux ne peuvent pas le saisir."},
+
+{id:19, theme:'contrat', chapter:'Chapitre 1 — Les apports',
+ text:"La nullité de tous les apports conduit à la dissolution de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844-10-1 alinéa 3 du Code civil (réd. Ord. 2025). Si tous les apports sont nuls, la société perd sa dotation initiale et doit être liquidée. Une société sans apport n'a plus de raison d'exister."},
+
+// bénéfices/pertes
+{id:20, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"La vocation aux bénéfices doit être égale pour tous les associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Tous les associés doivent <em>avoir vocation</em> aux bénéfices, mais cette vocation n'est pas nécessairement égale. Les statuts peuvent prévoir des inégalités de traitement (répartition inégale), notamment pour récompenser les associés les plus impliqués. Ce qui est interdit, c'est d'<strong>exclure totalement</strong> un associé."},
+
+{id:21, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"Une clause attribuant à un associé la totalité des bénéfices est nulle et entraîne la nullité de la société.",
+ answer:false,
+ expl:"<strong>FAUX — double piège.</strong> Une clause léonine n'est pas <em>nulle</em> : elle est <strong>réputée non écrite</strong> (art. 1844-1 al. 2 C. civ.). Et surtout, elle n'entraîne pas la nullité de la société — la clause est simplement ignorée, la société reste valable."},
+
+{id:22, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"La contribution aux pertes des associés se matérialise concrètement au moment de la dissolution de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Pendant la vie de la société, les pertes sont portées au passif comptable (report à nouveau négatif) mais ne vident pas le portefeuille des associés. C'est seulement à la liquidation que les associés ne récupèrent pas leur mise si l'actif est insuffisant — c'est là que la contribution aux pertes se matérialise."},
+
+{id:23, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"La contribution aux pertes et l'obligation aux dettes sociales sont deux notions identiques.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Ce sont deux notions distinctes. La <strong>contribution aux pertes</strong> est interne : elle concerne les rapports entre associés lors de la liquidation. L'<strong>obligation aux dettes</strong> est externe : elle concerne les rapports avec les créanciers tiers, et ne concerne que les sociétés à risque illimité (SNC, société civile...)."},
+
+{id:24, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"L'affectio societatis est défini légalement comme la volonté de collaborer à égalité.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'affectio societatis n'est pas défini par la loi. C'est une notion jurisprudentielle et doctrinale, forgée par les juges au fil du temps. Il est communément compris comme la volonté de participer activement au pacte social, mais son contenu varie selon le type de société."},
+
+{id:25, theme:'contrat', chapter:'Chapitre 1 — Bénéfices, pertes, affectio societatis',
+ text:"L'affectio societatis est principalement utile pour identifier une société fictive ou une société créée de fait.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Dans la société fictive, on vérifie si le consentement exprimé correspond à une vraie adhésion (l'affectio societatis fait défaut si ce n'est qu'une façade). Dans la société créée de fait, c'est l'adoption d'un comportement d'associé qui révèle l'affectio societatis et permet de reconnaître la société."},
+
+// nullité
+{id:26, theme:'contrat', chapter:'Chapitre 1 — Nullité des sociétés',
+ text:"Depuis l'ordonnance du 12 mars 2025, la nullité de la société peut résulter de l'incapacité d'un seul fondateur.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est l'un des changements majeurs de la réforme 2025. La nullité ne peut résulter que de l'incapacité de <strong>tous</strong> les fondateurs. Si un seul fondateur est incapable, la société n'est pas nulle — contrairement au droit commun des contrats où l'incapacité d'un seul co-contractant suffit."},
+
+{id:27, theme:'contrat', chapter:'Chapitre 1 — Nullité des sociétés',
+ text:"La violation des statuts est une cause de nullité de la décision sociale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est un des grands pièges de la matière. La violation des statuts constitue une <strong>faute</strong> pouvant engager la responsabilité de son auteur, mais pas une cause de nullité. Seule exception : dans les SAS, les statuts peuvent prévoir la nullité des décisions prises en violation de leurs règles."},
+
+{id:28, theme:'contrat', chapter:'Chapitre 1 — Nullité des sociétés',
+ text:"La nullité d'une société produit un effet rétroactif, remettant en cause tous les actes passés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est une exception majeure au droit commun des nullités. L'article 1844-15 du Code civil dispose que la nullité de la société ne produit <strong>pas d'effet rétroactif</strong>. Elle produit les effets d'une dissolution judiciaire. Les actes accomplis avant la nullité ne sont pas remis en cause."},
+
+{id:29, theme:'contrat', chapter:'Chapitre 1 — Nullité des sociétés',
+ text:"Le délai de prescription de l'action en nullité d'une société est de 2 ans depuis la réforme de 2025.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article 1844-14 du Code civil, modifié par l'ordonnance du 12 mars 2025, fixe le délai à <strong>2 ans</strong>. Avant cette réforme, le délai était de 3 ans. Ce changement est très important à retenir car c'est une modification récente."},
+
+{id:30, theme:'contrat', chapter:'Chapitre 1 — Nullité des sociétés',
+ text:"Si la cause de nullité d'une société disparaît avant que le juge statue, l'action en nullité est éteinte.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est la <strong>régularisation</strong> prévue par l'article 1844-11 du Code civil. Si la cause de nullité cesse d'exister avant que le tribunal statue sur le fond en première instance, l'action en nullité est éteinte. Le tribunal peut même accorder un délai pour permettre cette régularisation."},
+
+// ── PERSONNALITÉ MORALE ──────────────────────────────────────
+{id:31, theme:'pm', chapter:'Chapitre 2 — Acquisition de la personnalité morale',
+ text:"La société acquiert la personnalité morale à la date de signature des statuts.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La société naît à la signature des statuts, mais elle n'acquiert la personnalité morale qu'à l'<strong>immatriculation au registre du commerce et des sociétés (RCS)</strong>, conformément aux articles 1842 alinéa 1er du Code civil et L. 210-6 alinéa 1er du Code de commerce."},
+
+{id:32, theme:'pm', chapter:'Chapitre 2 — Acquisition de la personnalité morale',
+ text:"Entre la signature des statuts et l'immatriculation, les rapports entre associés sont régis uniquement par les principes généraux du droit des contrats.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Selon l'article 1842 al. 2 du Code civil, entre la signature des statuts et l'immatriculation, les rapports entre associés sont régis par le <strong>contrat de société et par les principes généraux du droit des contrats</strong>. En pratique, les associés prévoient dans les statuts que ces derniers s'appliqueront immédiatement dans les rapports internes."},
+
+{id:33, theme:'pm', chapter:'Chapitre 2 — Acquisition de la personnalité morale',
+ text:"Le dossier d'immatriculation d'une société est déposé auprès du greffe du tribunal de commerce directement.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Depuis la réforme des formalités, le dossier est déposé via le <strong>guichet électronique des formalités des entreprises</strong>, géré par l'INPI (Institut national de la propriété industrielle), et non plus auprès du greffe directement. Ce guichet se substitue aux anciens centres de formalités."},
+
+{id:34, theme:'pm', chapter:'Chapitre 2 — Acquisition de la personnalité morale',
+ text:"La reprise des actes accomplis avant la signature des statuts est automatique dès lors qu'ils sont listés dans un état annexé aux statuts.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Les actes passés avant la signature des statuts sont automatiquement repris si ils sont recensés précisément dans un état annexé aux statuts. La signature du pacte social vaut alors ratification de ces actes antérieurs. C'est une des trois voies de reprise."},
+
+{id:35, theme:'pm', chapter:'Chapitre 2 — Acquisition de la personnalité morale',
+ text:"La reprise d'un acte par la société libère rétroactivement l'associé qui avait agi, mais nécessite l'accord du cocontractant.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est précisément l'originalité de la reprise : elle entraîne une substitution rétroactive de partie <strong>sans que le cocontractant ait à donner son accord</strong>. L'associé qui avait signé est rétroactivement déchargé de toute obligation personnelle. Seule la société est désormais engagée."},
+
+{id:36, theme:'pm', chapter:'Chapitre 2 — Individualisation et dotation',
+ text:"En cas de discordance entre le siège statutaire et le siège réel d'une société, les tiers ne peuvent se prévaloir que du siège statutaire.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> En cas de discordance, les tiers peuvent <strong>opter</strong>, selon leur intérêt, pour le siège statutaire ou pour le siège réel (art. 1837 al. 2 C. civ. ; L. 210-3 al. 2 C. com.). Ils choisissent le siège qui leur est le plus favorable."},
+
+{id:37, theme:'pm', chapter:'Chapitre 2 — Individualisation et dotation',
+ text:"La nationalité d'une société est déterminée en France par le critère du siège social comme principe, et par le critère du contrôle dans les secteurs sensibles.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Le <em>critère du siège social</em> est le principe : toute société dont le siège est en France a la nationalité française. Par exception, dans les secteurs sensibles (banque, presse, transport maritime, concession de service public...), le <em>critère du contrôle</em> s'applique : la nationalité des personnes qui contrôlent effectivement la société est prise en compte."},
+
+{id:38, theme:'pm', chapter:'Chapitre 2 — Individualisation et dotation',
+ text:"La SNC, la SCS, la SARL, la SA et la SAS sont toutes commerciales par leur forme.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 210-1 du Code de commerce dresse la liste des sociétés commerciales par la forme : SNC, SCS, SARL, SA, SCA et SAS. Pour ces sociétés, peu importe l'objet de leur activité — elles sont commerciales par nature."},
+
+{id:39, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"Le capital social est inscrit à l'actif du bilan de la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le capital social est inscrit au <strong>passif</strong> du bilan, à la première ligne, car il représente une dette de la société envers ses associés — une dette dont l'exigibilité est reportée à la liquidation. Ce sont les biens apportés par les associés qui figurent à l'actif."},
+
+{id:40, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"La loi française impose un capital minimum de 37 000 euros pour les SA et les SCA.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 224-2 alinéa 1er du Code de commerce fixe à 37 000 euros le capital minimum pour les SA et les sociétés en commandite par actions (SCA). Pour toutes les autres formes (SARL, SAS, SNC, sociétés civiles...), aucun minimum légal n'est exigé."},
+
+{id:41, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"Le principe d'intangibilité du capital interdit toute augmentation ou réduction du capital social.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'intangibilité du capital ne signifie pas qu'il est intouchable. Il est tout à fait possible d'<strong>augmenter ou de réduire</strong> le capital social (avec les formalités appropriées). Ce principe interdit seulement aux associés de demander le remboursement de leurs apports pendant la vie de la société, et interdit de distribuer le capital sous forme de dividendes."},
+
+{id:42, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"Lorsque les capitaux propres d'une SARL tombent en dessous de la moitié du capital social, les associés doivent obligatoirement dissoudre la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La dissolution n'est pas automatique. Les associés ont le choix entre : (1) dissoudre la société, (2) poursuivre l'activité en <strong>reconstituant les capitaux propres</strong> au plus tard à la clôture du deuxième exercice suivant, (3) réduire le capital social pour l'aligner sur les capitaux propres réels."},
+
+{id:43, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"Le compte courant d'associé est un prêt consenti par l'associé à la société, et non un apport.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est une distinction fondamentale. Le compte courant d'associé (ou « avance en compte courant ») a la nature d'un <strong>prêt</strong>. Il ne fait pas partie du capital social. L'associé peut en demander le remboursement à tout moment (sauf convention contraire). L'apport, lui, est définitivement affecté à la société et non remboursable pendant la vie sociale."},
+
+{id:44, theme:'pm', chapter:'Chapitre 2 — Capital social',
+ text:"Le compte courant d'un dirigeant social peut être débiteur dans une SARL.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article L. 223-21 du Code de commerce interdit formellement aux gérants de SARL (et aux administrateurs de SA) d'avoir un compte courant débiteur. Cette interdiction est sanctionnée par la <strong>nullité</strong> de l'opération, et peut constituer le délit d'<strong>abus de biens sociaux</strong>."},
+
+{id:45, theme:'pm', chapter:'Chapitre 2 — Responsabilité de la PM',
+ text:"La responsabilité pénale des personnes morales est admise en France depuis 1994 pour toutes les infractions.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Depuis 1994, l'article 121-2 du Code pénal consacre la responsabilité pénale de toutes les personnes morales (sauf l'État et les collectivités territoriales), pour toutes les natures d'infractions. Condition : l'infraction doit avoir été commise par un organe ou un représentant, pour le compte de la PM."},
+
+{id:46, theme:'pm', chapter:'Chapitre 2 — Responsabilité de la PM',
+ text:"L'État peut être condamné pénalement en tant que personne morale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article 121-2 du Code pénal exclut expressément <strong>l'État</strong> et les <strong>collectivités territoriales</strong> de la responsabilité pénale des personnes morales. Cette exclusion se justifie par des raisons institutionnelles — on ne peut pas condamner pénalement l'État lui-même."},
+
+// ── ACTEURS ──────────────────────────────────────────────────
+{id:47, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : désignation et pouvoirs',
+ text:"Le dirigeant de fait est assimilé au dirigeant de droit pour la recherche des responsabilités.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est une règle fondamentale du droit français. Celui qui s'immisce dans les fonctions déterminantes pour la direction générale, exerce un contrôle effectif et continu de la marche de la société, est considéré comme dirigeant de fait et peut être tenu des mêmes responsabilités qu'un dirigeant officiel."},
+
+{id:48, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : désignation et pouvoirs',
+ text:"Dans une SA, le président du conseil d'administration est élu directement par les actionnaires réunis en assemblée générale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Dans la SA moniste (structure classique), les <strong>administrateurs</strong> sont élus par l'assemblée générale des actionnaires. Mais le <strong>président du conseil d'administration</strong> est choisi par le conseil d'administration lui-même, et non directement par les actionnaires."},
+
+{id:49, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : désignation et pouvoirs',
+ text:"Une clause des statuts limitant les pouvoirs d'un dirigeant lui est opposable mais pas aux tiers.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Les clauses limitatives des pouvoirs sont valables dans l'ordre interne (elles s'imposent au dirigeant qui les viole engage sa responsabilité envers la société), mais elles sont <strong>inopposables aux tiers</strong>, sans même que leur bonne foi soit exigée. La société reste engagée par les actes du dirigeant qui a violé la clause."},
+
+{id:50, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : désignation et pouvoirs',
+ text:"Dans une SARL, la société est engagée par les actes de son gérant même si ces actes dépassent l'objet social.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Dans les sociétés à risque limité (SARL, SA, SAS...), la société est engagée par les actes de ses dirigeants <strong>quand bien même ils ne relèveraient pas de l'objet social</strong> (art. L. 223-18 al. 5 C. com.). La solution est inverse pour les sociétés à risque illimité."},
+
+{id:51, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : désignation et pouvoirs',
+ text:"Dans une SNC, la société n'est engagée par les actes du gérant que s'ils entrent dans l'objet social.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Dans les sociétés à risque illimité (SNC, société civile), les associés sont personnellement responsables des dettes. Pour les protéger, la loi prévoit que le gérant n'engage la société que par les actes <strong>entrant dans l'objet social</strong> (art. L. 221-5 al. 1er C. com. pour la SNC). C'est l'opposé des sociétés à risque limité."},
+
+{id:52, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants : pouvoirs et responsabilité',
+ text:"La contrariété d'un acte à l'intérêt social constitue, en elle-même, une cause de nullité de cet acte.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Depuis l'arrêt de la Cour de cassation du 12 mai 2015, la contrariété à l'intérêt social ne constitue pas, par elle-même, une cause de nullité des engagements. Cependant, depuis la réforme de 2016, l'article 1157 du Code civil prévoit une nullité possible si le tiers avait connaissance du détournement de pouvoir ou ne pouvait l'ignorer."},
+
+{id:53, theme:'acteurs', chapter:'Chapitre 3 — Responsabilité des dirigeants',
+ text:"Pour engager la responsabilité civile d'un dirigeant envers les tiers, la démonstration d'une simple faute de gestion suffit.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Envers les tiers, la jurisprudence (Cass. com. 20 mai 2003) exige une <strong>faute détachable des fonctions</strong>, qui doit être : (1) intentionnelle, (2) d'une gravité particulière, (3) incompatible avec l'exercice normal des fonctions. Une simple faute de gestion, même grave, ne suffit pas."},
+
+{id:54, theme:'acteurs', chapter:'Chapitre 3 — Responsabilité des dirigeants',
+ text:"L'action ut singuli est intentée par un associé pour obtenir réparation de son préjudice personnel.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'action ut singuli (art. 1843-5 C. civ.) est intentée par un ou plusieurs associés <strong>au nom de la société</strong>, pour réparer le préjudice de la société. Les dommages et intérêts obtenus vont à la société. Pour son préjudice personnel, l'associé doit exercer une <em>action individuelle</em> distincte."},
+
+{id:55, theme:'acteurs', chapter:'Chapitre 3 — Responsabilité des dirigeants',
+ text:"L'action ut singuli peut être subordonnée par les statuts à une autorisation préalable de l'assemblée générale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article 1843-5 alinéa 2 du Code civil protège expressément cette action : toute clause des statuts qui subordonnerait l'action ut singuli à un avis ou une autorisation de l'assemblée générale est <strong>réputée non écrite</strong>. Cette protection garantit l'effectivité de l'action."},
+
+{id:56, theme:'acteurs', chapter:'Chapitre 3 — Responsabilité des dirigeants',
+ text:"Le délai de prescription de l'action en responsabilité civile contre les dirigeants d'une SA est de 5 ans.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Pour les SA, SAS, SCA et SARL, le délai est de <strong>3 ans</strong> à compter du fait dommageable ou de sa révélation. Le délai de 5 ans (droit commun) s'applique uniquement aux autres sociétés (SNC, société civile...) qui ne bénéficient pas d'un délai spécial."},
+
+{id:57, theme:'acteurs', chapter:'Chapitre 3 — Révocation des dirigeants',
+ text:"Le président du conseil d'administration d'une SA moniste est révocable ad nutum.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 225-47 alinéa 3 du Code de commerce prévoit que le président du CA est révocable <em>à tout moment</em> par le conseil d'administration, sans qu'il soit nécessaire de justifier d'un motif. C'est la révocation ad nutum. Ce principe est d'ordre public selon la jurisprudence."},
+
+{id:58, theme:'acteurs', chapter:'Chapitre 3 — Révocation des dirigeants',
+ text:"Les administrateurs d'une SA sont révocables uniquement pour juste motif.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Les administrateurs de SA (art. L. 225-18 al. 2 C. com.) sont révocables <strong>ad nutum</strong>, sans qu'aucun motif précis soit nécessaire. C'est une règle d'ordre public. En revanche, les membres du directoire d'une SA dualiste sont révocables pour juste motif."},
+
+{id:59, theme:'acteurs', chapter:'Chapitre 3 — Révocation des dirigeants',
+ text:"Le gérant d'une SARL peut être révoqué par le tribunal à la demande de tout associé pour cause légitime.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 223-25 alinéa 2 du Code de commerce prévoit que le gérant peut être révoqué par le tribunal à la demande de tout associé pour cause légitime. C'est une exception au principe du parallélisme des formes, qui offre aux minoritaires un recours face à un gérant défaillant."},
+
+{id:60, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants en procédure collective',
+ text:"En cas de liquidation judiciaire, le dirigeant est dessaisi de plein droit de l'administration de ses biens.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 641-9, I du Code de commerce. Le jugement qui ouvre ou prononce la liquidation judiciaire emporte de plein droit le <strong>dessaisissement du débiteur</strong>. Le liquidateur exerce alors les droits et actions du débiteur pendant toute la procédure."},
+
+{id:61, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants en procédure collective',
+ text:"La responsabilité pour insuffisance d'actif peut être prononcée lors d'une procédure de sauvegarde.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'action en responsabilité pour insuffisance d'actif (art. L. 651-2 C. com.) n'est ouverte qu'en cas de <strong>liquidation judiciaire</strong>, pas en procédure de sauvegarde ni de redressement judiciaire. Elle se prescrit par 3 ans à compter de l'ouverture de la liquidation."},
+
+{id:62, theme:'acteurs', chapter:'Chapitre 3 — Dirigeants en procédure collective',
+ text:"La durée maximale des sanctions professionnelles (faillite personnelle, interdiction de diriger) est de 15 ans.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 653-11 du Code de commerce fixe à <strong>15 ans</strong> la durée maximale des interdictions professionnelles prononcées contre les dirigeants fautifs dans le cadre d'une procédure collective. Ces sanctions sont souvent plus redoutables pour les intéressés que les peines pénales principales."},
+
+// associés
+{id:63, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"En droit civil, dans une société où il y a démembrement des titres, c'est l'usufruitier qui a la qualité d'associé.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> En droit civil, c'est le <strong>nu-propriétaire</strong> qui a la qualité d'associé. L'usufruitier a certes le droit de participer aux décisions collectives, mais il n'est pas formellement associé. La loi du 19 juillet 2019 a confirmé ce point."},
+
+{id:64, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"En droit civil, dans les sociétés à objet civil, c'est l'usufruitier qui vote sur les décisions concernant l'affectation des bénéfices.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844 alinéa 3 du Code civil. Par exception à la règle générale (qui donne le vote au nu-propriétaire), c'est l'<strong>usufruitier</strong> qui dispose du droit de vote pour les décisions portant sur l'affectation des bénéfices. La logique est simple : l'usufruitier a droit aux fruits (dividendes), donc il doit pouvoir décider de leur distribution."},
+
+{id:65, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"Dans les sociétés par actions (hors SAS), l'usufruitier vote dans les assemblées extraordinaires.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> En droit commercial (pour les sociétés par actions, art. L. 225-110 al. 1er), la règle est : l'usufruitier vote en <strong>AGO</strong> (assemblées générales ordinaires) et le nu-propriétaire vote en <strong>AGE</strong> (assemblées extraordinaires). C'est l'inverse en droit civil."},
+
+{id:66, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"Un dividende prélevé sur les réserves profite à l'usufruitier car il a droit à tous les dividendes.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La distinction est importante. Un dividende prélevé sur le bénéfice de l'exercice a la nature d'un <em>fruit</em> → il revient à l'usufruitier. Mais un dividende prélevé sur des réserves a la nature d'un <em>produit</em> (il entame la substance de la société) → il appartient en principe au <strong>nu-propriétaire</strong>."},
+
+{id:67, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"La loi prévoit un principe général d'interdiction d'exclure un associé de la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Ce n'est pas la loi qui a posé ce principe, mais la <strong>jurisprudence</strong> (Cass. com. 12 mars 1996) qui a proclamé l'interdiction de l'exclusion d'un associé par décision de justice en tant que droit fondamental. La loi prévoit des causes légales d'exclusion et autorise des clauses statutaires d'exclusion."},
+
+{id:68, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"Dans une société cotée, un actionnaire qui détient moins de 10 % du capital peut faire l'objet d'un retrait obligatoire.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est le <em>squeeze-out</em>. Lorsque des actionnaires minoritaires ne possèdent pas plus de 10 % du capital ou des droits de vote dans une société cotée, ils peuvent faire l'objet d'un retrait obligatoire (art. 237-1 et s. Règlement général AMF). C'est une cause légale d'exclusion."},
+
+{id:69, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"L'assemblée générale peut décider d'augmenter les engagements d'un associé sans son consentement, à condition que la décision soit prise à la majorité qualifiée.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article 1836 alinéa 2 du Code civil consacre un principe fondamental : <strong>les engagements d'un associé ne peuvent être augmentés sans son consentement</strong>. Aucune majorité, même qualifiée, ne peut passer outre. C'est le principe d'intangibilité des engagements des associés."},
+
+{id:70, theme:'acteurs', chapter:'Chapitre 3 — Les associés',
+ text:"Un associé retrayant d'une société civile conserve sa qualité d'associé jusqu'au remboursement de la valeur de ses titres.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Selon la jurisprudence, le retrayant <strong>conserve sa qualité d'associé</strong> jusqu'à ce que la valeur de ses droits sociaux lui soit effectivement remboursée. Pendant cette période, il peut continuer à exercer les prérogatives attachées à cette qualité."},
+
+// ── RÉSULTATS ──────────────────────────────────────────────────
+{id:71, theme:'acteurs', chapter:'Chapitre 4 — Les résultats',
+ text:"Les comptes annuels d'une société comprennent le bilan, le compte de résultat et l'annexe.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 123-14 du Code de commerce définit les trois documents de synthèse : le <strong>bilan</strong> (situation patrimoniale), le <strong>compte de résultat</strong> (charges et produits), et l'<strong>annexe</strong> (informations complémentaires permettant de comprendre les deux premiers). Ces trois documents forment un tout indissociable."},
+
+{id:72, theme:'acteurs', chapter:'Chapitre 4 — Les résultats',
+ text:"Le bénéfice distribuable est égal au bénéfice de l'exercice.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le bénéfice distribuable est plus étroit que le bénéfice de l'exercice. Il se calcule ainsi : bénéfice de l'exercice <strong>moins</strong> les pertes antérieures <strong>moins</strong> les réserves obligatoires (légales et statutaires) <strong>plus</strong> le report bénéficiaire. Distribuer plus que ce montant constituerait une distribution de dividendes fictifs."},
+
+{id:73, theme:'acteurs', chapter:'Chapitre 4 — Les résultats',
+ text:"Toutes les sociétés, quelle que soit leur taille, ont l'obligation de publier leurs comptes annuels.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Des aménagements existent pour les petites structures. Les <strong>micro-entreprises</strong> peuvent demander que leurs comptes ne soient pas rendus publics. Les <strong>petites entreprises</strong> peuvent demander la non-divulgation de leur compte de résultat. Seules les grandes entreprises et les sociétés cotées n'ont pas d'option de confidentialité."},
+
+// ── CRISES ──────────────────────────────────────────────────
+{id:74, theme:'crises', chapter:'Chapitre 5 — Crises politiques',
+ text:"L'intérêt social est défini légalement comme l'intérêt des actionnaires.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'intérêt social n'est <strong>pas défini par la loi</strong> — c'est un standard juridique. Plusieurs conceptions coexistent : intérêt des associés (approche contractuelle), intérêt propre de la personne morale (approche institutionnelle), ou intérêt de l'entreprise dans sa globalité (approche promue par la loi PACTE 2019)."},
+
+{id:75, theme:'crises', chapter:'Chapitre 5 — Crises politiques',
+ text:"L'abus de majorité est caractérisé dès lors que la décision est contraire à l'intérêt social.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'abus de majorité exige la réunion de <strong>trois conditions cumulatives</strong> : (1) la décision est contraire à l'intérêt social, (2) elle est prise dans l'unique dessein de favoriser la majorité, (3) au détriment de la minorité. Une décision simplement contraire à l'intérêt social ne suffit pas."},
+
+{id:76, theme:'crises', chapter:'Chapitre 5 — Crises politiques',
+ text:"En cas d'abus de minorité, le juge peut désigner un mandataire ad hoc et lui imposer le sens du vote.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le juge peut désigner un mandataire ad hoc chargé de voter à la place des minoritaires, mais il <strong>ne peut pas lui imposer le sens du vote</strong> (Cass. com. 4 févr. 2014). Cette limite protège le principe de la liberté de vote des associés."},
+
+{id:77, theme:'crises', chapter:'Chapitre 5 — Crises politiques',
+ text:"La nomination d'un administrateur provisoire par le juge est une mesure prévue et organisée par la loi.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La nomination d'un administrateur provisoire est une création jurisprudentielle. Elle n'est ni prévue ni organisée par la loi. C'est précisément pour cette raison que la jurisprudence l'encadre très strictement : elle ne peut être prononcée qu'en cas de paralysie des organes sociaux et de péril imminent."},
+
+{id:78, theme:'crises', chapter:'Chapitre 5 — Crises juridiques',
+ text:"La nullité des décisions sociales peut être prononcée en cas de violation des statuts.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est l'un des pièges les plus fréquents. La <strong>violation des statuts</strong> n'est pas une cause de nullité des décisions sociales. Elle constitue une faute engageant la responsabilité de son auteur. Seule exception : dans les SAS, les statuts peuvent prévoir la nullité des décisions prises en violation de leurs règles (art. L. 227-20-1 C. com.)."},
+
+{id:79, theme:'crises', chapter:'Chapitre 5 — Crises juridiques',
+ text:"La seule contrariété à l'intérêt social suffit à obtenir la nullité d'une délibération sociale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La Cour de cassation l'a affirmé clairement (com. 13 janv. 2021) : la contrariété à l'intérêt social seule ne suffit pas à annuler une délibération. La nullité ne peut être prononcée que s'il y a en plus une <strong>fraude</strong> ou un <strong>abus de droit</strong>."},
+
+{id:80, theme:'crises', chapter:'Chapitre 5 — Crises juridiques',
+ text:"Depuis la réforme de 2025, la prescription de l'action en nullité des décisions sociales est de 2 ans.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article 1844-14 du Code civil, modifié par l'ordonnance du 12 mars 2025, a réduit le délai de prescription de <strong>3 à 2 ans</strong>. Ce changement est important à retenir. Exception : pour les fusions, scissions et modifications du capital, le délai est différent."},
+
+{id:81, theme:'crises', chapter:'Chapitre 5 — Crises juridiques',
+ text:"Même après la nullité d'une décision sociale, les tiers de bonne foi peuvent l'invoquer contre la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844-16 du Code civil. La société et les associés ne peuvent se prévaloir d'une nullité à l'égard des <strong>tiers de bonne foi</strong>. En d'autres termes, un tiers qui ignorait l'irrégularité peut continuer à se prévaloir de la décision annulée contre la société."},
+
+// ── ÉVOLUTIONS ──────────────────────────────────────────────
+{id:82, theme:'evolutions', chapter:'Chapitre 6 — Transformation',
+ text:"La transformation d'une société crée une nouvelle personne morale.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1844-3 du Code civil : la transformation <strong>n'entraîne pas la création d'une personne morale nouvelle</strong>. La société transformée reste la même entité juridique. Tous ses engagements, ses contrats de travail, ses droits et obligations sont maintenus."},
+
+{id:83, theme:'evolutions', chapter:'Chapitre 6 — Transformation',
+ text:"Lors d'une transformation de société, les dirigeants en place sont automatiquement maintenus dans leurs fonctions.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est le piège classique sur la transformation. Si la transformation ne crée pas de nouvelle PM (donc engagements et associés maintenus), les <strong>dirigeants ne sont pas maintenus</strong> dans leurs fonctions. De nouveaux dirigeants doivent être désignés selon les règles de la nouvelle forme sociale."},
+
+{id:84, theme:'evolutions', chapter:'Chapitre 6 — Dissolution',
+ text:"La durée d'une société ne peut jamais excéder 99 ans.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1838 du Code civil et L. 210-2 du Code de commerce. La durée maximale d'une société est fixée à <strong>99 ans</strong>. Au-delà, les associés doivent proroger la société. Si la prorogation n'est pas votée, la société arrive à son terme et est dissoute."},
+
+{id:85, theme:'evolutions', chapter:'Chapitre 6 — Dissolution',
+ text:"La réunion de toutes les parts sociales en une seule main entraîne automatiquement et immédiatement la dissolution de la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1844-5 du Code civil. La dissolution n'est pas automatique. Elle ne survient que si un tiers intéressé la demande. L'associé unique dispose d'un délai de <strong>6 mois</strong> pour régulariser la situation (retrouver un autre associé). Si l'associé unique est une PM, la dissolution entraîne la transmission universelle du patrimoine sans liquidation."},
+
+{id:86, theme:'evolutions', chapter:'Chapitre 6 — Dissolution',
+ text:"La cessation d'activité d'une société entraîne automatiquement sa dissolution.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La cessation d'activité ne doit pas être confondue avec l'extinction de l'objet social. Une société peut mettre son activité en sommeil sans être dissoute. La dissolution automatique résulte de l'extinction totale de l'objet social (devenu impossible), non de la simple cessation temporaire d'activité."},
+
+{id:87, theme:'evolutions', chapter:'Chapitre 6 — Dissolution',
+ text:"La mésentente entre associés peut justifier une dissolution judiciaire, même si les organes sociaux fonctionnent normalement.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Pour que la mésentente soit un juste motif de dissolution, elle doit non seulement être grave, mais aussi <strong>paralyser le fonctionnement de la société</strong>, notamment en empêchant toute prise de décision par les organes sociaux. Une simple mésentente sans paralysie ne suffit pas."},
+
+{id:88, theme:'evolutions', chapter:'Chapitre 6 — Liquidation',
+ text:"La personnalité morale d'une société disparaît immédiatement à la date de sa dissolution.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La personnalité morale <strong>subsiste après la dissolution</strong> pour les besoins de la liquidation. Elle ne disparaît qu'à la <strong>clôture de la liquidation</strong>. Pendant cette période, la société continue d'exister juridiquement, mais son activité est limitée aux opérations de liquidation."},
+
+{id:89, theme:'evolutions', chapter:'Chapitre 6 — Liquidation',
+ text:"La liquidation d'une société doit être clôturée dans un délai de 3 ans à compter de la dissolution.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844-8 alinéa 4 du Code civil. Si la clôture n'est pas intervenue dans un délai de <strong>3 ans</strong> à compter de la dissolution, le procureur de la République ou tout intéressé peut saisir le tribunal pour qu'il fasse procéder à la liquidation ou à son achèvement."},
+
+{id:90, theme:'evolutions', chapter:'Chapitre 6 — Liquidation',
+ text:"Si l'associé unique d'une société est une personne morale, la dissolution entraîne une liquidation simplifiée.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Si l'associé unique est une personne morale, la dissolution entraîne la <strong>transmission universelle du patrimoine</strong> (TUP) à cet associé unique, <strong>sans qu'il y ait lieu à liquidation</strong>. C'est une particularité importante : la liquidation est complètement évitée."},
+
+// ── PACTES EXTRASTATUTAIRES ──────────────────────────────────
+{id:91, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Les pactes d'actionnaires font l'objet d'une publicité obligatoire, comme les statuts.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Les conventions extrastatutaires ne font l'objet d'<strong>aucune publicité</strong>, contrairement aux statuts. C'est précisément l'un de leurs avantages : ils restent confidentiels. Exception : dans les sociétés cotées, les clauses portant sur au moins 0,5 % du capital ou des droits de vote sont transmises à l'AMF."},
+
+{id:92, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Un pacte extrastatutaire peut déroger aux dispositions statutaires.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La Cour de cassation l'a affirmé sans détour en 2022 : les actes extrastatutaires peuvent <strong>compléter</strong> les statuts, mais <strong>ils ne peuvent y déroger</strong>. Les statuts sont hiérarchiquement supérieurs aux pactes. Une modification des statuts constitue même un amendement implicite au pacte."},
+
+{id:93, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Un pacte d'actionnaires lie tous les associés de la société, y compris ceux qui ne l'ont pas signé.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'effet relatif des contrats (art. 1199 C. civ.) s'applique pleinement : le pacte ne lie que ses <strong>signataires</strong>. Il est inopposable aux associés non-signataires, aux nouveaux associés (sauf clause de ratification), à la société elle-même, et à l'administration fiscale."},
+
+{id:94, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Les conventions de vote entre associés sont désormais admises par la jurisprudence, sous certaines conditions.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Après une longue période d'hostilité, la jurisprudence reconnaît aujourd'hui la validité des conventions de vote, à condition qu'elles ne privent pas l'associé de toute possibilité de participer aux décisions collectives et qu'elles respectent l'intérêt social. L'associé reste libre jusqu'au dernier moment."},
+
+{id:95, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Si un associé vote différemment de ce qu'il avait promis dans une convention de vote, ce vote est nul.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'associé <strong>reste libre de voter différemment</strong> jusqu'à la dernière minute. Mais s'il le fait, il engage sa responsabilité contractuelle envers ses cocontractants et peut être condamné à payer des dommages et intérêts. Le vote lui-même est valable (pas nul) — c'est l'inexécution contractuelle qui est sanctionnée."},
+
+{id:96, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"La violation d'une convention extrastatutaire est sanctionnée par la nullité automatique de l'acte accompli.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La sanction de principe est l'octroi de <strong>dommages et intérêts</strong> ou l'<strong>exécution forcée</strong> si elle est possible. La nullité n'est envisageable que pour la violation d'une obligation de ne pas faire, et seulement si le tiers contractant était de <strong>mauvaise foi</strong>."},
+
+{id:97, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Une clause d'inaliénabilité est valable sans condition particulière.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Une clause d'inaliénabilité n'est valable qu'à deux conditions cumulatives (par analogie avec l'art. 900-1 C. civ.) : elle doit être <strong>justifiée par un intérêt sérieux</strong> et <strong>limitée dans le temps</strong>. Une clause perpétuelle serait nulle."},
+
+{id:98, theme:'pactes', chapter:'Chapitre 7 — Pactes extrastatutaires',
+ text:"Une clause de désignation des dirigeants dans un pacte est toujours valable.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Les clauses de désignation ne sont valables que si elles se réclament de l'intérêt social et ne constituent pas un obstacle à la révocabilité des mandataires sociaux. Une clause qui assurerait nommément un titre de gérant à un associé en supprimant toute faculté de choix à l'assemblée serait contraire à l'intérêt social."},
+
+// ── FORMES SPÉCIALES ──────────────────────────────────────────
+{id:99, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"Dans une SNC, tous les associés acquièrent la qualité de commerçant.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est l'une des caractéristiques fondamentales de la SNC : tous ses associés ont la qualité de commerçant de plein droit. Cela interdit à toute personne qui ne peut légalement faire le commerce (mineur non émancipé, personne frappée d'interdiction...) de participer à une SNC."},
+
+{id:100, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"Dans une SNC, la responsabilité des associés est indéfinie, solidaire, mais aussi subsidiaire.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 221-1 du Code de commerce. La responsabilité des associés de SNC est indéfinie (pas limitée), solidaire (chacun répond du tout), mais aussi <strong>subsidiaire</strong> (le créancier doit d'abord mettre la société en demeure par acte extrajudiciaire, puis attendre 8 jours avant de poursuivre les associés)."},
+
+{id:101, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"Dans une SNC, un associé peut librement céder ses parts sociales à son conjoint.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Dans la SNC, la cession des parts exige le consentement de <strong>tous les associés</strong> sans exception — y compris entre associés, et y compris au profit du conjoint. L'article L. 221-13 alinéa 2 est formel, et toute clause contraire est réputée non écrite."},
+
+{id:102, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"La SNC prend fin de plein droit au décès d'un associé, sauf clause contraire des statuts.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 221-15 du Code de commerce. La SNC est dissoute de plein droit au décès d'un associé, sauf si les statuts prévoient qu'elle continuera avec les associés survivants, le conjoint survivant, les héritiers ou une personne désignée par les statuts. C'est la marque de l'intuitu personae très fort."},
+
+{id:103, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"Le vote dans une SNC se fait proportionnellement au capital détenu par chaque associé.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Dans la SNC, le vote se fait <strong>par tête</strong> : chaque associé dispose d'une seule voix, quel que soit le montant de sa participation au capital. C'est une règle d'égalité formelle entre associés, caractéristique des sociétés à risque illimité."},
+
+{id:104, theme:'formes', chapter:'SNC — Société en Nom Collectif',
+ text:"La SNC est fiscalement transparente, ce qui permet aux groupes de remonter les déficits à la société mère.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est l'un des principaux avantages de la SNC aujourd'hui. Elle est <em>fiscalement transparente</em> : ses résultats (bénéfices ou pertes) sont directement imposés chez les associés. Les groupes utilisent cette forme pour remonter les déficits d'une filiale SNC au niveau de la société mère, réduisant ainsi l'imposition globale du groupe."},
+
+// SCS
+{id:105, theme:'formes', chapter:'SCS — Société en Commandite Simple',
+ text:"Dans une SCS, un commanditaire peut accomplir des actes de gestion au nom de la société avec une procuration.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article L. 222-6 du Code de commerce. Le commanditaire ne peut faire aucun acte de gestion externe, <strong>même sur la base d'une procuration</strong>. S'il contrevient à cette interdiction, il est solidairement responsable des dettes nées de ces actes — il perd sa protection."},
+
+{id:106, theme:'formes', chapter:'SCS — Société en Commandite Simple',
+ text:"Dans une SCS, le décès d'un commanditaire entraîne la dissolution de la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article L. 222-10 du Code de commerce. Le décès d'un commanditaire est <strong>sans influence</strong> sur la continuation de la société. C'est une différence importante avec les commandités (dont le décès peut entraîner des conséquences comme dans la SNC). Cela s'explique par le fait que le commanditaire est un simple bailleur de fonds."},
+
+{id:107, theme:'formes', chapter:'SCS — Société en Commandite Simple',
+ text:"La modification des statuts d'une SCS requiert l'unanimité des commandités.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 222-9 alinéa 2 du Code de commerce. Toute modification de la charte fondamentale suppose le consentement unanime des commandités. Ils bénéficient ainsi d'un véritable droit de veto sur les décisions statutaires, ce qui reflète leur responsabilité illimitée."},
+
+{id:108, theme:'formes', chapter:'SCS — Société en Commandite Simple',
+ text:"Un associé commanditaire peut apporter son industrie à une SCS.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article L. 222-1 du Code de commerce. L'apport en industrie est <strong>interdit aux commanditaires</strong>. La logique est claire : le commanditaire est un pur investisseur financier dont la responsabilité est limitée à ses apports. Il ne peut donc pas apporter son travail ou ses compétences."},
+
+// Société civile
+{id:109, theme:'formes', chapter:'Société civile',
+ text:"La société civile est une forme résiduelle : est civile toute société qui n'est commerciale ni par sa forme ni par son objet.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est la définition exacte. La société civile ne se définit pas positivement mais par <em>exclusion</em>. Elle englobe toutes les sociétés qui ne tombent pas dans les formes commerciales énumérées par la loi (SNC, SCS, SARL, SA, SCA, SAS) et dont l'objet n'est pas commercial."},
+
+{id:110, theme:'formes', chapter:'Société civile',
+ text:"Dans une société civile, la responsabilité des associés est solidaire, comme dans la SNC.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est une distinction cruciale. Dans la société civile, la responsabilité est indéfinie mais <strong>conjointe</strong> (chaque associé répond proportionnellement à sa participation, pas de la totalité). Dans la SNC, elle est <strong>solidaire</strong> (chacun peut être poursuivi pour la totalité). De plus, dans la SC, la procédure est encore plus lourde."},
+
+{id:111, theme:'formes', chapter:'Société civile',
+ text:"Dans une société civile, la cession de parts sociales à un ascendant ou descendant ne requiert pas d'agrément.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1861 du Code civil. Bien que la règle générale exige l'agrément unanime des associés pour toute cession, la loi prévoit une exception pour les cessions consenties à un <em>ascendant ou descendant</em> du cédant. Ces cessions ne nécessitent pas d'agrément, sauf si les statuts prévoient le contraire."},
+
+{id:112, theme:'formes', chapter:'Société civile',
+ text:"Le gérant d'une société civile ne peut être révoqué que par le juge.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1851 du Code civil. Le gérant peut être révoqué : (1) pour <strong>juste motif</strong> par la <strong>majorité des associés</strong> (sauf clause statutaire contraire), (2) pour <strong>cause légitime</strong> par le <strong>juge</strong>, à la demande de tout associé. Il y a donc deux voies de révocation, judiciaire et non judiciaire."},
+
+{id:113, theme:'formes', chapter:'Société civile',
+ text:"Les décisions excédant les pouvoirs du gérant d'une société civile sont prises à la majorité simple.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1852 du Code civil. Sauf prescriptions statutaires contraires, les décisions excédant les pouvoirs du gérant sont prises à l'<strong>unanimité</strong>. C'est la règle supplétive applicable. Les statuts peuvent assouplir cette exigence en prévoyant une majorité différente."},
+
+// SEP
+{id:114, theme:'formes', chapter:'SEP — Société en Participation',
+ text:"La société en participation peut être mise en procédure collective.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La société en participation est dépourvue de personnalité morale. Elle ne peut donc pas être mise en procédure collective, ne peut pas ester en justice, ne peut pas avoir de patrimoine propre opposable aux tiers. Ces attributs sont réservés aux personnes juridiques."},
+
+{id:115, theme:'formes', chapter:'SEP — Société en Participation',
+ text:"Dans une société en participation à objet commercial, si un associé révèle aux tiers l'identité de ses coassociés, ces derniers deviennent solidairement engagés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article L. 1872-1 du Code civil et Cass. com. 15 juill. 1987. La simple révélation par le gérant de l'identité des autres associés ne les engage pas solidairement. Il faut que ces associés aient eux-mêmes <strong>agi en qualité d'associé au vu et au su des tiers</strong>, ou se soient <strong>immiscés</strong> dans l'opération."},
+
+{id:116, theme:'formes', chapter:'SEP — Société en Participation',
+ text:"La preuve de l'existence d'une société en participation peut être apportée par tous moyens.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1871 alinéa 1er du Code civil. Puisque la SEP ne requiert aucun formalisme (pas d'écrit obligatoire, pas de publicité), la preuve de son existence peut être établie <strong>par tous moyens</strong> : témoignages, comportements, factures, etc."},
+
+{id:117, theme:'formes', chapter:'SEP — Société en Participation',
+ text:"Dans une SEP, les statuts peuvent prévoir que les associés mettront les biens en indivision.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1872 du Code civil. La propriété des apports dans une SEP peut être organisée de trois façons : chaque associé reste propriétaire de ses apports ; la propriété est rattachée à un seul associé (généralement le gérant) ; les biens sont mis en indivision. Ce dernier mode est possible si les statuts le prévoient."},
+
+// Société créée de fait
+{id:118, theme:'formes', chapter:'Société créée de fait',
+ text:"La société créée de fait et la société de fait sont deux appellations de la même réalité.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Ce sont deux notions différentes. La <strong>société créée de fait</strong> est un groupement qui n'a jamais été formellement constitué mais qui existe par le comportement des parties. La <strong>société de fait</strong> désigne généralement une société qui a été immatriculée puis annulée, et qui doit être liquidée."},
+
+{id:119, theme:'formes', chapter:'Société créée de fait',
+ text:"Pour qu'un tiers puisse faire reconnaître une société créée de fait, il doit prouver séparément chacun des éléments constitutifs de la société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Pour les tiers, la jurisprudence est plus souple que pour les associés. Elle se contente de la preuve d'une <strong>apparence de société appréciée globalement</strong>, indépendamment de l'existence apparente de chacun de ses éléments pris isolément (Cass. com. 8 juill. 2003)."},
+
+{id:120, theme:'formes', chapter:'Société créée de fait',
+ text:"Dans une société créée de fait à objet commercial, les associés sont tenus solidairement envers les tiers.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1873 du Code civil, renvoyant aux dispositions de la SEP. Si l'objet de la société est commercial, et si les associés ont agi en qualité d'associés au vu et au su des tiers ou se sont immiscés dans les opérations, ils sont tenus solidairement des dettes."},
+
+// ────────────────────────────────────────────────────────────
+// SÉRIE 2 — Questions plus fines et pièges avancés
+// ────────────────────────────────────────────────────────────
+
+{id:121, theme:'contrat', chapter:'Approfondissements — Contrat',
+ text:"L'objet social d'une société anonyme peut être illicite si tous les actionnaires y consentent.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'article 1833 du Code civil dispose que la société doit avoir un objet licite. L'exigence de licéité est d'ordre public : le consentement de tous les actionnaires ne peut pas valider un objet contraire à l'ordre public ou aux bonnes mœurs."},
+
+{id:122, theme:'contrat', chapter:'Approfondissements — Contrat',
+ text:"Un apport en nature en jouissance protège ce bien en cas de procédure collective de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est un avantage majeur de l'apport en jouissance. La société n'étant pas propriétaire du bien, les créanciers sociaux ne peuvent pas le saisir. En cas de procédure collective, le bien échappe aux créanciers car il appartient toujours à l'apporteur."},
+
+{id:123, theme:'contrat', chapter:'Approfondissements — Contrat',
+ text:"Un associé peut être contraint à libérer son apport en numéraire immédiatement dans une SNC.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Dans les sociétés à risque illimité (SNC, société civile...), aucun délai légal de libération n'est prescrit. La libération peut donc être différée selon ce que prévoient les statuts. C'est différent des SA où la loi impose des délais précis."},
+
+{id:124, theme:'contrat', chapter:'Approfondissements — Contrat',
+ text:"Les clauses de répartition des bénéfices contraires à la proportionnalité des apports sont toujours des clauses léonines.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Les statuts peuvent valablement prévoir une répartition inégale des bénéfices (par exemple, pour récompenser un associé plus impliqué). Ce n'est une clause léonine que lorsqu'un associé est exonéré de <strong>toutes</strong> les pertes ou reçoit <strong>la totalité</strong> des bénéfices."},
+
+{id:125, theme:'contrat', chapter:'Approfondissements — Contrat',
+ text:"La promesse de société, si elle est suffisamment précise, vaut contrat de société définitivement formé entre les parties.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est un avant-contrat. Si la promesse de société est suffisamment précise, elle vaut société entre les parties (Cass. com. 28 avr. 1987). La société est formée dès la signature de la promesse. En revanche, si les parties ont érigé une formalité (signature des statuts) en condition déterminante, la violation ne peut pas être exécutée forcément."},
+
+{id:126, theme:'pm', chapter:'Approfondissements — Personnalité morale',
+ text:"La rupture de pourparlers précontractuels avant la constitution d'une société est toujours libre et sans conséquences.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La rupture des pourparlers est libre en principe, mais elle est <strong>soumise à une exigence de bonne foi</strong> (art. 1112 C. civ.). Une rupture abusive ou de mauvaise foi peut engager la responsabilité de son auteur et l'obliger à indemniser le préjudice subi par les autres parties."},
+
+{id:127, theme:'pm', chapter:'Approfondissements — Personnalité morale',
+ text:"Un acte accompli avant la signature des statuts peut être repris par la société immatriculée.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La reprise est possible pour les actes passés <em>avant</em> la signature des statuts, à condition qu'ils soient recensés précisément dans un état annexé aux statuts au moment de leur signature. La signature vaut alors ratification. C'est une des trois voies de reprise prévues."},
+
+{id:128, theme:'pm', chapter:'Approfondissements — Personnalité morale',
+ text:"Le mandat accordé pour la reprise des actes passés entre la signature des statuts et l'immatriculation peut être général.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le mandat accordé pour couvrir cette période ne peut pas être <strong>général</strong>. Il doit viser des actes déterminés. Un mandat général serait trop imprécis et ne permettrait pas à l'associé signataire de mesurer l'étendue de ses engagements éventuels."},
+
+{id:129, theme:'pm', chapter:'Approfondissements — Personnalité morale',
+ text:"La dénomination sociale d'une société doit toujours contenir le nom de l'un de ses associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La dénomination sociale est choisie <strong>librement</strong> par les associés. Elle peut contenir le nom d'un associé, mais ce n'est pas obligatoire. Les seules limites sont l'interdiction de choisir une appellation déjà utilisée par un concurrent, une appellation contraire à l'ordre public, ou une appellation imitant un concurrent."},
+
+{id:130, theme:'pm', chapter:'Approfondissements — Personnalité morale',
+ text:"Le transfert du siège social d'une société française vers un autre État membre de l'UE entraîne obligatoirement sa dissolution.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La CJUE a précisé que la liberté d'établissement (art. 49 et 59 TFUE) permet le transfert de siège au sein de l'UE <strong>sans dissolution</strong>. L'État d'accueil peut exiger que la société satisfasse aux exigences d'une transformation interne, mais ne peut pas s'opposer au transfert lui-même."},
+
+{id:131, theme:'acteurs', chapter:'Approfondissements — Dirigeants',
+ text:"La publicité de la nomination d'un dirigeant est requise pour que son mandat soit valable.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La publicité conditionne l'opposabilité aux tiers, pas la validité du mandat. Un dirigeant régulièrement nommé mais dont la nomination n'a pas été publiée reste soumis aux responsabilités attachées à ses fonctions. Il ne peut pas invoquer le défaut de publicité pour se soustraire à ses responsabilités."},
+
+{id:132, theme:'acteurs', chapter:'Approfondissements — Dirigeants',
+ text:"Le délit de banqueroute est puni d'une peine d'emprisonnement de 5 ans et d'une amende de 75 000 euros.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 654-3 du Code de commerce. Ces sanctions sont importantes à connaître. S'y ajoutent des peines complémentaires (interdiction d'exercice, faillite personnelle). Le délit de banqueroute réprime notamment la tenue d'une comptabilité fictive ou manifestement irrégulière."},
+
+{id:133, theme:'acteurs', chapter:'Approfondissements — Dirigeants',
+ text:"La responsabilité pour insuffisance d'actif peut être engagée même si le dirigeant a simplement commis une négligence.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Il faut prouver une <strong>faute de gestion</strong>, et non une simple négligence. La Cour de cassation a précisé que l'insuffisance d'actif due à de simples erreurs d'appréciation commerciale ne justifie pas l'engagement de la responsabilité du dirigeant. La faute doit être caractérisée."},
+
+{id:134, theme:'acteurs', chapter:'Approfondissements — Associés',
+ text:"Dans une indivision de titres sociaux, chaque indivisaire dispose d'un droit individuel d'information.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> En cas d'indivision, les prérogatives d'information sont individuelles et peuvent être exercées par chaque indivisaire séparément. En revanche, pour le droit de vote, les indivisaires doivent se faire représenter par un mandataire unique."},
+
+{id:135, theme:'acteurs', chapter:'Approfondissements — Associés',
+ text:"Un associé peut exercer seul les mesures conservatoires au nom de l'indivision.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Chaque indivisaire peut exercer seul les mesures conservatoires — notamment l'action sociale ut singuli. La logique est de protéger les intérêts communs sans bloquer la prise de décision urgente."},
+
+{id:136, theme:'acteurs', chapter:'Approfondissements — Associés',
+ text:"Les époux mariés sous un régime de séparation de biens peuvent tous deux avoir la qualité d'associé lorsque l'un d'eux fait un apport.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Sous le régime de <strong>séparation de biens</strong>, seul l'époux apporteur a la qualité d'associé, car les biens apportés lui sont propres. Le conjoint n'a aucune prétention. En revanche, sous le régime de la <strong>communauté</strong>, si l'apport est financé par des biens communs dans les sociétés par intérêts (SARL, SNC, SC), le conjoint peut revendiquer la qualité d'associé pour la moitié des parts."},
+
+// Crises avancées
+{id:137, theme:'crises', chapter:'Approfondissements — Crises',
+ text:"L'abus d'égalité est soumis au même régime juridique que l'abus de minorité.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'abus d'égalité se produit dans une société à deux associés égalitaires où toute décision requiert l'unanimité. Un associé qui bloque abusivement une décision essentielle commet un abus d'égalité, soumis au même régime que l'abus de minorité : dommages-intérêts ou mandataire ad hoc."},
+
+{id:138, theme:'crises', chapter:'Approfondissements — Crises',
+ text:"L'expert de gestion peut être désigné dans n'importe quelle société dès qu'un associé le demande.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'expert de gestion n'est prévu légalement que dans les <strong>SARL et les sociétés par actions</strong> (art. L. 223-37 et L. 225-231 C. com.), et uniquement en cas de présomption d'irrégularité dans la gestion. Pour les autres sociétés, seule l'expertise in futurum de l'article 145 CPC est disponible."},
+
+{id:139, theme:'crises', chapter:'Approfondissements — Crises',
+ text:"La nullité d'une décision sociale peut produire des effets rétroactifs.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Contrairement à la nullité de la société (pas d'effet rétroactif), la nullité d'une <em>décision sociale</em> peut en principe produire des effets rétroactifs. Cependant, la réforme de 2025 prévoit que si la rétroactivité est de nature à produire des effets manifestement excessifs pour l'intérêt social, le tribunal peut <strong>différer</strong> ces effets."},
+
+{id:140, theme:'crises', chapter:'Approfondissements — Crises',
+ text:"La délibération d'une AG peut être annulée dès lors que l'associé demandeur prouve qu'elle lui a causé un préjudice.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Depuis l'ordonnance de 2025, plusieurs conditions cumulatives doivent être réunies : (1) le demandeur justifie d'un grief résultant d'une atteinte à l'intérêt protégé par la règle violée, (2) l'irrégularité a influencé le sens de la décision, (3) les conséquences de la nullité ne sont pas excessives pour l'intérêt social. Un simple préjudice personnel ne suffit pas."},
+
+// Évolutions avancées
+{id:141, theme:'evolutions', chapter:'Approfondissements — Évolutions',
+ text:"Une SARL peut être transformée en SA par une décision de la majorité simple des associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La transformation d'une SARL en SA requiert en principe une majorité qualifiée. Mais il existe une règle particulière : si les capitaux propres figurant au dernier bilan excèdent 750 000 euros, la transformation peut être décidée par des associés représentant seulement la majorité des parts sociales (art. L. 223-43 al. 2 C. com.)."},
+
+{id:142, theme:'evolutions', chapter:'Approfondissements — Évolutions',
+ text:"Le passage d'une SA à structure moniste vers une SA à structure dualiste est une transformation au sens juridique.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Il s'agit d'une simple <em>adaptation</em> de la forme sociale, pas d'une transformation au sens de l'article 1844-3. La SA reste une SA. De même, le passage d'une SAS à une SASU n'est pas une transformation, car la forme sociale (SAS) ne change pas."},
+
+{id:143, theme:'evolutions', chapter:'Approfondissements — Évolutions',
+ text:"La dissolution d'une société doit être décidée avant de procéder à la liquidation.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La logique est séquentielle. La dissolution met fin à l'objet et à l'activité de la société, ouvrant la phase de liquidation. Sans dissolution préalable, il ne peut pas y avoir de liquidation. C'est pourquoi les formalités de dissolution (enregistrement, annonce légale, etc.) précèdent les opérations de liquidation."},
+
+{id:144, theme:'evolutions', chapter:'Approfondissements — Évolutions',
+ text:"Le liquidateur peut lancer de nouvelles activités commerciales pour valoriser les actifs de la société en liquidation.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La mission du liquidateur est limitée : il ne peut pas lancer de nouvelles activités. Son rôle est de réaliser les actifs (les vendre), désintéresser les créanciers, et distribuer le boni de liquidation aux associés. Il gère la <em>clôture</em> de la société, pas son développement."},
+
+// Pactes avancés
+{id:145, theme:'pactes', chapter:'Approfondissements — Pactes',
+ text:"Une clause de révocation dans un pacte est nulle car elle porte atteinte au principe de révocabilité ad nutum des administrateurs de SA.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Les clauses de révocation sont très difficiles à concilier avec le principe de libre révocabilité des administrateurs de SA, qui est d'ordre public selon la jurisprudence. Une clause qui empêcherait ou limiterait cette révocabilité serait nulle. Seules les clauses qui accordent une contrepartie financière en cas de révocation peuvent être valables, sous conditions."},
+
+{id:146, theme:'pactes', chapter:'Approfondissements — Pactes',
+ text:"Les sociétés de portefeuille permettent à des associés de regrouper leurs droits de vote tout en maintenant la participation des minoritaires à la vie sociale.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La jurisprudence a admis la validité des sociétés de portefeuille : des associés créent une personne morale qui recueille leurs titres et exerce la totalité des droits de vote correspondants, à condition que les minoritaires continuent de participer à la vie sociale."},
+
+{id:147, theme:'pactes', chapter:'Approfondissements — Pactes',
+ text:"La nature commerciale ou civile d'un pacte extrastatutaire dépend de la nature de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Les conventions sont commerciales dès lors qu'elles ont pour objet d'organiser la gestion ou de contrôler l'actionnariat d'une société commerciale par la forme. Cette qualification est importante pour déterminer les règles de preuve et la juridiction compétente."},
+
+{id:148, theme:'pactes', chapter:'Approfondissements — Pactes',
+ text:"Un pacte peut être conclu à durée indéterminée sans aucune limite.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La pratique préfère les pactes à durée déterminée pour éviter le risque de résiliation unilatérale des contrats à durée indéterminée. La Cour de cassation a cependant admis (2023) qu'un pacte conclu pour la durée de vie de la société ne peut pas être résilié unilatéralement — la prohibition des engagements perpétuels n'y fait pas obstacle."},
+
+// Formes spéciales avancées
+{id:149, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Dans une SNC, un gérant non associé est révocable par décision à la majorité des associés.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 221-12 du Code de commerce. La révocation du gérant dans la SNC varie selon sa qualité. Le <strong>gérant non associé</strong> peut être révoqué par décision des associés prise à la majorité (ou dans les conditions fixées par les statuts), pour juste motif. C'est plus simple que pour le gérant associé désigné par les statuts."},
+
+{id:150, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"La révocation d'un gérant associé désigné par les statuts d'une SNC entraîne automatiquement la dissolution.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 221-12 du Code de commerce. Si un gérant associé est désigné par les statuts et est révoqué, cette révocation entraîne en principe la dissolution de la société, à moins que les statuts prévoient la continuation ou que les autres associés décident à l'unanimité de continuer."},
+
+{id:151, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Dans une société civile, le gérant peut faire seul tous les actes de gestion dans l'intérêt de la société, même en l'absence de dispositions statutaires.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1848 alinéa 1er du Code civil. En l'absence de détermination de ses pouvoirs par les statuts, le gérant d'une société civile accomplit valablement tous les actes de gestion que requiert l'intérêt de la société. Les statuts peuvent limiter ou étendre ces pouvoirs."},
+
+{id:152, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Les créanciers d'une société en participation peuvent saisir les biens mis en indivision par les associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1872-2 alinéa 2 du Code civil. Lorsque des biens sont mis en indivision dans une SEP, le partage de ces biens ne peut pas être demandé par un associé tant que la société n'est pas dissoute. Par ailleurs, les créanciers personnels des associés ne peuvent pas provoquer ce partage — c'est une protection des biens de la SEP."},
+
+{id:153, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Le recours à la société en nom collectif est parfois obligatoire.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Le cours mentionne un cas précis : les débitants de tabacs doivent utiliser la forme SNC pour des raisons fiscales (D. n° 2010-720 du 28 juin 2010). C'est un exemple rare d'obligation de recourir à une forme sociale particulière."},
+
+{id:154, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Dans une société civile, un associé peut obtenir le retrait judiciaire sans avoir à justifier d'un motif particulier.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Article 1869 du Code civil. Pour obtenir le retrait judiciaire, l'associé doit démontrer un <strong>juste motif</strong>. La jurisprudence déduit le juste motif de la situation personnelle de l'associé : état de santé, situation financière, mésentente (ex. : à la suite d'un divorce)."},
+
+{id:155, theme:'formes', chapter:'Approfondissements — Formes spéciales',
+ text:"Un associé d'une SEP qui contracte avec un tiers sans révéler l'existence de la société n'engage que lui-même.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est le principe de l'article 1872-1 alinéa 1er du Code civil : chaque associé contracte en son nom personnel et est seul engagé envers les tiers. Puisque la SEP est transparente et n'existe pas pour les tiers, l'associé qui agit en son nom propre n'engage que lui."},
+
+// ────────────────────────────────────────────────────────────
+// SÉRIE 3 — Questions synthétiques et transversales
+// ────────────────────────────────────────────────────────────
+
+{id:156, theme:'contrat', chapter:'Questions transversales — Contrat',
+ text:"L'affectio societatis est une condition spécifique du contrat de société, distincte du consentement.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Il est communément admis que l'affectio societatis <strong>s'identifie au consentement</strong> de chacune des parties au contrat. C'est la manifestation de la volonté de participer au pacte social. Il ne s'agit pas d'une condition autonome distincte, mais d'une dimension qualitative du consentement."},
+
+{id:157, theme:'pm', chapter:'Questions transversales — PM',
+ text:"La personnalité morale peut être attribuée à un groupement par la jurisprudence, même sans texte légal.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Selon la théorie de la réalité technique, la jurisprudence peut reconnaître la personnalité morale à un groupement dès lors qu'il possède un intérêt distinct et une organisation capable de dégager une volonté collective. L'arrêt du 28 janvier 1954 reconnaissant la personnalité morale du comité d'établissement en est l'exemple classique."},
+
+{id:158, theme:'acteurs', chapter:'Questions transversales — Acteurs',
+ text:"Un associé peut personnellement agir en responsabilité contre l'auteur d'un dommage causé à la société sans avoir subi un préjudice distinct.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> En raison de la personnalité morale de la société, un associé ne peut pas agir personnellement en responsabilité contre l'auteur d'un dommage causé à la société à moins d'avoir subi un préjudice <strong>distinct et personnel</strong>. C'est l'action individuelle. Pour le préjudice collectif de la société, c'est l'action ut singuli ou l'action ut universi qui s'applique."},
+
+{id:159, theme:'crises', chapter:'Questions transversales — Crises',
+ text:"L'abus de biens sociaux ne peut être commis que par des dirigeants de sociétés anonymes.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Le délit d'abus de biens sociaux existe dans plusieurs formes sociales : les SARL (art. L. 241-3), les SA (art. L. 242-6), les SCA (art. L. 243-1), et les SAS (art. L. 244-1). En revanche, dans les sociétés à risque illimité (SNC, SC), on retient plutôt le droit commun (abus de confiance, art. 314-1 C. pén.)."},
+
+{id:160, theme:'evolutions', chapter:'Questions transversales — Évolutions',
+ text:"Les salariés d'une société transformée bénéficient du maintien automatique de leurs contrats de travail.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La transformation n'entraîne pas la création d'une nouvelle PM. En application de l'article L. 1224-1 du Code du travail, principe de continuité des contrats de travail, la situation des salariés n'est pas modifiée. C'est l'une des conséquences directes du principe posé par l'article 1844-3 C. civ."},
+
+{id:161, theme:'pactes', chapter:'Questions transversales — Pactes',
+ text:"Un pacte extrastatutaire contraire à l'intérêt social peut être valable si tous les associés l'ont signé.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'intérêt social est une limite naturelle au jeu des conventions extrastatutaires qui s'impose en toutes circonstances. Un pacte contraire à l'intérêt social est invalide, même s'il est signé par l'unanimité des associés, car l'intérêt social dépasse les intérêts individuels des signataires."},
+
+{id:162, theme:'formes', chapter:'Questions transversales — Formes',
+ text:"Une société anonyme dont l'objet est civil reste commerciale.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La forme prime sur l'objet. Une SA est commerciale par sa forme (art. L. 210-1 C. com.), quel que soit son objet. Elle peut tout à fait avoir un objet civil (gérer un patrimoine immobilier, par exemple) et rester commerciale. C'est l'inverse pour une société civile qui ne peut pas exercer une activité commerciale sans risquer une requalification."},
+
+{id:163, theme:'contrat', chapter:'Questions transversales',
+ text:"La simulation d'une société fait obstacle à ce que les responsables de l'acte fictif puissent l'invoquer pour se soustraire à leurs engagements.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1201 du Code civil. Dans les rapports entre parties, c'est l'acte secret qui régit leurs relations. Les responsables de l'acte fictif ne peuvent pas s'abriter derrière la simulation pour se dégager de leurs engagements. Seuls les tiers peuvent choisir d'invoquer l'acte ostensible."},
+
+{id:164, theme:'pm', chapter:'Questions transversales',
+ text:"Une société peut avoir la nationalité française à certains égards et étrangère à d'autres.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Le cours précise que la nationalité des personnes morales est à contenu variable. Une société peut être considérée comme française selon le critère du siège social, mais étrangère si on applique le critère du contrôle (dans les secteurs sensibles). La nationalité varie donc selon l'égard sous lequel on l'examine."},
+
+{id:165, theme:'acteurs', chapter:'Questions transversales',
+ text:"La délégation de pouvoirs par un dirigeant à un salarié peut exonérer le dirigeant de sa responsabilité pénale.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> En droit pénal des affaires, la délégation de pouvoirs est un mécanisme reconnu permettant au dirigeant de transférer sa responsabilité pénale au délégataire. Pour être valable, cette délégation doit avoir été accordée à une personne pourvue de la <strong>compétence</strong>, de l'<strong>autorité</strong> et des <strong>moyens nécessaires</strong>."},
+
+{id:166, theme:'crises', chapter:'Questions transversales',
+ text:"L'annulation d'une décision de l'AG ne peut pas être demandée par la société elle-même.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Bien que la société agisse par ses organes, il est possible dans certaines circonstances qu'une action soit intentée pour remettre en cause une décision irrégulière. Par ailleurs, toute personne intéressée peut agir en cas de nullité absolue. La question dépend du type de nullité (relative ou absolue)."},
+
+{id:167, theme:'evolutions', chapter:'Questions transversales',
+ text:"Les créanciers d'une société dissoute peuvent poursuivre leurs droits pendant toute la période de liquidation.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Puisque la personnalité morale subsiste pendant la liquidation, la société reste capable de contracter, d'être poursuivie et d'agir en justice. Les créanciers peuvent parfaitement exercer leurs droits contre la société en liquidation, avant que le liquidateur les désintéresse."},
+
+{id:168, theme:'formes', chapter:'Questions transversales',
+ text:"La SCS est une forme hybride qui distingue deux catégories d'associés avec des responsabilités différentes.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> C'est précisément la spécificité de la commandite simple : elle réunit des commandités (responsabilité illimitée, qualité de commerçant) et des commanditaires (responsabilité limitée aux apports, pas commerçants). Cette dualité permet d'associer des entrepreneurs et des investisseurs dans une même structure."},
+
+// ────────────────────────────────────────────────────────────
+// SÉRIE 4 — Questions très fines / pièges
+// ────────────────────────────────────────────────────────────
+
+{id:169, theme:'contrat', chapter:'Pièges fins',
+ text:"L'objet social doit être licite, mais une activité réglementée (comme la banque) peut constituer un objet social valable.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La licéité de l'objet social ne signifie pas que toute activité est permise sans condition. Les activités réglementées (banque, assurance, officine pharmaceutique...) peuvent constituer l'objet social d'une société, mais exigent le respect de conditions légales spécifiques (agréments, autorisations). Ce n'est pas l'objet qui est illicite, mais l'exercice sans autorisation."},
+
+{id:170, theme:'contrat', chapter:'Pièges fins',
+ text:"Un apport en usufruit confère à la société la propriété du bien pour la durée de l'usufruit.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Un apport en usufruit confère à la société seulement la <strong>jouissance</strong> du bien pour la durée de l'usufruit (qui ne peut excéder 30 ans selon l'art. 619 C. civ.). La société n'est pas propriétaire — elle est usufruitière. L'apporteur reste nu-propriétaire."},
+
+{id:171, theme:'pm', chapter:'Pièges fins',
+ text:"L'immatriculation au RCS est constitutive de la personnalité morale et non simplement déclarative.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'immatriculation est <strong>constitutive</strong> (et non simplement déclarative) de la personnalité morale. Sans immatriculation, pas de PM. C'est différent des associations ou des syndicats pour lesquels la personnalité morale résulte d'un dépôt de statuts et non d'une immatriculation."},
+
+{id:172, theme:'pm', chapter:'Pièges fins',
+ text:"La société en participation est inscrite au registre du commerce et des sociétés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La SEP n'est pas immatriculée au RCS — c'est justement l'une de ses caractéristiques fondamentales. L'absence d'immatriculation la prive de la personnalité morale et la rend transparente vis-à-vis des tiers. Elle n'a pas d'existence légale pour eux."},
+
+{id:173, theme:'acteurs', chapter:'Pièges fins',
+ text:"La révocation d'un dirigeant pour juste motif donne toujours droit à des dommages et intérêts.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La révocation pour <em>juste motif</em> ne donne pas droit à dommages et intérêts, car elle est légitimée. C'est la révocation <em>sans juste motif</em> (ou la révocation dans des conditions vexatoires ou intempestives même pour juste motif) qui peut engager la responsabilité de la société."},
+
+{id:174, theme:'acteurs', chapter:'Pièges fins',
+ text:"L'action individuelle d'un associé contre un dirigeant est soumise à la condition que la faute soit détachable des fonctions.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La condition de la faute détachable ne s'applique que pour l'action des <em>tiers</em> contre les dirigeants. Pour l'action individuelle d'un <em>associé</em> (réparation d'un préjudice personnel), cette condition n'est pas requise selon le cours : l'action n'est pas subordonnée au caractère détachable de la faute."},
+
+{id:175, theme:'crises', chapter:'Pièges fins',
+ text:"La dissolution judiciaire peut être demandée par l'associé qui est lui-même à l'origine du conflit.",
+ answer:true,
+ expl:"<strong>VRAI</strong> mais <strong>attention</strong> : si l'associé demandeur est à l'origine de la mésentente, les juges apprécient sa part de responsabilité dans le conflit. Sa position dans le conflit aura normalement pour conséquence le <em>rejet</em> de sa demande, la mésentente plaidée n'étant pas regardée comme un juste motif. Il peut donc techniquement demander, mais rarement obtenir."},
+
+{id:176, theme:'evolutions', chapter:'Pièges fins',
+ text:"La prorogation d'une société doit être décidée à l'unanimité des associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Selon l'article 1844-6 du Code civil, la prorogation est décidée à l'unanimité ou, si les statuts le prévoient, à la majorité nécessaire pour la modification des statuts. L'unanimité n'est pas obligatoire si les statuts ont prévu une autre règle."},
+
+{id:177, theme:'pactes', chapter:'Pièges fins',
+ text:"Les pactes extrastatutaires sont des actes de commerce dès lors qu'ils portent sur des titres de société.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Ce ne sont pas tous les pactes portant sur des titres qui sont commerciaux. Selon la jurisprudence, les conventions sont commerciales dès lors qu'elles ont pour objet d'organiser la <em>gestion</em> ou de contrôler l'<em>actionnariat</em> d'une société commerciale par la forme. Un simple pacte de préemption sur des parts de société civile ne serait pas commercial."},
+
+{id:178, theme:'formes', chapter:'Pièges fins',
+ text:"Un commissaire aux comptes ne peut être désigné dans une SNC qu'à la demande des associés.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Un commissaire aux comptes peut être désigné dans une SNC de trois façons : (1) volontairement par les associés à tout moment ; (2) obligatoirement si la société dépasse deux des trois seuils légaux (bilan 5M€, CA 10M€, 50 salariés) ; (3) en justice à la demande de n'importe quel associé."},
+
+{id:179, theme:'formes', chapter:'Pièges fins',
+ text:"Dans une société en participation commerciale, si un associé agit au vu et au su des tiers, tous les associés sont tenus solidairement.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1872-1 alinéa 2 du Code civil. C'est l'exception au principe de responsabilité personnelle : si un associé d'une SEP à objet commercial agit en qualité d'associé au vu et au su des tiers, tous les associés sont tenus <strong>solidairement</strong> des engagements qui en résultent."},
+
+{id:180, theme:'formes', chapter:'Pièges fins',
+ text:"Dans une SEP à objet civil, les associés qui agissent au vu et au su des tiers sont tenus solidairement.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La solidarité entre associés d'une SEP ne joue que lorsque l'<strong>objet est commercial</strong>. Si l'objet est civil, les associés ne sont tenus que conjointement (proportionnellement à leurs parts), et non solidairement. C'est une conséquence de la distinction entre sociétés commerciales et civiles en matière de responsabilité."},
+
+// ────────────────────────────────────────────────────────────
+// SÉRIE 5 — Dernières questions de synthèse
+// ────────────────────────────────────────────────────────────
+
+{id:181, theme:'contrat', chapter:'Questions finales de synthèse',
+ text:"Le capital social d'une société peut légalement être fixé à zéro euro.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Dans les sociétés qui n'ont pas de capital minimum légal (SARL, SAS, SNC, SC...), le capital peut théoriquement être fixé à zéro euro si tous les associés n'apportent que de l'industrie. Le cours souligne cependant que cette liberté n'est pas heureuse car la sous-capitalisation expose les sociétés à des risques importants."},
+
+{id:182, theme:'pm', chapter:'Questions finales de synthèse',
+ text:"Les règles relatives à la responsabilité pénale des personnes morales s'appliquent même si l'organe qui a commis l'infraction n'a pas été identifié.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La jurisprudence a admis que la responsabilité pénale de la personne morale peut être retenue sans qu'il soit nécessaire d'identifier la personne physique auteur des faits. Il suffit de démontrer que l'infraction a été commise pour le compte de la PM par un organe ou représentant."},
+
+{id:183, theme:'acteurs', chapter:'Questions finales de synthèse',
+ text:"Les membres du directoire d'une SA dualiste sont révocables ad nutum par le conseil de surveillance.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Les membres du directoire d'une SA dualiste sont révocables pour <strong>juste motif</strong>, que ce soit par l'assemblée générale ou, si les statuts le prévoient, par le conseil de surveillance (art. L. 225-61 C. com.). Ils ne sont pas révocables ad nutum — c'est une protection accordée aux dirigeants exécutifs."},
+
+{id:184, theme:'crises', chapter:'Questions finales de synthèse',
+ text:"L'action paulienne peut être utilisée par les créanciers pour remettre en cause un apport en société fait par leur débiteur pour les frauder.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1341-2 du Code civil. L'apport en propriété à une société peut être utilisé comme technique pour organiser l'insolvabilité de l'apporteur. Les créanciers disposent pour se défendre de l'action paulienne (qui rend l'acte inopposable à leur égard) ou de l'action en déclaration de simulation."},
+
+{id:185, theme:'evolutions', chapter:'Questions finales de synthèse',
+ text:"La dissolution par arrivée du terme est une dissolution de plein droit, sans qu'une décision des associés soit nécessaire.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Si le terme arrive sans que les associés aient voté la prorogation, la société est dissoute de plein droit. Aucune décision n'est nécessaire. Cependant, depuis la loi de 2019, si la consultation n'a pas eu lieu, le président du tribunal peut autoriser une consultation tardive pour permettre une régularisation dans un délai de 3 mois."},
+
+{id:186, theme:'pactes', chapter:'Questions finales de synthèse',
+ text:"Une clause de sortie conjointe (tag along) protège principalement les associés majoritaires.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> La clause de sortie conjointe (tag along) protège les <strong>minoritaires</strong>. Elle stipule que si le majoritaire cède ses titres, il doit faire en sorte que le cessionnaire achète aussi les titres des minoritaires aux mêmes conditions. C'est une protection contre le risque de se retrouver dans une société avec un nouvel associé majoritaire inconnu."},
+
+{id:187, theme:'formes', chapter:'Questions finales de synthèse',
+ text:"Un commanditaire qui prête son nom à une SCS peut voir sa responsabilité engagée au-delà de son apport.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Si un commanditaire prête son nom à la société (incorporation dans la dénomination sociale), il peut être tenu comme un commandité envers les tiers de bonne foi, car son nom crée l'apparence d'une responsabilité illimitée. C'est une des situations où le commanditaire peut perdre sa protection."},
+
+{id:188, theme:'contrat', chapter:'Questions finales de synthèse',
+ text:"L'ordonnance de mars 2025 a modifié le délai de prescription de l'action en nullité de la société en le faisant passer de 3 à 2 ans.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'ordonnance n° 2025-229 du 12 mars 2025 a modifié l'article 1844-14 du Code civil, réduisant le délai de 3 à <strong>2 ans</strong>. Ce changement est important car il est récent et touche à la fois la nullité de la société et la nullité des décisions sociales. À retenir absolument."},
+
+{id:189, theme:'pm', chapter:'Questions finales de synthèse',
+ text:"Une société dont le capital est variable ne peut jamais être une société anonyme.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> L'article L. 231-1 du Code de commerce permet la création de sociétés à capital variable, mais en exclut expressément les sociétés anonymes. Une SA doit donc toujours avoir un capital fixe. Les autres formes (SARL, SNC, SC, SAS...) peuvent opter pour la variabilité du capital."},
+
+{id:190, theme:'acteurs', chapter:'Questions finales de synthèse',
+ text:"Dans une SA dualiste, les membres du conseil de surveillance sont désignés par le directoire.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> C'est l'inverse. Dans une SA dualiste, les <strong>membres du directoire</strong> (organe de direction) sont désignés par le <strong>conseil de surveillance</strong>. Et les membres du conseil de surveillance sont, eux, élus par l'assemblée générale des actionnaires. La confusion est fréquente."},
+
+{id:191, theme:'crises', chapter:'Questions finales de synthèse',
+ text:"L'inopposabilité est parfois retenue comme sanction alternative à la nullité en cas de fictivité d'une société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Le cours précise que si les droits de la victime de la fraude ou de la fictivité ont pu être rétablis, la sanction n'est pas toujours la nullité mais parfois l'<strong>inopposabilité</strong>. Par exemple, l'administration fiscale peut traiter une société fictive comme inopposable à son égard sans pour autant demander sa nullité."},
+
+{id:192, theme:'evolutions', chapter:'Questions finales de synthèse',
+ text:"Le liquidateur d'une société doit, après clôture de la liquidation, procéder à la radiation de la société du RCS dans le délai d'un mois.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article R. 123-75 du Code de commerce. Le liquidateur doit procéder à la radiation de la société du RCS dans le délai d'<strong>un mois</strong> à compter de la publication de la clôture de la liquidation. À défaut, la société sera radiée d'office trois ans après la mention de sa dissolution au RCS."},
+
+{id:193, theme:'pactes', chapter:'Questions finales de synthèse',
+ text:"Une clause d'anti-dilution garantit à un associé que sa participation en pourcentage ne sera pas réduite lors d'augmentations de capital.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La clause d'anti-dilution donne à un associé (généralement minoritaire) un droit de priorité pour souscrire aux augmentations de capital, lui permettant ainsi de maintenir son pourcentage de participation lors de chaque nouvelle recherche de financement. C'est une protection courante dans les startups."},
+
+{id:194, theme:'formes', chapter:'Questions finales de synthèse',
+ text:"Dans une société en participation, les statuts peuvent prévoir que chaque associé reste propriétaire des biens qu'il met à la disposition de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1872 du Code civil. La propriété des apports dans une SEP peut être organisée librement. L'une des trois modalités est que chaque associé reste propriétaire de ses propres biens — il ne fait que les mettre à disposition. Cela simplifie la dissolution car chacun reprend ses biens."},
+
+{id:195, theme:'contrat', chapter:'Questions finales de synthèse',
+ text:"L'ordonnance de 2025 a maintenu la nullité de la société en cas d'absence totale d'affectio societatis.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> L'ordonnance n° 2025-229 du 12 mars 2025 est silencieuse sur la sanction du défaut d'affectio societatis. Les clauses statutaires contraires aux dispositions sur l'affectio societatis seraient désormais réputées <strong>non écrites</strong> (pas nulles), et l'absence totale d'affectio societatis ne figure plus explicitement parmi les causes de nullité de la société."},
+
+{id:196, theme:'acteurs', chapter:'Questions finales de synthèse',
+ text:"La solidarité fiscale des dirigeants permet à l'administration fiscale de les poursuivre personnellement pour les dettes fiscales de la société.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article L. 267 du Livre des procédures fiscales. Ce mécanisme de solidarité fiscale institué à l'encontre des dirigeants permet aux comptables publics de les condamner à payer sur leurs deniers personnels les dettes fiscales de la société, lorsque ces dirigeants ont retardé le paiement des impôts."},
+
+{id:197, theme:'crises', chapter:'Questions finales de synthèse',
+ text:"L'action en responsabilité fondée sur la nullité d'une décision sociale se prescrit par 3 ans à compter du prononcé de la nullité.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Article 1844-17 du Code civil. L'action en responsabilité civile fondée sur l'annulation d'une décision sociale se prescrit par <strong>3 ans</strong> à compter du jour où la décision d'annulation est passée en force de chose jugée, ou, si la nullité a été couverte, par 3 ans à compter du jour où elle l'a été."},
+
+{id:198, theme:'evolutions', chapter:'Questions finales de synthèse',
+ text:"Si une société dont l'associé unique est une société absorbante est dissoute, le patrimoine est transmis au liquidateur.",
+ answer:false,
+ expl:"<strong>FAUX.</strong> Si l'associé unique est une personne morale (société), la dissolution de la société entraîne la <strong>transmission universelle de patrimoine (TUP)</strong> à cet associé unique — <strong>sans liquidateur ni liquidation</strong>. Le patrimoine (actif et passif) est directement transmis à l'associé unique PM."},
+
+{id:199, theme:'pactes', chapter:'Questions finales de synthèse',
+ text:"Un pacte d'actionnaires peut être invoqué par un tiers victime de sa violation, sur le fondement de la responsabilité délictuelle.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> La Cour de cassation (com. 18 déc. 2007) l'a admis : le tiers à un contrat peut invoquer, sur le fondement de la responsabilité délictuelle (art. 1240 C. civ.), un manquement contractuel dès lors que ce manquement lui a causé un dommage. L'effet relatif des contrats n'interdit pas au tiers d'invoquer un manquement pour obtenir réparation de son préjudice."},
+
+{id:200, theme:'formes', chapter:'Questions finales de synthèse',
+ text:"Une société créée de fait peut être dissoute par la volonté unilatérale d'un associé si elle est à durée indéterminée.",
+ answer:true,
+ expl:"<strong>VRAI.</strong> Comme pour la SEP, lorsqu'une société créée de fait est à durée indéterminée, la dissolution peut résulter à tout moment de la volonté unilatérale de l'un des associés. Cette faculté est la contrepartie de la prohibition des engagements perpétuels, sous réserve que la demande ne soit pas faite de mauvaise foi."}
+];
+
+// ── STATE ──
+let answered = {};
+let filterThemeCurrent = 'all';
+let filterResultCurrent = 'all';
+
+// ── RENDER ──
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  // group by chapter
+  const chapters = [];
+  const seenChapters = {};
+  questions.forEach(q => {
+    if (!seenChapters[q.chapter]) {
+      seenChapters[q.chapter] = true;
+      chapters.push(q.chapter);
+    }
+  });
+
+  chapters.forEach(ch => {
+    const qs = questions.filter(q => q.chapter === ch);
+    const visible = qs.filter(q => shouldShow(q));
+    if (visible.length === 0) return;
+
+    const block = document.createElement('div');
+    block.className = 'chapter-block';
+    block.innerHTML = `<div class="chapter-title">${ch}</div>`;
+
+    visible.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-${q.id}`;
+
+      const a = answered[q.id];
+      if (a) {
+        card.classList.add(a.correct ? 'answered-correct' : 'answered-wrong');
+      }
+
+      const tagTheme = {contrat:'Contrat', pm:'Pers. Morale', acteurs:'Acteurs', crises:'Crises', evolutions:'Évolutions', pactes:'Pactes', formes:'Formes spéciales'};
+
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-num">${String(q.id).padStart(3,'0')}</span>
+          <span class="q-text">${q.text}</span>
+          <span class="q-tag">${tagTheme[q.theme]||q.theme}</span>
+        </div>
+        <div class="q-actions">
+          <button class="btn-tf btn-vrai ${a ? (q.answer===true ? (a.correct?'selected-correct':'selected-wrong') : '') : ''}"
+            ${a?'disabled':''} onclick="answer(${q.id}, true)">✓ VRAI</button>
+          <button class="btn-tf btn-faux ${a ? (q.answer===false ? (a.correct?'selected-correct':'selected-wrong') : '') : ''}"
+            ${a?'disabled':''} onclick="answer(${q.id}, false)">✗ FAUX</button>
+        </div>
+        <div class="q-explanation ${a?'show':''}" id="expl-${q.id}">
+          <div class="expl-verdict ${q.answer?'v':'f'}">${q.answer ? '✓ VRAI' : '✗ FAUX'}</div>
+          <div class="expl-text" data-expl-id="${q.id}"></div>
+        </div>
+      `;
+
+      // Set expl text safely (avoids backtick issues in template literal)
+      const explDiv = card.querySelector('[data-expl-id]');
+      if (explDiv) explDiv.innerHTML = q.expl;
+      block.appendChild(card);
+    });
+
+    app.appendChild(block);
+  });
+
+  updateScore();
+}
+
+function shouldShow(q) {
+  const themeOk = filterThemeCurrent === 'all' || q.theme === filterThemeCurrent;
+  if (filterResultCurrent === 'wrong') {
+    return themeOk && answered[q.id] && !answered[q.id].correct;
+  }
+  return themeOk;
+}
+
+function answer(id, userAnswer) {
+  const q = questions.find(x => x.id === id);
+  const correct = (userAnswer === q.answer);
+  answered[id] = { answer: userAnswer, correct };
+
+  const card = document.getElementById(`q-${id}`);
+  card.classList.add(correct ? 'answered-correct' : 'answered-wrong');
+
+  const expl = document.getElementById(`expl-${id}`);
+  expl.classList.add('show');
+
+  // update buttons
+  const btns = card.querySelectorAll('.btn-tf');
+  btns.forEach(b => {
+    b.disabled = true;
+    if (b.classList.contains('btn-vrai') && q.answer === true) b.classList.add('selected-correct');
+    if (b.classList.contains('btn-faux') && q.answer === false) b.classList.add('selected-correct');
+    if (b.classList.contains('btn-vrai') && userAnswer === true && !correct) b.classList.add('selected-wrong');
+    if (b.classList.contains('btn-faux') && userAnswer === false && !correct) b.classList.add('selected-wrong');
+  });
+
+  updateScore();
+
+  // auto-scroll to next
+  const cards = document.querySelectorAll('.q-card:not([class*="answered"])');
+  if (cards.length > 0) {
+    setTimeout(() => {
+      cards[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 400);
+  }
+}
+
+function updateScore() {
+  const all = Object.values(answered);
+  const correct = all.filter(x => x.correct).length;
+  const wrong = all.filter(x => !x.correct).length;
+  const total = all.length;
+
+  document.getElementById('sc').textContent = correct;
+  document.getElementById('sw').textContent = wrong;
+  document.getElementById('sa').textContent = total;
+
+  const pct = Math.round((total / 200) * 100);
+  document.getElementById('pbar').style.width = pct + '%';
+
+  if (total === 200) {
+    const score = Math.round((correct/200)*100);
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('final-detail').textContent = `${correct} justes / ${wrong} erreurs`;
+    document.getElementById('results-panel').classList.add('show');
+  }
+}
+
+function filterTheme(theme, btn) {
+  filterThemeCurrent = theme;
+  filterResultCurrent = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function filterResult(result, btn) {
+  filterResultCurrent = result === filterResultCurrent ? 'all' : result;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    if (b.onclick && b.onclick.toString().includes('filterResult')) b.classList.remove('active');
+  });
+  if (filterResultCurrent === 'wrong') btn.classList.add('active');
+  render();
+}
+
+function resetAll() {
+  if (!confirm('Réinitialiser toutes les réponses ?')) return;
+  answered = {};
+  filterThemeCurrent = 'all';
+  filterResultCurrent = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  document.getElementById('results-panel').classList.remove('show');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

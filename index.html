@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit des Sociétés — L3 CCA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0d0d0f;
+  --surface: #131316;
+  --card: #17171b;
+  --border: #252529;
+  --border2: #2e2e35;
+  --text: #e2e0d8;
+  --muted: #7a7870;
+  --accent: #e8c547;
+  --accent2: #f0a030;
+  --green: #3ecf6e;
+  --red: #f03e3e;
+  --blue: #5a9cf5;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,197,71,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero .kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  opacity: 0.8;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+.hero h1 span {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 440px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.hero-pills {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: 2px;
+}
+
+/* ── CARDS ── */
+.cards-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+  width: 100%;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.tool-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-accent, var(--accent));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tool-card:hover {
+  border-color: var(--card-accent, var(--accent));
+  transform: translateY(-2px);
+}
+.tool-card:hover::before { opacity: 1; }
+
+.card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 1.2rem;
+}
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.card-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  padding: 3px 8px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.card-arrow {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.2rem;
+  color: var(--card-accent, var(--accent));
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.tool-card:hover .card-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+/* color variants */
+.card-1 { --card-accent: #e8c547; }
+.card-2 { --card-accent: #5a9cf5; }
+.card-3 { --card-accent: #3ecf6e; }
+
+/* ── STATS BAR ── */
+.stats {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 0 3rem;
+}
+.stat {
+  padding: 1.2rem 2.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+.stat-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 3rem 1.2rem 2.5rem; }
+  .cards-section { padding: 0 1rem 4rem; }
+  .stats { flex-wrap: wrap; }
+  .stat { flex: 1 1 120px; border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="kicker">L3 CCA · Droit des Affaires 2025–2026</div>
+  <h1>Droit des<br><span>Sociétés</span></h1>
+  <p>Trois outils pour apprendre, comprendre et s'entraîner avant le QCM.</p>
+  <div class="hero-pills">
+    <span class="pill">200 questions</span>
+    <span class="pill">7 chapitres</span>
+    <span class="pill">Ord. 2025 intégrée</span>
+    <span class="pill">Loi PACTE 2019</span>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-val">200</div>
+    <div class="stat-label">Questions QCM</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">3</div>
+    <div class="stat-label">Outils</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">7</div>
+    <div class="stat-label">Chapitres</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">2025</div>
+    <div class="stat-label">Réforme intégrée</div>
+  </div>
+</div>
+
+<div class="cards-section">
+  <div class="cards-grid">
+
+    <a href="cours_droit_societes_complet.html" class="tool-card card-2">
+      <div class="card-num">01 — COURS COMPLET</div>
+      <span class="card-icon">📖</span>
+      <div class="card-title">Cours rédigé & pédagogique</div>
+      <div class="card-desc">Le cours entier, chapitre par chapitre, avec de vraies explications et le sens des notions. Idéal pour une première lecture approfondie.</div>
+      <div class="card-tags">
+        <span class="tag">Contrat de société</span>
+        <span class="tag">Personnalité morale</span>
+        <span class="tag">Dirigeants</span>
+        <span class="tag">Formes spéciales</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a href="droit_des_societes_L3.html" class="tool-card card-1">
+      <div class="card-num">02 — FICHE DE RÉVISION</div>
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Fiche synthétique & tableaux</div>
+      <div class="card-desc">Points clés, tableaux comparatifs, pièges QCM et 12 questions d'entraînement. Pour réviser rapidement avant l'examen.</div>
+      <div class="card-tags">
+        <span class="tag">Tableaux comparatifs</span>
+        <span class="tag">Points clés</span>
+        <span class="tag">Pièges fréquents</span>
+        <span class="tag">12 QCM</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+    <a href="entrainement_qcm_200.html" class="tool-card card-3">
+      <div class="card-num">03 — ENTRAÎNEMENT INTENSIF</div>
+      <span class="card-icon">🎯</span>
+      <div class="card-title">200 questions Vrai / Faux</div>
+      <div class="card-desc">Entraînement complet avec correction et explication pour chaque question. Filtres par thème, score en temps réel, mode "erreurs seulement".</div>
+      <div class="card-tags">
+        <span class="tag">200 questions</span>
+        <span class="tag">Vrai / Faux</span>
+        <span class="tag">Explications</span>
+        <span class="tag">Score live</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  Droit des Affaires 2025–2026 · L3 CCA · Ordonnance 2025-229 du 12 mars 2025 intégrée
+</footer>
+
+</body>
+</html>
